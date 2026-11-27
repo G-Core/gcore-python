@@ -23,6 +23,11 @@ __all__ = ["DnssecResource", "AsyncDnssecResource"]
 
 
 class DnssecResource(SyncAPIResource):
+    """DNSSEC signs a zone's records.
+
+    Turning it on creates the signing keys and the DS record to publish at the registrar.
+    """
+
     @cached_property
     def with_raw_response(self) -> DnssecResourceWithRawResponse:
         """
@@ -59,6 +64,8 @@ class DnssecResource(SyncAPIResource):
         Enable or disable DNSSEC for a DNS zone.
 
         Args:
+          enabled: Whether DNSSEC is turned on for the zone.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -119,6 +126,11 @@ class DnssecResource(SyncAPIResource):
 
 
 class AsyncDnssecResource(AsyncAPIResource):
+    """DNSSEC signs a zone's records.
+
+    Turning it on creates the signing keys and the DS record to publish at the registrar.
+    """
+
     @cached_property
     def with_raw_response(self) -> AsyncDnssecResourceWithRawResponse:
         """
@@ -155,6 +167,8 @@ class AsyncDnssecResource(AsyncAPIResource):
         Enable or disable DNSSEC for a DNS zone.
 
         Args:
+          enabled: Whether DNSSEC is turned on for the zone.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request

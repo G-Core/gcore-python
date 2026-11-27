@@ -9,5 +9,6 @@ __all__ = ["DnssecUpdateParams"]
 
 class DnssecUpdateParams(TypedDict, total=False):
     enabled: bool
+    """Whether DNSSEC is turned on for the zone."""
 
     force_disable: bool

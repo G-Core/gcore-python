@@ -61,6 +61,10 @@ class ZonesResource(SyncAPIResource):
 
     @cached_property
     def dnssec(self) -> DnssecResource:
+        """DNSSEC signs a zone's records.
+
+        Turning it on creates the signing keys and the DS record to publish at the registrar.
+        """
         return DnssecResource(self._client)
 
     @cached_property
@@ -714,6 +718,10 @@ class AsyncZonesResource(AsyncAPIResource):
 
     @cached_property
     def dnssec(self) -> AsyncDnssecResource:
+        """DNSSEC signs a zone's records.
+
+        Turning it on creates the signing keys and the DS record to publish at the registrar.
+        """
         return AsyncDnssecResource(self._client)
 
     @cached_property
@@ -1400,6 +1408,10 @@ class ZonesResourceWithRawResponse:
 
     @cached_property
     def dnssec(self) -> DnssecResourceWithRawResponse:
+        """DNSSEC signs a zone's records.
+
+        Turning it on creates the signing keys and the DS record to publish at the registrar.
+        """
         return DnssecResourceWithRawResponse(self._zones.dnssec)
 
     @cached_property
@@ -1450,6 +1462,10 @@ class AsyncZonesResourceWithRawResponse:
 
     @cached_property
     def dnssec(self) -> AsyncDnssecResourceWithRawResponse:
+        """DNSSEC signs a zone's records.
+
+        Turning it on creates the signing keys and the DS record to publish at the registrar.
+        """
         return AsyncDnssecResourceWithRawResponse(self._zones.dnssec)
 
     @cached_property
@@ -1500,6 +1516,10 @@ class ZonesResourceWithStreamingResponse:
 
     @cached_property
     def dnssec(self) -> DnssecResourceWithStreamingResponse:
+        """DNSSEC signs a zone's records.
+
+        Turning it on creates the signing keys and the DS record to publish at the registrar.
+        """
         return DnssecResourceWithStreamingResponse(self._zones.dnssec)
 
     @cached_property
@@ -1550,6 +1570,10 @@ class AsyncZonesResourceWithStreamingResponse:
 
     @cached_property
     def dnssec(self) -> AsyncDnssecResourceWithStreamingResponse:
+        """DNSSEC signs a zone's records.
+
+        Turning it on creates the signing keys and the DS record to publish at the registrar.
+        """
         return AsyncDnssecResourceWithStreamingResponse(self._zones.dnssec)
 
     @cached_property
