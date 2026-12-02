@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Dict, List
+from typing import Dict, List, Optional
 from typing_extensions import Literal
 
 from ....._models import BaseModel
@@ -96,6 +96,13 @@ class Status(BaseModel):
 
 
 class InferenceApplicationDeployment(BaseModel):
+    id: Optional[str] = None
+    """ID of the application deployment.
+
+    The inference deployments that it created for its components show it as
+    `managed_by.resource_id`. Null if it is not available yet.
+    """
+
     api_keys: List[str]
     """List of API keys for the application"""
 
