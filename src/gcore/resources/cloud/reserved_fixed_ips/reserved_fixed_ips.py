@@ -99,7 +99,11 @@ class ReservedFixedIPsResource(ReservedFixedIPsResourceCustomMixin, SyncAPIResou
 
           region_id: Region ID
 
-          type: Must be 'external'
+          type: Type of the reserved fixed IP. `external`: the platform selects an address in a
+              public network. `subnet`: an address in the subnet `subnet_id`. `any_subnet`: an
+              address in a subnet of the network `network_id`. `ip_address`: the address
+              `ip_address` in the network `network_id`. `port`: the address of the port
+              `port_id`.
 
           ip_family: Which subnets should be selected: IPv4, IPv6 or use dual stack.
 
@@ -147,7 +151,11 @@ class ReservedFixedIPsResource(ReservedFixedIPsResourceCustomMixin, SyncAPIResou
 
           subnet_id: Reserved fixed IP will be allocated in this subnet
 
-          type: Must be 'subnet'.
+          type: Type of the reserved fixed IP. `external`: the platform selects an address in a
+              public network. `subnet`: an address in the subnet `subnet_id`. `any_subnet`: an
+              address in a subnet of the network `network_id`. `ip_address`: the address
+              `ip_address` in the network `network_id`. `port`: the address of the port
+              `port_id`.
 
           is_vip: If reserved fixed IP is a VIP
 
@@ -194,7 +202,11 @@ class ReservedFixedIPsResource(ReservedFixedIPsResourceCustomMixin, SyncAPIResou
 
           network_id: Reserved fixed IP will be allocated in a subnet of this network
 
-          type: Must be 'any_subnet'.
+          type: Type of the reserved fixed IP. `external`: the platform selects an address in a
+              public network. `subnet`: an address in the subnet `subnet_id`. `any_subnet`: an
+              address in a subnet of the network `network_id`. `ip_address`: the address
+              `ip_address` in the network `network_id`. `port`: the address of the port
+              `port_id`.
 
           ip_family: Which subnets should be selected: IPv4, IPv6 or use dual stack.
 
@@ -245,7 +257,11 @@ class ReservedFixedIPsResource(ReservedFixedIPsResourceCustomMixin, SyncAPIResou
 
           network_id: Reserved fixed IP will be allocated in a subnet of this network
 
-          type: Must be 'ip_address'.
+          type: Type of the reserved fixed IP. `external`: the platform selects an address in a
+              public network. `subnet`: an address in the subnet `subnet_id`. `any_subnet`: an
+              address in a subnet of the network `network_id`. `ip_address`: the address
+              `ip_address` in the network `network_id`. `port`: the address of the port
+              `port_id`.
 
           is_vip: If reserved fixed IP is a VIP
 
@@ -291,7 +307,11 @@ class ReservedFixedIPsResource(ReservedFixedIPsResourceCustomMixin, SyncAPIResou
           port_id: Port ID to make a reserved fixed IP (for example, `vip_port_id` of the Load
               Balancer entity).
 
-          type: Must be 'port'.
+          type: Type of the reserved fixed IP. `external`: the platform selects an address in a
+              public network. `subnet`: an address in the subnet `subnet_id`. `any_subnet`: an
+              address in a subnet of the network `network_id`. `ip_address`: the address
+              `ip_address` in the network `network_id`. `port`: the address of the port
+              `port_id`.
 
           extra_headers: Send extra headers
 
@@ -697,7 +717,11 @@ class AsyncReservedFixedIPsResource(AsyncReservedFixedIPsResourceCustomMixin, As
 
           region_id: Region ID
 
-          type: Must be 'external'
+          type: Type of the reserved fixed IP. `external`: the platform selects an address in a
+              public network. `subnet`: an address in the subnet `subnet_id`. `any_subnet`: an
+              address in a subnet of the network `network_id`. `ip_address`: the address
+              `ip_address` in the network `network_id`. `port`: the address of the port
+              `port_id`.
 
           ip_family: Which subnets should be selected: IPv4, IPv6 or use dual stack.
 
@@ -745,7 +769,11 @@ class AsyncReservedFixedIPsResource(AsyncReservedFixedIPsResourceCustomMixin, As
 
           subnet_id: Reserved fixed IP will be allocated in this subnet
 
-          type: Must be 'subnet'.
+          type: Type of the reserved fixed IP. `external`: the platform selects an address in a
+              public network. `subnet`: an address in the subnet `subnet_id`. `any_subnet`: an
+              address in a subnet of the network `network_id`. `ip_address`: the address
+              `ip_address` in the network `network_id`. `port`: the address of the port
+              `port_id`.
 
           is_vip: If reserved fixed IP is a VIP
 
@@ -792,7 +820,11 @@ class AsyncReservedFixedIPsResource(AsyncReservedFixedIPsResourceCustomMixin, As
 
           network_id: Reserved fixed IP will be allocated in a subnet of this network
 
-          type: Must be 'any_subnet'.
+          type: Type of the reserved fixed IP. `external`: the platform selects an address in a
+              public network. `subnet`: an address in the subnet `subnet_id`. `any_subnet`: an
+              address in a subnet of the network `network_id`. `ip_address`: the address
+              `ip_address` in the network `network_id`. `port`: the address of the port
+              `port_id`.
 
           ip_family: Which subnets should be selected: IPv4, IPv6 or use dual stack.
 
@@ -843,7 +875,11 @@ class AsyncReservedFixedIPsResource(AsyncReservedFixedIPsResourceCustomMixin, As
 
           network_id: Reserved fixed IP will be allocated in a subnet of this network
 
-          type: Must be 'ip_address'.
+          type: Type of the reserved fixed IP. `external`: the platform selects an address in a
+              public network. `subnet`: an address in the subnet `subnet_id`. `any_subnet`: an
+              address in a subnet of the network `network_id`. `ip_address`: the address
+              `ip_address` in the network `network_id`. `port`: the address of the port
+              `port_id`.
 
           is_vip: If reserved fixed IP is a VIP
 
@@ -889,7 +925,11 @@ class AsyncReservedFixedIPsResource(AsyncReservedFixedIPsResourceCustomMixin, As
           port_id: Port ID to make a reserved fixed IP (for example, `vip_port_id` of the Load
               Balancer entity).
 
-          type: Must be 'port'.
+          type: Type of the reserved fixed IP. `external`: the platform selects an address in a
+              public network. `subnet`: an address in the subnet `subnet_id`. `any_subnet`: an
+              address in a subnet of the network `network_id`. `ip_address`: the address
+              `ip_address` in the network `network_id`. `port`: the address of the port
+              `port_id`.
 
           extra_headers: Send extra headers
 

@@ -158,8 +158,18 @@ class LoadBalancer(BaseModel):
     vip_ip_family: Optional[InterfaceIPFamily] = None
     """Load balancer IP family"""
 
+    vip_network_id: str
+    """ID of the network of the load balancer VIP port."""
+
     vip_port_id: str
     """The ID of the Virtual IP (VIP) port."""
+
+    vip_subnet_id: str
+    """ID of the subnet of `vip_address`.
+
+    For a dual-stack load balancer, the subnet of the other address family is in
+    `additional_vips`.
+    """
 
     vrrp_ips: List[VrrpIP]
     """List of VRRP IP addresses"""

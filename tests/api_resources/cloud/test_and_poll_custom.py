@@ -644,7 +644,7 @@ AND_POLL_CASES: list[tuple[str, Callable[[Any], Any]]] = [
     ),
     (
         "cloud.security_groups.rules.delete_and_poll",
-        lambda c: c.cloud.security_groups.rules.delete_and_poll("test", project_id=1, region_id=1, group_id="test"),
+        lambda c: c.cloud.security_groups.rules.delete_and_poll("test", project_id=1, region_id=1, security_group_id="test"),
     ),
     (
         "cloud.security_groups.update_and_poll",

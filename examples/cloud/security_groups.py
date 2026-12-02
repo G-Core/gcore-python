@@ -61,7 +61,7 @@ def get_security_group(*, client: Gcore, security_group_id: str) -> None:
 def update_tags_security_group(*, client: Gcore, security_group_id: str) -> None:
     print("\n=== UPDATE TAGS SECURITY GROUP ===")
     security_group = client.cloud.security_groups.update_and_poll(
-        group_id=security_group_id,
+        security_group_id=security_group_id,
         tags={"environment": "production", "team": "backend"},
     )
     print(f"Updated security group tags: ID={security_group.id}, tags={security_group.tags_v2}")
@@ -71,7 +71,7 @@ def update_tags_security_group(*, client: Gcore, security_group_id: str) -> None
 def update_security_group(*, client: Gcore, security_group_id: str) -> None:
     print("\n=== UPDATE SECURITY GROUP ===")
     security_group = client.cloud.security_groups.update_and_poll(
-        group_id=security_group_id,
+        security_group_id=security_group_id,
         name="gcore-python-example-updated",
     )
     print(f"Updated security group: ID={security_group.id}, name={security_group.name}")
@@ -88,7 +88,7 @@ def delete_security_group(*, client: Gcore, security_group_id: str) -> None:
 def create_security_group_rule(*, client: Gcore, security_group_id: str) -> str:
     print("\n=== CREATE SECURITY GROUP RULE ===")
     rule = client.cloud.security_groups.rules.create_and_poll(
-        group_id=security_group_id,
+        security_group_id=security_group_id,
         direction="ingress",
         protocol="tcp",
         ethertype="IPv4",
@@ -121,7 +121,7 @@ def replace_security_group_rule(*, client: Gcore, rule_id: str) -> str:
 
 def delete_security_group_rule(*, client: Gcore, rule_id: str, security_group_id: str) -> None:
     print("\n=== DELETE SECURITY GROUP RULE ===")
-    client.cloud.security_groups.rules.delete_and_poll(rule_id=rule_id, group_id=security_group_id)
+    client.cloud.security_groups.rules.delete_and_poll(rule_id=rule_id, security_group_id=security_group_id)
     print(f"Deleted security group rule: ID={rule_id}")
     print("========================")
 

@@ -90,7 +90,9 @@ class L7PoliciesResource(L7PoliciesResourceCustomMixin, SyncAPIResource):
 
           listener_id: Listener ID
 
-          redirect_url: Requests matching this policy will be redirected to this URL.
+          redirect_url: Requests matching this policy will be redirected to this URL. Percent-encode
+              spaces, control characters, quotation marks, apostrophes, number signs (#) and
+              backslashes.
 
           name: Human-readable name of the policy
 
@@ -145,6 +147,8 @@ class L7PoliciesResource(L7PoliciesResourceCustomMixin, SyncAPIResource):
           listener_id: Listener ID
 
           redirect_prefix: Requests matching this policy will be redirected to this Prefix URL.
+              Percent-encode spaces, control characters, quotation marks, apostrophes, number
+              signs (#) and backslashes.
 
           name: Human-readable name of the policy
 
@@ -350,7 +354,8 @@ class L7PoliciesResource(L7PoliciesResourceCustomMixin, SyncAPIResource):
           action: Action
 
           redirect_url: Requests matching this policy will be redirected to this URL. Only valid if
-              action is `REDIRECT_TO_URL`.
+              action is `REDIRECT_TO_URL`. Percent-encode spaces, control characters,
+              quotation marks, apostrophes, number signs (#) and backslashes.
 
           name: Human-readable name of the policy
 
@@ -405,6 +410,8 @@ class L7PoliciesResource(L7PoliciesResourceCustomMixin, SyncAPIResource):
           action: Action
 
           redirect_prefix: Requests matching this policy will be redirected to this Prefix URL.
+              Percent-encode spaces, control characters, quotation marks, apostrophes, number
+              signs (#) and backslashes.
 
           name: Human-readable name of the policy
 
@@ -795,7 +802,9 @@ class AsyncL7PoliciesResource(AsyncL7PoliciesResourceCustomMixin, AsyncAPIResour
 
           listener_id: Listener ID
 
-          redirect_url: Requests matching this policy will be redirected to this URL.
+          redirect_url: Requests matching this policy will be redirected to this URL. Percent-encode
+              spaces, control characters, quotation marks, apostrophes, number signs (#) and
+              backslashes.
 
           name: Human-readable name of the policy
 
@@ -850,6 +859,8 @@ class AsyncL7PoliciesResource(AsyncL7PoliciesResourceCustomMixin, AsyncAPIResour
           listener_id: Listener ID
 
           redirect_prefix: Requests matching this policy will be redirected to this Prefix URL.
+              Percent-encode spaces, control characters, quotation marks, apostrophes, number
+              signs (#) and backslashes.
 
           name: Human-readable name of the policy
 
@@ -1055,7 +1066,8 @@ class AsyncL7PoliciesResource(AsyncL7PoliciesResourceCustomMixin, AsyncAPIResour
           action: Action
 
           redirect_url: Requests matching this policy will be redirected to this URL. Only valid if
-              action is `REDIRECT_TO_URL`.
+              action is `REDIRECT_TO_URL`. Percent-encode spaces, control characters,
+              quotation marks, apostrophes, number signs (#) and backslashes.
 
           name: Human-readable name of the policy
 
@@ -1110,6 +1122,8 @@ class AsyncL7PoliciesResource(AsyncL7PoliciesResourceCustomMixin, AsyncAPIResour
           action: Action
 
           redirect_prefix: Requests matching this policy will be redirected to this Prefix URL.
+              Percent-encode spaces, control characters, quotation marks, apostrophes, number
+              signs (#) and backslashes.
 
           name: Human-readable name of the policy
 

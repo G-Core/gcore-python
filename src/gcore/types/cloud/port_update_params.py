@@ -30,7 +30,8 @@ class PortUpdateParams(TypedDict, total=False):
     instance holds supports one subnet per IP version. An entry without `ip_address`
     keeps an address the port already has in that subnet, in the order the port
     reports them, or takes a free one when the port has none. Addresses that no
-    entry keeps are released.
+    entry keeps are released. A reserved fixed IP takes one address of each IP
+    version, except on a dedicated public network.
     """
 
     port_security_enabled: bool

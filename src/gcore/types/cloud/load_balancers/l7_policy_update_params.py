@@ -29,7 +29,8 @@ class UpdateL7PolicyRedirectToURLSerializer(TypedDict, total=False):
     redirect_url: Required[str]
     """Requests matching this policy will be redirected to this URL.
 
-    Only valid if action is `REDIRECT_TO_URL`.
+    Only valid if action is `REDIRECT_TO_URL`. Percent-encode spaces, control
+    characters, quotation marks, apostrophes, number signs (#) and backslashes.
     """
 
     name: str
@@ -60,7 +61,11 @@ class UpdateL7PolicyRedirectPrefixSerializer(TypedDict, total=False):
     """Action"""
 
     redirect_prefix: Required[str]
-    """Requests matching this policy will be redirected to this Prefix URL."""
+    """Requests matching this policy will be redirected to this Prefix URL.
+
+    Percent-encode spaces, control characters, quotation marks, apostrophes, number
+    signs (#) and backslashes.
+    """
 
     name: str
     """Human-readable name of the policy"""

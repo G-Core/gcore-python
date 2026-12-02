@@ -148,7 +148,7 @@ class SecurityGroupsResource(SecurityGroupsResourceCustomMixin, SyncAPIResource)
 
     def update(
         self,
-        group_id: str,
+        security_group_id: str,
         *,
         project_id: int | None = None,
         region_id: int | None = None,
@@ -193,7 +193,7 @@ class SecurityGroupsResource(SecurityGroupsResourceCustomMixin, SyncAPIResource)
 
           region_id: Region ID
 
-          group_id: Security group ID
+          security_group_id: Security group ID
 
           description: Security group description
 
@@ -235,14 +235,14 @@ class SecurityGroupsResource(SecurityGroupsResourceCustomMixin, SyncAPIResource)
             project_id = self._client._get_cloud_project_id_path_param()
         if region_id is None:
             region_id = self._client._get_cloud_region_id_path_param()
-        if not group_id:
-            raise ValueError(f"Expected a non-empty value for `group_id` but received {group_id!r}")
+        if not security_group_id:
+            raise ValueError(f"Expected a non-empty value for `security_group_id` but received {security_group_id!r}")
         return self._patch(
             path_template(
-                "/cloud/v2/security_groups/{project_id}/{region_id}/{group_id}",
+                "/cloud/v2/security_groups/{project_id}/{region_id}/{security_group_id}",
                 project_id=project_id,
                 region_id=region_id,
-                group_id=group_id,
+                security_group_id=security_group_id,
             ),
             body=maybe_transform(
                 {
@@ -644,7 +644,7 @@ class AsyncSecurityGroupsResource(AsyncSecurityGroupsResourceCustomMixin, AsyncA
 
     async def update(
         self,
-        group_id: str,
+        security_group_id: str,
         *,
         project_id: int | None = None,
         region_id: int | None = None,
@@ -689,7 +689,7 @@ class AsyncSecurityGroupsResource(AsyncSecurityGroupsResourceCustomMixin, AsyncA
 
           region_id: Region ID
 
-          group_id: Security group ID
+          security_group_id: Security group ID
 
           description: Security group description
 
@@ -731,14 +731,14 @@ class AsyncSecurityGroupsResource(AsyncSecurityGroupsResourceCustomMixin, AsyncA
             project_id = self._client._get_cloud_project_id_path_param()
         if region_id is None:
             region_id = self._client._get_cloud_region_id_path_param()
-        if not group_id:
-            raise ValueError(f"Expected a non-empty value for `group_id` but received {group_id!r}")
+        if not security_group_id:
+            raise ValueError(f"Expected a non-empty value for `security_group_id` but received {security_group_id!r}")
         return await self._patch(
             path_template(
-                "/cloud/v2/security_groups/{project_id}/{region_id}/{group_id}",
+                "/cloud/v2/security_groups/{project_id}/{region_id}/{security_group_id}",
                 project_id=project_id,
                 region_id=region_id,
-                group_id=group_id,
+                security_group_id=security_group_id,
             ),
             body=await async_maybe_transform(
                 {

@@ -40,7 +40,6 @@ class SecurityGroupRule(BaseModel):
     protocol: Optional[
         Literal[
             "ah",
-            "any",
             "dccp",
             "egp",
             "esp",
@@ -65,7 +64,7 @@ class SecurityGroupRule(BaseModel):
             "vrrp",
         ]
     ] = None
-    """Protocol"""
+    """Protocol of a security group rule."""
 
     remote_group_id: Optional[str] = None
     """The remote group UUID to associate with this security group rule"""

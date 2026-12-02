@@ -30,7 +30,11 @@ class CreateL7PolicyRedirectToURLSerializer(TypedDict, total=False):
     """Listener ID"""
 
     redirect_url: Required[str]
-    """Requests matching this policy will be redirected to this URL."""
+    """Requests matching this policy will be redirected to this URL.
+
+    Percent-encode spaces, control characters, quotation marks, apostrophes, number
+    signs (#) and backslashes.
+    """
 
     name: str
     """Human-readable name of the policy"""
@@ -63,7 +67,11 @@ class CreateL7PolicyRedirectPrefixSerializer(TypedDict, total=False):
     """Listener ID"""
 
     redirect_prefix: Required[str]
-    """Requests matching this policy will be redirected to this Prefix URL."""
+    """Requests matching this policy will be redirected to this Prefix URL.
+
+    Percent-encode spaces, control characters, quotation marks, apostrophes, number
+    signs (#) and backslashes.
+    """
 
     name: str
     """Human-readable name of the policy"""

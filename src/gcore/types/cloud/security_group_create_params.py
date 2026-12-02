@@ -85,7 +85,7 @@ class Rule(TypedDict, total=False):
             "vrrp",
         ]
     ]
-    """V2 protocol enum without 'any'. Use null for all protocols instead."""
+    """Protocol of a security group rule."""
 
     remote_group_id: str
     """The remote group UUID to associate with this security group"""

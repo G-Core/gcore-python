@@ -64,7 +64,7 @@ async def get_security_group(*, client: AsyncGcore, security_group_id: str) -> N
 async def update_tags_security_group(*, client: AsyncGcore, security_group_id: str) -> None:
     print("\n=== UPDATE TAGS SECURITY GROUP ===")
     security_group = await client.cloud.security_groups.update_and_poll(
-        group_id=security_group_id,
+        security_group_id=security_group_id,
         tags={"environment": "production", "team": "backend"},
     )
     print(f"Updated security group tags: ID={security_group.id}, tags={security_group.tags_v2}")
@@ -74,7 +74,7 @@ async def update_tags_security_group(*, client: AsyncGcore, security_group_id: s
 async def update_security_group(*, client: AsyncGcore, security_group_id: str) -> None:
     print("\n=== UPDATE SECURITY GROUP ===")
     security_group = await client.cloud.security_groups.update_and_poll(
-        group_id=security_group_id,
+        security_group_id=security_group_id,
         name="gcore-python-example-updated",
     )
     print(f"Updated security group: ID={security_group.id}, name={security_group.name}")
@@ -91,7 +91,7 @@ async def delete_security_group(*, client: AsyncGcore, security_group_id: str) -
 async def create_security_group_rule(*, client: AsyncGcore, security_group_id: str) -> str:
     print("\n=== CREATE SECURITY GROUP RULE ===")
     rule = await client.cloud.security_groups.rules.create_and_poll(
-        group_id=security_group_id,
+        security_group_id=security_group_id,
         direction="ingress",
         protocol="tcp",
         ethertype="IPv4",
@@ -124,7 +124,7 @@ async def replace_security_group_rule(*, client: AsyncGcore, rule_id: str) -> st
 
 async def delete_security_group_rule(*, client: AsyncGcore, rule_id: str, security_group_id: str) -> None:
     print("\n=== DELETE SECURITY GROUP RULE ===")
-    await client.cloud.security_groups.rules.delete_and_poll(rule_id=rule_id, group_id=security_group_id)
+    await client.cloud.security_groups.rules.delete_and_poll(rule_id=rule_id, security_group_id=security_group_id)
     print(f"Deleted security group rule: ID={rule_id}")
     print("========================")
 

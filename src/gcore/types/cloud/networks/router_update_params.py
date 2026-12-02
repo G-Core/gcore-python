@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Iterable, Optional
-from typing_extensions import Literal, Required, TypedDict
+from typing_extensions import Required, TypedDict
 
 __all__ = ["RouterUpdateParams", "ExternalGatewayInfo", "Route"]
 
@@ -16,11 +16,7 @@ class RouterUpdateParams(TypedDict, total=False):
     """Region ID"""
 
     external_gateway_info: Optional[ExternalGatewayInfo]
-    """New external gateway configuration.
-
-    Only type 'manual' is accepted on update, so you must provide the `network_id`
-    of the external network. Set to null to remove the external gateway.
-    """
+    """New external gateway configuration. Set to null to remove the external gateway."""
 
     name: str
     """New name of router"""
@@ -30,23 +26,13 @@ class RouterUpdateParams(TypedDict, total=False):
 
 
 class ExternalGatewayInfo(TypedDict, total=False):
-    """New external gateway configuration.
-
-    Only type 'manual' is accepted on update, so you must provide the `network_id` of the external network. Set to null to remove the external gateway.
-    """
+    """New external gateway configuration. Set to null to remove the external gateway."""
 
     network_id: Required[str]
     """ID of the external network to connect the router to."""
 
     enable_snat: bool
     """Is SNAT enabled. Defaults to true."""
-
-    type: Literal["manual"]
-    """Gateway type.
-
-    Use 'manual' to explicitly specify which external network the router connects to
-    via `network_id`. Required for PATCH/update operations.
-    """
 
 
 class Route(TypedDict, total=False):

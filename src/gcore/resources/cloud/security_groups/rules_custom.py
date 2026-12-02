@@ -27,7 +27,7 @@ class RulesResourceCustomMixin:
 
     def create_and_poll(
         self,
-        group_id: str,
+        security_group_id: str,
         *,
         project_id: int | None = None,
         region_id: int | None = None,
@@ -78,7 +78,7 @@ class RulesResourceCustomMixin:
         After the task completes, fetches the parent security group and returns the created rule.
         """
         response = self.create(
-            group_id=group_id,
+            security_group_id=security_group_id,
             project_id=project_id,
             region_id=region_id,
             direction=direction,
@@ -112,7 +112,7 @@ class RulesResourceCustomMixin:
 
         # No individual GET for rules — read through parent security group
         sg = self._client.cloud.security_groups.get(
-            group_id=group_id,
+            group_id=security_group_id,
             project_id=project_id,
             region_id=region_id,
             extra_headers=extra_headers,
@@ -121,7 +121,7 @@ class RulesResourceCustomMixin:
         for rule in sg.security_group_rules or []:
             if rule.id == rule_id:
                 return rule
-        raise ValueError(f"Rule {rule_id} not found in security group {group_id} after creation")
+        raise ValueError(f"Rule {rule_id} not found in security group {security_group_id} after creation")
 
     def delete_and_poll(
         self,
@@ -129,7 +129,7 @@ class RulesResourceCustomMixin:
         *,
         project_id: int | None = None,
         region_id: int | None = None,
-        group_id: str,
+        security_group_id: str,
         polling_interval_seconds: int | Omit = omit,
         polling_timeout_seconds: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -147,7 +147,7 @@ class RulesResourceCustomMixin:
             rule_id=rule_id,
             project_id=project_id,
             region_id=region_id,
-            group_id=group_id,
+            security_group_id=security_group_id,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,
@@ -174,7 +174,7 @@ class AsyncRulesResourceCustomMixin:
 
     async def create_and_poll(
         self,
-        group_id: str,
+        security_group_id: str,
         *,
         project_id: int | None = None,
         region_id: int | None = None,
@@ -225,7 +225,7 @@ class AsyncRulesResourceCustomMixin:
         After the task completes, fetches the parent security group and returns the created rule.
         """
         response = await self.create(
-            group_id=group_id,
+            security_group_id=security_group_id,
             project_id=project_id,
             region_id=region_id,
             direction=direction,
@@ -259,7 +259,7 @@ class AsyncRulesResourceCustomMixin:
 
         # No individual GET for rules — read through parent security group
         sg = await self._client.cloud.security_groups.get(
-            group_id=group_id,
+            group_id=security_group_id,
             project_id=project_id,
             region_id=region_id,
             extra_headers=extra_headers,
@@ -268,7 +268,7 @@ class AsyncRulesResourceCustomMixin:
         for rule in sg.security_group_rules or []:
             if rule.id == rule_id:
                 return rule
-        raise ValueError(f"Rule {rule_id} not found in security group {group_id} after creation")
+        raise ValueError(f"Rule {rule_id} not found in security group {security_group_id} after creation")
 
     async def delete_and_poll(
         self,
@@ -276,7 +276,7 @@ class AsyncRulesResourceCustomMixin:
         *,
         project_id: int | None = None,
         region_id: int | None = None,
-        group_id: str,
+        security_group_id: str,
         polling_interval_seconds: int | Omit = omit,
         polling_timeout_seconds: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -294,7 +294,7 @@ class AsyncRulesResourceCustomMixin:
             rule_id=rule_id,
             project_id=project_id,
             region_id=region_id,
-            group_id=group_id,
+            security_group_id=security_group_id,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,

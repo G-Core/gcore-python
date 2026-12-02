@@ -25,7 +25,7 @@ class SecretUploadTlsCertificateParams(TypedDict, total=False):
     """Secret payload."""
 
     expiration: Annotated[Union[str, datetime, None], PropertyInfo(format="iso8601")]
-    """Datetime when the secret will expire. Defaults to None"""
+    """Datetime when the secret will expire. Omit for a secret that does not expire."""
 
 
 class Payload(TypedDict, total=False):

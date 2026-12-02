@@ -236,7 +236,7 @@ class SecretsResource(SecretsResourceCustomMixin, SyncAPIResource):
 
           payload: Secret payload.
 
-          expiration: Datetime when the secret will expire. Defaults to None
+          expiration: Datetime when the secret will expire. Omit for a secret that does not expire.
 
           extra_headers: Send extra headers
 
@@ -476,7 +476,7 @@ class AsyncSecretsResource(AsyncSecretsResourceCustomMixin, AsyncAPIResource):
 
           payload: Secret payload.
 
-          expiration: Datetime when the secret will expire. Defaults to None
+          expiration: Datetime when the secret will expire. Omit for a secret that does not expire.
 
           extra_headers: Send extra headers
 

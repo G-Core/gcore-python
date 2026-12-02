@@ -53,7 +53,7 @@ class RulesResource(RulesResourceCustomMixin, SyncAPIResource):
 
     def create(
         self,
-        group_id: str,
+        security_group_id: str,
         *,
         project_id: int | None = None,
         region_id: int | None = None,
@@ -113,7 +113,7 @@ class RulesResource(RulesResourceCustomMixin, SyncAPIResource):
 
           region_id: Region ID
 
-          group_id: Security group ID
+          security_group_id: Security group ID
 
           direction: Ingress or egress, which is the direction in which the security group is applied
 
@@ -125,7 +125,7 @@ class RulesResource(RulesResourceCustomMixin, SyncAPIResource):
 
           port_range_min: The minimum port number in the range that is matched by the security group rule
 
-          protocol: V2 protocol enum without 'any'. Use null for all protocols instead.
+          protocol: Protocol of a security group rule.
 
           remote_group_id: The remote group UUID to associate with this security group
 
@@ -143,14 +143,14 @@ class RulesResource(RulesResourceCustomMixin, SyncAPIResource):
             project_id = self._client._get_cloud_project_id_path_param()
         if region_id is None:
             region_id = self._client._get_cloud_region_id_path_param()
-        if not group_id:
-            raise ValueError(f"Expected a non-empty value for `group_id` but received {group_id!r}")
+        if not security_group_id:
+            raise ValueError(f"Expected a non-empty value for `security_group_id` but received {security_group_id!r}")
         return self._post(
             path_template(
-                "/cloud/v2/security_groups/{project_id}/{region_id}/{group_id}/rules",
+                "/cloud/v2/security_groups/{project_id}/{region_id}/{security_group_id}/rules",
                 project_id=project_id,
                 region_id=region_id,
-                group_id=group_id,
+                security_group_id=security_group_id,
             ),
             body=maybe_transform(
                 {
@@ -177,7 +177,7 @@ class RulesResource(RulesResourceCustomMixin, SyncAPIResource):
         *,
         project_id: int | None = None,
         region_id: int | None = None,
-        group_id: str,
+        security_group_id: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -199,7 +199,7 @@ class RulesResource(RulesResourceCustomMixin, SyncAPIResource):
 
           region_id: Region ID
 
-          group_id: Security group ID
+          security_group_id: Security group ID
 
           rule_id: Security group rule ID
 
@@ -215,16 +215,16 @@ class RulesResource(RulesResourceCustomMixin, SyncAPIResource):
             project_id = self._client._get_cloud_project_id_path_param()
         if region_id is None:
             region_id = self._client._get_cloud_region_id_path_param()
-        if not group_id:
-            raise ValueError(f"Expected a non-empty value for `group_id` but received {group_id!r}")
+        if not security_group_id:
+            raise ValueError(f"Expected a non-empty value for `security_group_id` but received {security_group_id!r}")
         if not rule_id:
             raise ValueError(f"Expected a non-empty value for `rule_id` but received {rule_id!r}")
         return self._delete(
             path_template(
-                "/cloud/v2/security_groups/{project_id}/{region_id}/{group_id}/rules/{rule_id}",
+                "/cloud/v2/security_groups/{project_id}/{region_id}/{security_group_id}/rules/{rule_id}",
                 project_id=project_id,
                 region_id=region_id,
-                group_id=group_id,
+                security_group_id=security_group_id,
                 rule_id=rule_id,
             ),
             options=make_request_options(
@@ -381,7 +381,7 @@ class AsyncRulesResource(AsyncRulesResourceCustomMixin, AsyncAPIResource):
 
     async def create(
         self,
-        group_id: str,
+        security_group_id: str,
         *,
         project_id: int | None = None,
         region_id: int | None = None,
@@ -441,7 +441,7 @@ class AsyncRulesResource(AsyncRulesResourceCustomMixin, AsyncAPIResource):
 
           region_id: Region ID
 
-          group_id: Security group ID
+          security_group_id: Security group ID
 
           direction: Ingress or egress, which is the direction in which the security group is applied
 
@@ -453,7 +453,7 @@ class AsyncRulesResource(AsyncRulesResourceCustomMixin, AsyncAPIResource):
 
           port_range_min: The minimum port number in the range that is matched by the security group rule
 
-          protocol: V2 protocol enum without 'any'. Use null for all protocols instead.
+          protocol: Protocol of a security group rule.
 
           remote_group_id: The remote group UUID to associate with this security group
 
@@ -471,14 +471,14 @@ class AsyncRulesResource(AsyncRulesResourceCustomMixin, AsyncAPIResource):
             project_id = self._client._get_cloud_project_id_path_param()
         if region_id is None:
             region_id = self._client._get_cloud_region_id_path_param()
-        if not group_id:
-            raise ValueError(f"Expected a non-empty value for `group_id` but received {group_id!r}")
+        if not security_group_id:
+            raise ValueError(f"Expected a non-empty value for `security_group_id` but received {security_group_id!r}")
         return await self._post(
             path_template(
-                "/cloud/v2/security_groups/{project_id}/{region_id}/{group_id}/rules",
+                "/cloud/v2/security_groups/{project_id}/{region_id}/{security_group_id}/rules",
                 project_id=project_id,
                 region_id=region_id,
-                group_id=group_id,
+                security_group_id=security_group_id,
             ),
             body=await async_maybe_transform(
                 {
@@ -505,7 +505,7 @@ class AsyncRulesResource(AsyncRulesResourceCustomMixin, AsyncAPIResource):
         *,
         project_id: int | None = None,
         region_id: int | None = None,
-        group_id: str,
+        security_group_id: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -527,7 +527,7 @@ class AsyncRulesResource(AsyncRulesResourceCustomMixin, AsyncAPIResource):
 
           region_id: Region ID
 
-          group_id: Security group ID
+          security_group_id: Security group ID
 
           rule_id: Security group rule ID
 
@@ -543,16 +543,16 @@ class AsyncRulesResource(AsyncRulesResourceCustomMixin, AsyncAPIResource):
             project_id = self._client._get_cloud_project_id_path_param()
         if region_id is None:
             region_id = self._client._get_cloud_region_id_path_param()
-        if not group_id:
-            raise ValueError(f"Expected a non-empty value for `group_id` but received {group_id!r}")
+        if not security_group_id:
+            raise ValueError(f"Expected a non-empty value for `security_group_id` but received {security_group_id!r}")
         if not rule_id:
             raise ValueError(f"Expected a non-empty value for `rule_id` but received {rule_id!r}")
         return await self._delete(
             path_template(
-                "/cloud/v2/security_groups/{project_id}/{region_id}/{group_id}/rules/{rule_id}",
+                "/cloud/v2/security_groups/{project_id}/{region_id}/{security_group_id}/rules/{rule_id}",
                 project_id=project_id,
                 region_id=region_id,
-                group_id=group_id,
+                security_group_id=security_group_id,
                 rule_id=rule_id,
             ),
             options=make_request_options(

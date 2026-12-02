@@ -279,7 +279,9 @@ class PortsResource(PortsResourceCustomMixin, SyncAPIResource):
           in that subnet, in the order the port reports them, so a shorter list releases
           the addresses at the end of that order. A request can replace all current
           addresses. A port an instance holds takes its addresses from one subnet per IP
-          version, because the guest reaches one address range per version
+          version, because the guest reaches one address range per version. A reserved
+          fixed IP takes one address of each IP version, except on a dedicated public
+          network
 
         **Public network:** port security and allowed address pairs cannot be changed on
         ports in the region's public network. IP assignments can. To add an address
@@ -308,7 +310,8 @@ class PortsResource(PortsResourceCustomMixin, SyncAPIResource):
               port's network, and a port an instance holds supports one subnet per IP version.
               An entry without `ip_address` keeps an address the port already has in that
               subnet, in the order the port reports them, or takes a free one when the port
-              has none. Addresses that no entry keeps are released.
+              has none. Addresses that no entry keeps are released. A reserved fixed IP takes
+              one address of each IP version, except on a dedicated public network.
 
           port_security_enabled: When true, the network driver enforces port security on this port (anti-spoofing
               checks and security-group filtering apply). When false, all traffic is allowed
@@ -953,7 +956,9 @@ class AsyncPortsResource(AsyncPortsResourceCustomMixin, AsyncAPIResource):
           in that subnet, in the order the port reports them, so a shorter list releases
           the addresses at the end of that order. A request can replace all current
           addresses. A port an instance holds takes its addresses from one subnet per IP
-          version, because the guest reaches one address range per version
+          version, because the guest reaches one address range per version. A reserved
+          fixed IP takes one address of each IP version, except on a dedicated public
+          network
 
         **Public network:** port security and allowed address pairs cannot be changed on
         ports in the region's public network. IP assignments can. To add an address
@@ -982,7 +987,8 @@ class AsyncPortsResource(AsyncPortsResourceCustomMixin, AsyncAPIResource):
               port's network, and a port an instance holds supports one subnet per IP version.
               An entry without `ip_address` keeps an address the port already has in that
               subnet, in the order the port reports them, or takes a free one when the port
-              has none. Addresses that no entry keeps are released.
+              has none. Addresses that no entry keeps are released. A reserved fixed IP takes
+              one address of each IP version, except on a dedicated public network.
 
           port_security_enabled: When true, the network driver enforces port security on this port (anti-spoofing
               checks and security-group filtering apply). When false, all traffic is allowed

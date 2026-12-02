@@ -25,7 +25,13 @@ class NewReservedFixedIPExternalSerializer(TypedDict, total=False):
     """Region ID"""
 
     type: Required[Literal["external"]]
-    """Must be 'external'"""
+    """Type of the reserved fixed IP.
+
+    `external`: the platform selects an address in a public network. `subnet`: an
+    address in the subnet `subnet_id`. `any_subnet`: an address in a subnet of the
+    network `network_id`. `ip_address`: the address `ip_address` in the network
+    `network_id`. `port`: the address of the port `port_id`.
+    """
 
     ip_family: Optional[InterfaceIPFamily]
     """Which subnets should be selected: IPv4, IPv6 or use dual stack."""
@@ -45,7 +51,13 @@ class NewReservedFixedIPSpecificSubnetSerializer(TypedDict, total=False):
     """Reserved fixed IP will be allocated in this subnet"""
 
     type: Required[Literal["subnet"]]
-    """Must be 'subnet'."""
+    """Type of the reserved fixed IP.
+
+    `external`: the platform selects an address in a public network. `subnet`: an
+    address in the subnet `subnet_id`. `any_subnet`: an address in a subnet of the
+    network `network_id`. `ip_address`: the address `ip_address` in the network
+    `network_id`. `port`: the address of the port `port_id`.
+    """
 
     is_vip: bool
     """If reserved fixed IP is a VIP"""
@@ -62,7 +74,13 @@ class NewReservedFixedIPAnySubnetSerializer(TypedDict, total=False):
     """Reserved fixed IP will be allocated in a subnet of this network"""
 
     type: Required[Literal["any_subnet"]]
-    """Must be 'any_subnet'."""
+    """Type of the reserved fixed IP.
+
+    `external`: the platform selects an address in a public network. `subnet`: an
+    address in the subnet `subnet_id`. `any_subnet`: an address in a subnet of the
+    network `network_id`. `ip_address`: the address `ip_address` in the network
+    `network_id`. `port`: the address of the port `port_id`.
+    """
 
     ip_family: Optional[InterfaceIPFamily]
     """Which subnets should be selected: IPv4, IPv6 or use dual stack."""
@@ -85,7 +103,13 @@ class NewReservedFixedIPSpecificIPAddressSerializer(TypedDict, total=False):
     """Reserved fixed IP will be allocated in a subnet of this network"""
 
     type: Required[Literal["ip_address"]]
-    """Must be 'ip_address'."""
+    """Type of the reserved fixed IP.
+
+    `external`: the platform selects an address in a public network. `subnet`: an
+    address in the subnet `subnet_id`. `any_subnet`: an address in a subnet of the
+    network `network_id`. `ip_address`: the address `ip_address` in the network
+    `network_id`. `port`: the address of the port `port_id`.
+    """
 
     is_vip: bool
     """If reserved fixed IP is a VIP"""
@@ -105,7 +129,13 @@ class NewReservedFixedIPSpecificPortSerializer(TypedDict, total=False):
     """
 
     type: Required[Literal["port"]]
-    """Must be 'port'."""
+    """Type of the reserved fixed IP.
+
+    `external`: the platform selects an address in a public network. `subnet`: an
+    address in the subnet `subnet_id`. `any_subnet`: an address in a subnet of the
+    network `network_id`. `ip_address`: the address `ip_address` in the network
+    `network_id`. `port`: the address of the port `port_id`.
+    """
 
 
 ReservedFixedIPCreateParams: TypeAlias = Union[

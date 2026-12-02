@@ -22,7 +22,7 @@ class TestRules:
     @parametrize
     def test_method_create(self, client: Gcore) -> None:
         rule = client.cloud.security_groups.rules.create(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
             direction="ingress",
@@ -32,7 +32,7 @@ class TestRules:
     @parametrize
     def test_method_create_with_all_params(self, client: Gcore) -> None:
         rule = client.cloud.security_groups.rules.create(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
             direction="ingress",
@@ -49,7 +49,7 @@ class TestRules:
     @parametrize
     def test_raw_response_create(self, client: Gcore) -> None:
         response = client.cloud.security_groups.rules.with_raw_response.create(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
             direction="ingress",
@@ -63,7 +63,7 @@ class TestRules:
     @parametrize
     def test_streaming_response_create(self, client: Gcore) -> None:
         with client.cloud.security_groups.rules.with_streaming_response.create(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
             direction="ingress",
@@ -78,9 +78,9 @@ class TestRules:
 
     @parametrize
     def test_path_params_create(self, client: Gcore) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `group_id` but received ''"):
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `security_group_id` but received ''"):
             client.cloud.security_groups.rules.with_raw_response.create(
-                group_id="",
+                security_group_id="",
                 project_id=1,
                 region_id=1,
                 direction="ingress",
@@ -92,7 +92,7 @@ class TestRules:
             rule_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
         )
         assert_matches_type(TaskIDList, rule, path=["response"])
 
@@ -102,7 +102,7 @@ class TestRules:
             rule_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
         )
 
         assert response.is_closed is True
@@ -116,7 +116,7 @@ class TestRules:
             rule_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -128,12 +128,12 @@ class TestRules:
 
     @parametrize
     def test_path_params_delete(self, client: Gcore) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `group_id` but received ''"):
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `security_group_id` but received ''"):
             client.cloud.security_groups.rules.with_raw_response.delete(
                 rule_id="00000000-0000-4000-8000-000000000000",
                 project_id=1,
                 region_id=1,
-                group_id="",
+                security_group_id="",
             )
 
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `rule_id` but received ''"):
@@ -141,7 +141,7 @@ class TestRules:
                 rule_id="",
                 project_id=1,
                 region_id=1,
-                group_id="00000000-0000-4000-8000-000000000000",
+                security_group_id="00000000-0000-4000-8000-000000000000",
             )
 
     @parametrize
@@ -227,7 +227,7 @@ class TestAsyncRules:
     @parametrize
     async def test_method_create(self, async_client: AsyncGcore) -> None:
         rule = await async_client.cloud.security_groups.rules.create(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
             direction="ingress",
@@ -237,7 +237,7 @@ class TestAsyncRules:
     @parametrize
     async def test_method_create_with_all_params(self, async_client: AsyncGcore) -> None:
         rule = await async_client.cloud.security_groups.rules.create(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
             direction="ingress",
@@ -254,7 +254,7 @@ class TestAsyncRules:
     @parametrize
     async def test_raw_response_create(self, async_client: AsyncGcore) -> None:
         response = await async_client.cloud.security_groups.rules.with_raw_response.create(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
             direction="ingress",
@@ -268,7 +268,7 @@ class TestAsyncRules:
     @parametrize
     async def test_streaming_response_create(self, async_client: AsyncGcore) -> None:
         async with async_client.cloud.security_groups.rules.with_streaming_response.create(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
             direction="ingress",
@@ -283,9 +283,9 @@ class TestAsyncRules:
 
     @parametrize
     async def test_path_params_create(self, async_client: AsyncGcore) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `group_id` but received ''"):
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `security_group_id` but received ''"):
             await async_client.cloud.security_groups.rules.with_raw_response.create(
-                group_id="",
+                security_group_id="",
                 project_id=1,
                 region_id=1,
                 direction="ingress",
@@ -297,7 +297,7 @@ class TestAsyncRules:
             rule_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
         )
         assert_matches_type(TaskIDList, rule, path=["response"])
 
@@ -307,7 +307,7 @@ class TestAsyncRules:
             rule_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
         )
 
         assert response.is_closed is True
@@ -321,7 +321,7 @@ class TestAsyncRules:
             rule_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -333,12 +333,12 @@ class TestAsyncRules:
 
     @parametrize
     async def test_path_params_delete(self, async_client: AsyncGcore) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `group_id` but received ''"):
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `security_group_id` but received ''"):
             await async_client.cloud.security_groups.rules.with_raw_response.delete(
                 rule_id="00000000-0000-4000-8000-000000000000",
                 project_id=1,
                 region_id=1,
-                group_id="",
+                security_group_id="",
             )
 
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `rule_id` but received ''"):
@@ -346,7 +346,7 @@ class TestAsyncRules:
                 rule_id="",
                 project_id=1,
                 region_id=1,
-                group_id="00000000-0000-4000-8000-000000000000",
+                security_group_id="00000000-0000-4000-8000-000000000000",
             )
 
     @parametrize

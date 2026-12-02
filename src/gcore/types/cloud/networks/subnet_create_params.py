@@ -30,7 +30,8 @@ class SubnetCreateParams(TypedDict, total=False):
     connect_to_network_router: bool
     """True if the network's router should get a gateway in this subnet.
 
-    Must be explicitly 'false' when `gateway_ip` is null.
+    Must be explicitly 'false' when the subnet has no gateway IP (`enable_gateway`
+    is false or `gateway_ip` is null).
     """
 
     dns_nameservers: Optional[SequenceNotStr[str]]
@@ -38,6 +39,14 @@ class SubnetCreateParams(TypedDict, total=False):
 
     enable_dhcp: bool
     """True if DHCP should be enabled"""
+
+    enable_gateway: bool
+    """Set to false for a subnet without a gateway IP.
+
+    Then omit `gateway_ip` or set it to null. Set to true for a subnet with a
+    gateway IP. Then omit `gateway_ip` or set it to an address. If omitted,
+    `gateway_ip` alone sets the gateway.
+    """
 
     gateway_ip: Optional[str]
     """Default GW IPv4 address to advertise in DHCP routes in this subnet.

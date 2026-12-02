@@ -181,7 +181,8 @@ class VolumesResource(VolumesResourceCustomMixin, SyncAPIResource):
 
           name: Volume name
 
-          snapshot_id: Snapshot ID
+          snapshot_id: ID of the source snapshot used to create the volume. Required when `source` is
+              `snapshot`.
 
           source: Volume source type
 
@@ -1045,7 +1046,8 @@ class AsyncVolumesResource(AsyncVolumesResourceCustomMixin, AsyncAPIResource):
 
           name: Volume name
 
-          snapshot_id: Snapshot ID
+          snapshot_id: ID of the source snapshot used to create the volume. Required when `source` is
+              `snapshot`.
 
           source: Volume source type
 

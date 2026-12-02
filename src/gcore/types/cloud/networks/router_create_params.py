@@ -2,17 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable, Optional
-from typing_extensions import Literal, Required, TypeAlias, TypedDict
+from typing import Iterable, Optional
+from typing_extensions import Literal, Required, TypedDict
 
-__all__ = [
-    "RouterCreateParams",
-    "ExternalGatewayInfo",
-    "ExternalGatewayInfoRouterExternalManualGwSerializer",
-    "ExternalGatewayInfoRouterExternalDefaultGwSerializer",
-    "Interface",
-    "Route",
-]
+__all__ = ["RouterCreateParams", "ExternalGatewayInfo", "Interface", "Route"]
 
 
 class RouterCreateParams(TypedDict, total=False):
@@ -28,9 +21,8 @@ class RouterCreateParams(TypedDict, total=False):
     external_gateway_info: Optional[ExternalGatewayInfo]
     """External gateway configuration.
 
-    Use type 'default' to let the platform automatically select the external
-    network, or type 'manual' to specify a particular external network via
-    `network_id`. If omitted, the router is created without an external gateway.
+    Omit `network_id` to let the platform select the external network. If omitted,
+    the router is created without an external gateway.
     """
 
     interfaces: Optional[Iterable[Interface]]
@@ -40,36 +32,20 @@ class RouterCreateParams(TypedDict, total=False):
     """List of custom routes."""
 
 
-class ExternalGatewayInfoRouterExternalManualGwSerializer(TypedDict, total=False):
-    network_id: Required[str]
-    """ID of the external network to connect the router to."""
+class ExternalGatewayInfo(TypedDict, total=False):
+    """External gateway configuration.
+
+    Omit `network_id` to let the platform select the external network. If omitted, the router is created without an external gateway.
+    """
 
     enable_snat: bool
     """Is SNAT enabled. Defaults to true."""
 
-    type: Literal["manual"]
-    """Gateway type.
+    network_id: str
+    """ID of the external network to connect the router to.
 
-    Use 'manual' to explicitly specify which external network the router connects to
-    via `network_id`. Required for PATCH/update operations.
+    If omitted, the platform selects one.
     """
-
-
-class ExternalGatewayInfoRouterExternalDefaultGwSerializer(TypedDict, total=False):
-    enable_snat: bool
-    """Is SNAT enabled. Defaults to true."""
-
-    type: Literal["default"]
-    """Gateway type.
-
-    Use 'default' to let the platform automatically select the external network for
-    the router's region. No `network_id` is needed. Only valid on create.
-    """
-
-
-ExternalGatewayInfo: TypeAlias = Union[
-    ExternalGatewayInfoRouterExternalManualGwSerializer, ExternalGatewayInfoRouterExternalDefaultGwSerializer
-]
 
 
 class Interface(TypedDict, total=False):
@@ -77,7 +53,7 @@ class Interface(TypedDict, total=False):
     """id of the subnet to attach to."""
 
     type: Literal["subnet"]
-    """must be 'subnet'."""
+    """Interface type. `subnet`: attach the router to the subnet `subnet_id`."""
 
 
 class Route(TypedDict, total=False):

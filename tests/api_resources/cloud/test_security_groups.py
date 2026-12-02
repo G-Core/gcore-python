@@ -84,7 +84,7 @@ class TestSecurityGroups:
     @parametrize
     def test_method_update(self, client: Gcore) -> None:
         security_group = client.cloud.security_groups.update(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
         )
@@ -93,7 +93,7 @@ class TestSecurityGroups:
     @parametrize
     def test_method_update_with_all_params(self, client: Gcore) -> None:
         security_group = client.cloud.security_groups.update(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
             description="Some description",
@@ -120,7 +120,7 @@ class TestSecurityGroups:
     @parametrize
     def test_raw_response_update(self, client: Gcore) -> None:
         response = client.cloud.security_groups.with_raw_response.update(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
         )
@@ -133,7 +133,7 @@ class TestSecurityGroups:
     @parametrize
     def test_streaming_response_update(self, client: Gcore) -> None:
         with client.cloud.security_groups.with_streaming_response.update(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
         ) as response:
@@ -147,9 +147,9 @@ class TestSecurityGroups:
 
     @parametrize
     def test_path_params_update(self, client: Gcore) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `group_id` but received ''"):
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `security_group_id` but received ''"):
             client.cloud.security_groups.with_raw_response.update(
-                group_id="",
+                security_group_id="",
                 project_id=1,
                 region_id=1,
             )
@@ -458,7 +458,7 @@ class TestAsyncSecurityGroups:
     @parametrize
     async def test_method_update(self, async_client: AsyncGcore) -> None:
         security_group = await async_client.cloud.security_groups.update(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
         )
@@ -467,7 +467,7 @@ class TestAsyncSecurityGroups:
     @parametrize
     async def test_method_update_with_all_params(self, async_client: AsyncGcore) -> None:
         security_group = await async_client.cloud.security_groups.update(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
             description="Some description",
@@ -494,7 +494,7 @@ class TestAsyncSecurityGroups:
     @parametrize
     async def test_raw_response_update(self, async_client: AsyncGcore) -> None:
         response = await async_client.cloud.security_groups.with_raw_response.update(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
         )
@@ -507,7 +507,7 @@ class TestAsyncSecurityGroups:
     @parametrize
     async def test_streaming_response_update(self, async_client: AsyncGcore) -> None:
         async with async_client.cloud.security_groups.with_streaming_response.update(
-            group_id="00000000-0000-4000-8000-000000000000",
+            security_group_id="00000000-0000-4000-8000-000000000000",
             project_id=1,
             region_id=1,
         ) as response:
@@ -521,9 +521,9 @@ class TestAsyncSecurityGroups:
 
     @parametrize
     async def test_path_params_update(self, async_client: AsyncGcore) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `group_id` but received ''"):
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `security_group_id` but received ''"):
             await async_client.cloud.security_groups.with_raw_response.update(
-                group_id="",
+                security_group_id="",
                 project_id=1,
                 region_id=1,
             )

@@ -24,6 +24,14 @@ class SubnetUpdateParams(TypedDict, total=False):
     enable_dhcp: bool
     """True if DHCP should be enabled"""
 
+    enable_gateway: bool
+    """Set to false for a subnet without a gateway IP.
+
+    Then omit `gateway_ip` or set it to null. Set to true for a subnet with a
+    gateway IP. Then omit `gateway_ip` or set it to an address. If omitted,
+    `gateway_ip` alone sets the gateway.
+    """
+
     gateway_ip: Optional[str]
     """Default GW IPv4 address to advertise in DHCP routes in this subnet.
 

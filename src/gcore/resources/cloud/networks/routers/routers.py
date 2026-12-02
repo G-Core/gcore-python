@@ -94,10 +94,8 @@ class RoutersResource(RoutersResourceCustomMixin, SyncAPIResource):
 
           name: name of router
 
-          external_gateway_info: External gateway configuration. Use type 'default' to let the platform
-              automatically select the external network, or type 'manual' to specify a
-              particular external network via `network_id`. If omitted, the router is created
-              without an external gateway.
+          external_gateway_info: External gateway configuration. Omit `network_id` to let the platform select the
+              external network. If omitted, the router is created without an external gateway.
 
           interfaces: List of interfaces to attach to router immediately after creation.
 
@@ -161,9 +159,7 @@ class RoutersResource(RoutersResourceCustomMixin, SyncAPIResource):
 
           router_id: Router ID
 
-          external_gateway_info: New external gateway configuration. Only type 'manual' is accepted on update, so
-              you must provide the `network_id` of the external network. Set to null to remove
-              the external gateway.
+          external_gateway_info: New external gateway configuration. Set to null to remove the external gateway.
 
           name: New name of router
 
@@ -538,10 +534,8 @@ class AsyncRoutersResource(AsyncRoutersResourceCustomMixin, AsyncAPIResource):
 
           name: name of router
 
-          external_gateway_info: External gateway configuration. Use type 'default' to let the platform
-              automatically select the external network, or type 'manual' to specify a
-              particular external network via `network_id`. If omitted, the router is created
-              without an external gateway.
+          external_gateway_info: External gateway configuration. Omit `network_id` to let the platform select the
+              external network. If omitted, the router is created without an external gateway.
 
           interfaces: List of interfaces to attach to router immediately after creation.
 
@@ -605,9 +599,7 @@ class AsyncRoutersResource(AsyncRoutersResourceCustomMixin, AsyncAPIResource):
 
           router_id: Router ID
 
-          external_gateway_info: New external gateway configuration. Only type 'manual' is accepted on update, so
-              you must provide the `network_id` of the external network. Set to null to remove
-              the external gateway.
+          external_gateway_info: New external gateway configuration. Set to null to remove the external gateway.
 
           name: New name of router
 

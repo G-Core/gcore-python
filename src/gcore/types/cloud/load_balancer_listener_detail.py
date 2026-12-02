@@ -45,10 +45,12 @@ class LoadBalancerListenerDetail(BaseModel):
     The value is null if the listener has no default pool.
     """
 
-    insert_headers: Dict[str, object]
-    """Dictionary of additional header insertion into HTTP headers.
+    insert_headers: Dict[str, str]
+    """Headers that the load balancer adds to the HTTP requests.
 
-    Only used with HTTP and `TERMINATED_HTTPS` protocols.
+    The key is the header name. The value is `true` when the load balancer adds the
+    header and `false` when it does not. Only for the HTTP and `TERMINATED_HTTPS`
+    protocols.
     """
 
     insert_x_forwarded: bool
@@ -68,7 +70,7 @@ class LoadBalancerListenerDetail(BaseModel):
     """Listener operating status"""
 
     pool_count: int
-    """Number of pools (for UI)"""
+    """Number of pools"""
 
     protocol: LbListenerProtocol
     """Load balancer protocol"""

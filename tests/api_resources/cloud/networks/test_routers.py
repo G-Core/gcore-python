@@ -38,7 +38,7 @@ class TestRouters:
             name="my_wonderful_router",
             external_gateway_info={
                 "enable_snat": True,
-                "type": "default",
+                "network_id": "3d1e9779-b8ad-4c8e-a1a4-0a03671f07f7",
             },
             interfaces=[
                 {
@@ -101,7 +101,6 @@ class TestRouters:
             external_gateway_info={
                 "network_id": "d7745dcf-b302-4795-9d61-6cc52487af48",
                 "enable_snat": False,
-                "type": "manual",
             },
             name="my_renamed_router",
             routes=[
@@ -421,7 +420,7 @@ class TestAsyncRouters:
             name="my_wonderful_router",
             external_gateway_info={
                 "enable_snat": True,
-                "type": "default",
+                "network_id": "3d1e9779-b8ad-4c8e-a1a4-0a03671f07f7",
             },
             interfaces=[
                 {
@@ -484,7 +483,6 @@ class TestAsyncRouters:
             external_gateway_info={
                 "network_id": "d7745dcf-b302-4795-9d61-6cc52487af48",
                 "enable_snat": False,
-                "type": "manual",
             },
             name="my_renamed_router",
             routes=[

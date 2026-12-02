@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from typing import Iterable, Optional
-from typing_extensions import Literal
 
 import httpx
 
@@ -72,7 +71,7 @@ class ListenersResource(ListenersResourceCustomMixin, SyncAPIResource):
         connection_limit: int | Omit = omit,
         default_pool_id: str | Omit = omit,
         insert_x_forwarded: bool | Omit = omit,
-        secret_id: Literal[""] | Omit = omit,
+        secret_id: str | Omit = omit,
         sni_secret_id: SequenceNotStr[str] | Omit = omit,
         timeout_client_data: Optional[int] | Omit = omit,
         timeout_member_connect: Optional[int] | Omit = omit,
@@ -492,7 +491,7 @@ class AsyncListenersResource(AsyncListenersResourceCustomMixin, AsyncAPIResource
         connection_limit: int | Omit = omit,
         default_pool_id: str | Omit = omit,
         insert_x_forwarded: bool | Omit = omit,
-        secret_id: Literal[""] | Omit = omit,
+        secret_id: str | Omit = omit,
         sni_secret_id: SequenceNotStr[str] | Omit = omit,
         timeout_client_data: Optional[int] | Omit = omit,
         timeout_member_connect: Optional[int] | Omit = omit,

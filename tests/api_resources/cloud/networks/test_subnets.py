@@ -40,6 +40,7 @@ class TestSubnets:
             connect_to_network_router=True,
             dns_nameservers=["8.8.4.4", "1.1.1.1"],
             enable_dhcp=True,
+            enable_gateway=True,
             gateway_ip="192.168.10.1",
             host_routes=[
                 {
@@ -102,6 +103,7 @@ class TestSubnets:
             region_id=1,
             dns_nameservers=["8.8.4.4", "1.1.1.1"],
             enable_dhcp=True,
+            enable_gateway=True,
             gateway_ip="192.168.10.1",
             host_routes=[
                 {
@@ -323,6 +325,7 @@ class TestAsyncSubnets:
             connect_to_network_router=True,
             dns_nameservers=["8.8.4.4", "1.1.1.1"],
             enable_dhcp=True,
+            enable_gateway=True,
             gateway_ip="192.168.10.1",
             host_routes=[
                 {
@@ -385,6 +388,7 @@ class TestAsyncSubnets:
             region_id=1,
             dns_nameservers=["8.8.4.4", "1.1.1.1"],
             enable_dhcp=True,
+            enable_gateway=True,
             gateway_ip="192.168.10.1",
             host_routes=[
                 {

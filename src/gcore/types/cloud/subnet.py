@@ -36,6 +36,9 @@ class Subnet(BaseModel):
     enable_dhcp: bool
     """True if DHCP should be enabled"""
 
+    enable_gateway: bool
+    """True when the subnet has a gateway IP."""
+
     gateway_ip: Optional[str] = None
     """Default GW IPv4 address, advertised in DHCP routes of this subnet.
 

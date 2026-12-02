@@ -88,7 +88,7 @@ class SecurityGroupsResourceCustomMixin:
 
     def update_and_poll(
         self,
-        group_id: str,
+        security_group_id: str,
         *,
         project_id: int | None = None,
         region_id: int | None = None,
@@ -109,7 +109,7 @@ class SecurityGroupsResourceCustomMixin:
         Update security group and poll for the result. Only the first task will be polled. If you need to poll more tasks, use the `tasks.poll` method.
         """
         response = self.update(
-            group_id=group_id,
+            security_group_id=security_group_id,
             project_id=project_id,
             region_id=region_id,
             description=description,
@@ -131,7 +131,7 @@ class SecurityGroupsResourceCustomMixin:
         return cast(
             SecurityGroup,
             self.get(
-                group_id=group_id,
+                group_id=security_group_id,
                 project_id=project_id,
                 region_id=region_id,
                 extra_headers=extra_headers,
@@ -210,7 +210,7 @@ class AsyncSecurityGroupsResourceCustomMixin:
 
     async def update_and_poll(
         self,
-        group_id: str,
+        security_group_id: str,
         *,
         project_id: int | None = None,
         region_id: int | None = None,
@@ -231,7 +231,7 @@ class AsyncSecurityGroupsResourceCustomMixin:
         Update security group and poll for the result. Only the first task will be polled. If you need to poll more tasks, use the `tasks.poll` method.
         """
         response = await self.update(
-            group_id=group_id,
+            security_group_id=security_group_id,
             project_id=project_id,
             region_id=region_id,
             description=description,
@@ -253,7 +253,7 @@ class AsyncSecurityGroupsResourceCustomMixin:
         return cast(
             SecurityGroup,
             await self.get(
-                group_id=group_id,
+                group_id=security_group_id,
                 project_id=project_id,
                 region_id=region_id,
                 extra_headers=extra_headers,

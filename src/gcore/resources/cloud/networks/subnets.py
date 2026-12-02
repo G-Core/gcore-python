@@ -65,6 +65,7 @@ class SubnetsResource(SubnetsResourceCustomMixin, SyncAPIResource):
         connect_to_network_router: bool | Omit = omit,
         dns_nameservers: Optional[SequenceNotStr[str]] | Omit = omit,
         enable_dhcp: bool | Omit = omit,
+        enable_gateway: bool | Omit = omit,
         gateway_ip: Optional[str] | Omit = omit,
         host_routes: Optional[Iterable[subnet_create_params.HostRoute]] | Omit = omit,
         ip_version: IPVersion | Omit = omit,
@@ -92,11 +93,16 @@ class SubnetsResource(SubnetsResourceCustomMixin, SyncAPIResource):
           network_id: Network ID
 
           connect_to_network_router: True if the network's router should get a gateway in this subnet. Must be
-              explicitly 'false' when `gateway_ip` is null.
+              explicitly 'false' when the subnet has no gateway IP (`enable_gateway` is false
+              or `gateway_ip` is null).
 
           dns_nameservers: List IP addresses of DNS servers to advertise via DHCP.
 
           enable_dhcp: True if DHCP should be enabled
+
+          enable_gateway: Set to false for a subnet without a gateway IP. Then omit `gateway_ip` or set it
+              to null. Set to true for a subnet with a gateway IP. Then omit `gateway_ip` or
+              set it to an address. If omitted, `gateway_ip` alone sets the gateway.
 
           gateway_ip: Default GW IPv4 address to advertise in DHCP routes in this subnet. Omit this
               field to let the cloud backend allocate it automatically. Set to null if no
@@ -141,6 +147,7 @@ class SubnetsResource(SubnetsResourceCustomMixin, SyncAPIResource):
                     "connect_to_network_router": connect_to_network_router,
                     "dns_nameservers": dns_nameservers,
                     "enable_dhcp": enable_dhcp,
+                    "enable_gateway": enable_gateway,
                     "gateway_ip": gateway_ip,
                     "host_routes": host_routes,
                     "ip_version": ip_version,
@@ -163,6 +170,7 @@ class SubnetsResource(SubnetsResourceCustomMixin, SyncAPIResource):
         region_id: int | None = None,
         dns_nameservers: Optional[SequenceNotStr[str]] | Omit = omit,
         enable_dhcp: bool | Omit = omit,
+        enable_gateway: bool | Omit = omit,
         gateway_ip: Optional[str] | Omit = omit,
         host_routes: Optional[Iterable[subnet_update_params.HostRoute]] | Omit = omit,
         name: Optional[str] | Omit = omit,
@@ -187,6 +195,10 @@ class SubnetsResource(SubnetsResourceCustomMixin, SyncAPIResource):
           dns_nameservers: List IP addresses of DNS servers to advertise via DHCP.
 
           enable_dhcp: True if DHCP should be enabled
+
+          enable_gateway: Set to false for a subnet without a gateway IP. Then omit `gateway_ip` or set it
+              to null. Set to true for a subnet with a gateway IP. Then omit `gateway_ip` or
+              set it to an address. If omitted, `gateway_ip` alone sets the gateway.
 
           gateway_ip: Default GW IPv4 address to advertise in DHCP routes in this subnet. Omit this
               field to let the cloud backend allocate it automatically. Set to null if no
@@ -244,6 +256,7 @@ class SubnetsResource(SubnetsResourceCustomMixin, SyncAPIResource):
                 {
                     "dns_nameservers": dns_nameservers,
                     "enable_dhcp": enable_dhcp,
+                    "enable_gateway": enable_gateway,
                     "gateway_ip": gateway_ip,
                     "host_routes": host_routes,
                     "name": name,
@@ -492,6 +505,7 @@ class AsyncSubnetsResource(AsyncSubnetsResourceCustomMixin, AsyncAPIResource):
         connect_to_network_router: bool | Omit = omit,
         dns_nameservers: Optional[SequenceNotStr[str]] | Omit = omit,
         enable_dhcp: bool | Omit = omit,
+        enable_gateway: bool | Omit = omit,
         gateway_ip: Optional[str] | Omit = omit,
         host_routes: Optional[Iterable[subnet_create_params.HostRoute]] | Omit = omit,
         ip_version: IPVersion | Omit = omit,
@@ -519,11 +533,16 @@ class AsyncSubnetsResource(AsyncSubnetsResourceCustomMixin, AsyncAPIResource):
           network_id: Network ID
 
           connect_to_network_router: True if the network's router should get a gateway in this subnet. Must be
-              explicitly 'false' when `gateway_ip` is null.
+              explicitly 'false' when the subnet has no gateway IP (`enable_gateway` is false
+              or `gateway_ip` is null).
 
           dns_nameservers: List IP addresses of DNS servers to advertise via DHCP.
 
           enable_dhcp: True if DHCP should be enabled
+
+          enable_gateway: Set to false for a subnet without a gateway IP. Then omit `gateway_ip` or set it
+              to null. Set to true for a subnet with a gateway IP. Then omit `gateway_ip` or
+              set it to an address. If omitted, `gateway_ip` alone sets the gateway.
 
           gateway_ip: Default GW IPv4 address to advertise in DHCP routes in this subnet. Omit this
               field to let the cloud backend allocate it automatically. Set to null if no
@@ -568,6 +587,7 @@ class AsyncSubnetsResource(AsyncSubnetsResourceCustomMixin, AsyncAPIResource):
                     "connect_to_network_router": connect_to_network_router,
                     "dns_nameservers": dns_nameservers,
                     "enable_dhcp": enable_dhcp,
+                    "enable_gateway": enable_gateway,
                     "gateway_ip": gateway_ip,
                     "host_routes": host_routes,
                     "ip_version": ip_version,
@@ -590,6 +610,7 @@ class AsyncSubnetsResource(AsyncSubnetsResourceCustomMixin, AsyncAPIResource):
         region_id: int | None = None,
         dns_nameservers: Optional[SequenceNotStr[str]] | Omit = omit,
         enable_dhcp: bool | Omit = omit,
+        enable_gateway: bool | Omit = omit,
         gateway_ip: Optional[str] | Omit = omit,
         host_routes: Optional[Iterable[subnet_update_params.HostRoute]] | Omit = omit,
         name: Optional[str] | Omit = omit,
@@ -614,6 +635,10 @@ class AsyncSubnetsResource(AsyncSubnetsResourceCustomMixin, AsyncAPIResource):
           dns_nameservers: List IP addresses of DNS servers to advertise via DHCP.
 
           enable_dhcp: True if DHCP should be enabled
+
+          enable_gateway: Set to false for a subnet without a gateway IP. Then omit `gateway_ip` or set it
+              to null. Set to true for a subnet with a gateway IP. Then omit `gateway_ip` or
+              set it to an address. If omitted, `gateway_ip` alone sets the gateway.
 
           gateway_ip: Default GW IPv4 address to advertise in DHCP routes in this subnet. Omit this
               field to let the cloud backend allocate it automatically. Set to null if no
@@ -671,6 +696,7 @@ class AsyncSubnetsResource(AsyncSubnetsResourceCustomMixin, AsyncAPIResource):
                 {
                     "dns_nameservers": dns_nameservers,
                     "enable_dhcp": enable_dhcp,
+                    "enable_gateway": enable_gateway,
                     "gateway_ip": gateway_ip,
                     "host_routes": host_routes,
                     "name": name,

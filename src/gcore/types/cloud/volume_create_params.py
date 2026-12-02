@@ -77,7 +77,10 @@ class CreateVolumeFromSnapshotSerializer(TypedDict, total=False):
     """Volume name"""
 
     snapshot_id: Required[str]
-    """Snapshot ID"""
+    """ID of the source snapshot used to create the volume.
+
+    Required when `source` is `snapshot`.
+    """
 
     source: Required[Literal["snapshot"]]
     """Volume source type"""

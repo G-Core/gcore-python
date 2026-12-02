@@ -59,10 +59,9 @@ class LoadBalancerCreateParams(TypedDict, total=False):
     preferred_connectivity: LoadBalancerMemberConnectivity
     """
     Preferred option to establish connectivity between load balancer and its pools
-    members. L2 provides best performance, L3 provides less IPs usage. It is taking
-    effect only if `instance_id` + `ip_address` is provided, not `subnet_id` +
-    `ip_address`, because we're considering this as intentional `subnet_id`
-    specification.
+    members. L2 provides best performance, L3 provides less IPs usage. Applies to
+    the pool members that have `instance_id` and `address`. A pool member that has
+    `subnet_id` always uses that subnet.
     """
 
     tags: Dict[str, str]
@@ -375,7 +374,7 @@ class Listener(TypedDict, total=False):
     pools: Iterable[ListenerPool]
     """Member pools"""
 
-    secret_id: Literal[""]
+    secret_id: str
     """
     ID of the secret where PKCS12 file is stored for `TERMINATED_HTTPS` or
     PROMETHEUS listener

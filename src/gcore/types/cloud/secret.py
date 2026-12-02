@@ -32,7 +32,7 @@ class Secret(BaseModel):
     until the secret has a payload.
     """
 
-    created: datetime
+    created_at: datetime
     """Datetime when the secret was created. The format is 2020-01-01T12:00:00+00:00"""
 
     expiration: Optional[datetime] = None
@@ -51,7 +51,7 @@ class Secret(BaseModel):
     """Secret name"""
 
     secret_type: Literal["certificate", "opaque", "passphrase", "private", "public", "symmetric"]
-    """Secret type, base64 encoded.
+    """Secret type.
 
     symmetric - Used for storing byte arrays such as keys suitable for symmetric
     encryption; public - Used for storing the public key of an asymmetric keypair;
