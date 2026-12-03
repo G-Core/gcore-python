@@ -20,6 +20,7 @@ __all__ = [
     "ContainerScaleTriggersMemory",
     "ContainerScaleTriggersSqs",
     "IngressOpts",
+    "ManagedBy",
     "ObjectReference",
     "Probes",
 ]
@@ -184,6 +185,26 @@ class IngressOpts(BaseModel):
     """
 
 
+class ManagedBy(BaseModel):
+    """Service managing this deployment.
+
+    null if customer-operated. A managed deployment refuses a change, start, stop or delete with permission-denied: change or delete the application instead.
+    """
+
+    resource_id: Optional[str] = None
+    """ID of the managing application deployment.
+
+    Null for a deployment that the application created before the application had an
+    ID.
+    """
+
+    resource_name: str
+    """Name of the managing application deployment."""
+
+    type: Literal["inference_application"]
+    """Type of the managing service."""
+
+
 class ObjectReference(BaseModel):
     kind: Literal["AppDeployment"]
     """Kind of the inference object to be referenced"""
@@ -253,6 +274,13 @@ class InferenceDeployment(BaseModel):
 
     logging: Optional[Logging] = None
     """Logging configuration for the inference instance"""
+
+    managed_by: Optional[ManagedBy] = None
+    """Service managing this deployment.
+
+    null if customer-operated. A managed deployment refuses a change, start, stop or
+    delete with permission-denied: change or delete the application instead.
+    """
 
     name: str
     """Inference instance name."""
