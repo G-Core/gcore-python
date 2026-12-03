@@ -11,13 +11,7 @@ class Service(BaseModel):
     """Information about the CDN service status."""
 
     enabled: Optional[bool] = None
-    """Defines whether the CDN service is activated.
-
-    Possible values:
-
-    - **true** - Service is activated.
-    - **false** - Service is not activated.
-    """
+    """**Deprecated.** Always `true`. Use `status` to check the CDN service state."""
 
     status: Optional[str] = None
     """CDN service status.
@@ -28,10 +22,10 @@ class Service(BaseModel):
     - **trial** - Free trial is in progress.
     - **trialend** - Free trial has ended and CDN service is stopped. All CDN
       resources are suspended.
-    - **activating** - CDN service is being activated. It can take up to 15 minutes.
     - **active** - CDN service is active.
     - **paused** - CDN service is stopped. All CDN resources are suspended.
-    - **deleted** - CDN service is stopped. All CDN resources are deleted.
+    - **deleted** - CDN service is stopped. All CDN resources are deleted and cannot
+      be viewed or changed.
     """
 
     updated: Optional[str] = None
