@@ -14,6 +14,7 @@ from gcore.pagination import SyncOffsetPage, AsyncOffsetPage
 from gcore.types.cloud import (
     Port,
     TaskIDList,
+    PortDeleteTasks,
 )
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -89,6 +90,7 @@ class TestPorts:
         port = client.cloud.ports.update(
             port_id="1f0ca628-a73b-42c0-bdac-7b10d023e097",
             project_id=1,
+            dry_run=True,
             allowed_address_pairs=[{"ip_address": "192.168.123.20"}, {"ip_address": "192.168.0.0/17"}],
             ip_assignments=[
                 {
@@ -232,7 +234,16 @@ class TestPorts:
             port_id="1f0ca628-a73b-42c0-bdac-7b10d023e097",
             project_id=1,
         )
-        assert_matches_type(TaskIDList, port, path=["response"])
+        assert_matches_type(PortDeleteTasks, port, path=["response"])
+
+    @parametrize
+    def test_method_delete_with_all_params(self, client: Gcore) -> None:
+        port = client.cloud.ports.delete(
+            port_id="1f0ca628-a73b-42c0-bdac-7b10d023e097",
+            project_id=1,
+            dry_run=True,
+        )
+        assert_matches_type(PortDeleteTasks, port, path=["response"])
 
     @parametrize
     def test_raw_response_delete(self, client: Gcore) -> None:
@@ -244,7 +255,7 @@ class TestPorts:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         port = response.parse()
-        assert_matches_type(TaskIDList, port, path=["response"])
+        assert_matches_type(PortDeleteTasks, port, path=["response"])
 
     @parametrize
     def test_streaming_response_delete(self, client: Gcore) -> None:
@@ -256,7 +267,7 @@ class TestPorts:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             port = response.parse()
-            assert_matches_type(TaskIDList, port, path=["response"])
+            assert_matches_type(PortDeleteTasks, port, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -429,6 +440,7 @@ class TestAsyncPorts:
         port = await async_client.cloud.ports.update(
             port_id="1f0ca628-a73b-42c0-bdac-7b10d023e097",
             project_id=1,
+            dry_run=True,
             allowed_address_pairs=[{"ip_address": "192.168.123.20"}, {"ip_address": "192.168.0.0/17"}],
             ip_assignments=[
                 {
@@ -572,7 +584,16 @@ class TestAsyncPorts:
             port_id="1f0ca628-a73b-42c0-bdac-7b10d023e097",
             project_id=1,
         )
-        assert_matches_type(TaskIDList, port, path=["response"])
+        assert_matches_type(PortDeleteTasks, port, path=["response"])
+
+    @parametrize
+    async def test_method_delete_with_all_params(self, async_client: AsyncGcore) -> None:
+        port = await async_client.cloud.ports.delete(
+            port_id="1f0ca628-a73b-42c0-bdac-7b10d023e097",
+            project_id=1,
+            dry_run=True,
+        )
+        assert_matches_type(PortDeleteTasks, port, path=["response"])
 
     @parametrize
     async def test_raw_response_delete(self, async_client: AsyncGcore) -> None:
@@ -584,7 +605,7 @@ class TestAsyncPorts:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         port = await response.parse()
-        assert_matches_type(TaskIDList, port, path=["response"])
+        assert_matches_type(PortDeleteTasks, port, path=["response"])
 
     @parametrize
     async def test_streaming_response_delete(self, async_client: AsyncGcore) -> None:
@@ -596,7 +617,7 @@ class TestAsyncPorts:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             port = await response.parse()
-            assert_matches_type(TaskIDList, port, path=["response"])
+            assert_matches_type(PortDeleteTasks, port, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

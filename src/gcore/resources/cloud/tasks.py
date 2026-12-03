@@ -195,7 +195,7 @@ class TasksResource(SyncAPIResource):
               'update_network', 'update_port', 'update_port_allowed_address_pairs',
               'update_router', 'update_security_group', 'update_sfs', 'update_slurm_cluster',
               'update_slurm_node_set', 'update_tags_gpu_virtual_cluster', 'update_vm',
-              'upgrade_k8s_cluster_v2', 'upscale_ai_cluster_gpu',
+              'update_volume', 'upgrade_k8s_cluster_v2', 'upscale_ai_cluster_gpu',
               'upscale_gpu_virtual_cluster']
 
           to_timestamp: ISO formatted datetime string. Filter the tasks by creation date less than or
@@ -523,7 +523,7 @@ class AsyncTasksResource(AsyncAPIResource):
               'update_network', 'update_port', 'update_port_allowed_address_pairs',
               'update_router', 'update_security_group', 'update_sfs', 'update_slurm_cluster',
               'update_slurm_node_set', 'update_tags_gpu_virtual_cluster', 'update_vm',
-              'upgrade_k8s_cluster_v2', 'upscale_ai_cluster_gpu',
+              'update_volume', 'upgrade_k8s_cluster_v2', 'upscale_ai_cluster_gpu',
               'upscale_gpu_virtual_cluster']
 
           to_timestamp: ISO formatted datetime string. Filter the tasks by creation date less than or

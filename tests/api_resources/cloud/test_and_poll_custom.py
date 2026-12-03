@@ -644,7 +644,9 @@ AND_POLL_CASES: list[tuple[str, Callable[[Any], Any]]] = [
     ),
     (
         "cloud.security_groups.rules.delete_and_poll",
-        lambda c: c.cloud.security_groups.rules.delete_and_poll("test", project_id=1, region_id=1, security_group_id="test"),
+        lambda c: c.cloud.security_groups.rules.delete_and_poll(
+            "test", project_id=1, region_id=1, security_group_id="test"
+        ),
     ),
     (
         "cloud.security_groups.update_and_poll",
@@ -992,6 +994,86 @@ async def test_port_update_and_poll_without_task_returns_port_async() -> None:
     assert port.id == "port-1"
 
 
+# (helper, invoke with the given extra_query); only update and delete take dry_run
+_PORT_DRY_RUN_HELPERS: list[tuple[str, Callable[[Any, Any], Any]]] = [
+    ("update_and_poll", lambda c, q: c.cloud.ports.update_and_poll("port-1", project_id=1, extra_query=q)),
+    ("delete_and_poll", lambda c, q: c.cloud.ports.delete_and_poll("port-1", project_id=1, extra_query=q)),
+]
+_PORT_DRY_RUN_HELPER_IDS = [case[0] for case in _PORT_DRY_RUN_HELPERS]
+_PORT_TRUE_DRY_RUNS: list[object] = [True, "true", "True", "1", ["true"]]
+
+
+@pytest.mark.parametrize("dry_run", _PORT_TRUE_DRY_RUNS)
+@pytest.mark.parametrize(("helper", "invoke"), _PORT_DRY_RUN_HELPERS, ids=_PORT_DRY_RUN_HELPER_IDS)
+def test_port_and_poll_rejects_dry_run_before_any_request(
+    helper: str, invoke: Callable[[Any, Any], Any], dry_run: object
+) -> None:
+    client = Gcore(base_url=base_url, api_key="test", _strict_response_validation=False)
+    with respx.mock(base_url=base_url, assert_all_called=False) as router:
+        router.route(url__regex=r".+").mock(side_effect=_resource_handler(["task-1"]))
+        with pytest.raises(ValueError, match="dry run"):
+            invoke(client, {"dry_run": dry_run})
+        assert _requests(router) == [], helper
+
+
+@pytest.mark.parametrize("dry_run", _PORT_TRUE_DRY_RUNS)
+@pytest.mark.parametrize(("helper", "invoke"), _PORT_DRY_RUN_HELPERS, ids=_PORT_DRY_RUN_HELPER_IDS)
+async def test_port_and_poll_rejects_dry_run_before_any_request_async(
+    helper: str, invoke: Callable[[Any, Any], Any], dry_run: object
+) -> None:
+    client = AsyncGcore(base_url=base_url, api_key="test", _strict_response_validation=False)
+    with respx.mock(base_url=base_url, assert_all_called=False) as router:
+        router.route(url__regex=r".+").mock(side_effect=_resource_handler(["task-1"]))
+        with pytest.raises(ValueError, match="dry run"):
+            await invoke(client, {"dry_run": dry_run})
+        assert _requests(router) == [], helper
+
+
+@pytest.mark.parametrize(("helper", "invoke"), _PORT_DRY_RUN_HELPERS, ids=_PORT_DRY_RUN_HELPER_IDS)
+def test_port_and_poll_rejects_dry_run_from_client_query(helper: str, invoke: Callable[[Any, Any], Any]) -> None:
+    client = Gcore(
+        base_url=base_url, api_key="test", _strict_response_validation=False, default_query={"dry_run": "true"}
+    )
+    with respx.mock(base_url=base_url, assert_all_called=False) as router:
+        router.route(url__regex=r".+").mock(side_effect=_resource_handler(["task-1"]))
+        with pytest.raises(ValueError, match="dry run"):
+            invoke(client, None)
+        assert _requests(router) == [], helper
+
+
+@pytest.mark.parametrize(("helper", "invoke"), _PORT_DRY_RUN_HELPERS, ids=_PORT_DRY_RUN_HELPER_IDS)
+async def test_port_and_poll_rejects_dry_run_from_client_query_async(
+    helper: str, invoke: Callable[[Any, Any], Any]
+) -> None:
+    client = AsyncGcore(
+        base_url=base_url, api_key="test", _strict_response_validation=False, default_query={"dry_run": "true"}
+    )
+    with respx.mock(base_url=base_url, assert_all_called=False) as router:
+        router.route(url__regex=r".+").mock(side_effect=_resource_handler(["task-1"]))
+        with pytest.raises(ValueError, match="dry run"):
+            await invoke(client, None)
+        assert _requests(router) == [], helper
+
+
+# a false dry run is a real request, so the helper runs
+@pytest.mark.parametrize(("helper", "invoke"), _PORT_DRY_RUN_HELPERS, ids=_PORT_DRY_RUN_HELPER_IDS)
+def test_port_and_poll_allows_false_dry_run(helper: str, invoke: Callable[[Any, Any], Any]) -> None:
+    client = Gcore(base_url=base_url, api_key="test", _strict_response_validation=False)
+    with respx.mock(base_url=base_url) as router:
+        router.route(url__regex=r".+").mock(side_effect=_resource_handler(["task-1"]))
+        invoke(client, {"dry_run": False})
+        assert [r.url.params["dry_run"] for r in _mutations(router)] == ["false"], helper
+
+
+@pytest.mark.parametrize(("helper", "invoke"), _PORT_DRY_RUN_HELPERS, ids=_PORT_DRY_RUN_HELPER_IDS)
+async def test_port_and_poll_allows_false_dry_run_async(helper: str, invoke: Callable[[Any, Any], Any]) -> None:
+    client = AsyncGcore(base_url=base_url, api_key="test", _strict_response_validation=False)
+    with respx.mock(base_url=base_url) as router:
+        router.route(url__regex=r".+").mock(side_effect=_resource_handler(["task-1"]))
+        await invoke(client, {"dry_run": False})
+        assert [r.url.params["dry_run"] for r in _mutations(router)] == ["false"], helper
+
+
 # the task-based helpers of both instance clients; the regional client has no update helper
 _INSTANCE_CASE_IDS = {
     "cloud.instances.action_and_poll",
@@ -1065,6 +1147,7 @@ class _FakeClock:
 
     async def sleep_async(self, seconds: float) -> None:
         self.now += seconds
+
 
 @pytest.mark.parametrize("invoke", _INSTANCE_INVOKES, ids=_INSTANCE_IDS)
 def test_instance_and_poll_raises_on_failed_task(invoke: Callable[[Any], Any]) -> None:

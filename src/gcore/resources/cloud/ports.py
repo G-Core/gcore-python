@@ -19,10 +19,17 @@ from ..._response import (
 )
 from ...pagination import SyncOffsetPage, AsyncOffsetPage
 from .ports_custom import PortsResourceCustomMixin, AsyncPortsResourceCustomMixin
-from ...types.cloud import port_list_params, port_create_params, port_update_params, port_convert_params
+from ...types.cloud import (
+    port_list_params,
+    port_create_params,
+    port_delete_params,
+    port_update_params,
+    port_convert_params,
+)
 from ..._base_client import AsyncPaginator, make_request_options
 from ...types.cloud.port import Port
 from ...types.cloud.task_id_list import TaskIDList
+from ...types.cloud.port_delete_tasks import PortDeleteTasks
 from ...types.cloud.tag_update_map_param import TagUpdateMapParam
 from ...types.cloud.ip_assignment_request_param import IPAssignmentRequestParam
 
@@ -228,6 +235,7 @@ class PortsResource(PortsResourceCustomMixin, SyncAPIResource):
         port_id: str,
         *,
         project_id: int | None = None,
+        dry_run: bool | Omit = omit,
         allowed_address_pairs: Iterable[port_update_params.AllowedAddressPair] | Omit = omit,
         ip_assignments: Iterable[IPAssignmentRequestParam] | Omit = omit,
         port_security_enabled: bool | Omit = omit,
@@ -297,10 +305,18 @@ class PortsResource(PortsResourceCustomMixin, SyncAPIResource):
         same project, and a range is not allowed. A network that no other client uses
         keeps the rules of an own network.
 
+        With `?dry_run=true` the request runs every check and changes nothing. The
+        response holds an empty `tasks` array. A failed check returns the same error as
+        the real update.
+
         Args:
           project_id: Project ID
 
           port_id: Port ID
+
+          dry_run: Run every check of the real request and change nothing. The response has the
+              status code and the schema of the real call, and an empty list of tasks. With
+              `false`, the default, the request does the operation.
 
           allowed_address_pairs: A set of zero or more allowed port address pair and/or subnet masks. Replaces
               the full set of allowed address pairs. Send `[]` to clear; omit the field to
@@ -368,7 +384,11 @@ class PortsResource(PortsResourceCustomMixin, SyncAPIResource):
                 port_update_params.PortUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"dry_run": dry_run}, port_update_params.PortUpdateParams),
             ),
             cast_to=TaskIDList,
         )
@@ -556,13 +576,14 @@ class PortsResource(PortsResourceCustomMixin, SyncAPIResource):
         port_id: str,
         *,
         project_id: int | None = None,
+        dry_run: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> TaskIDList:
+    ) -> PortDeleteTasks:
         """Delete a port that no compute resource uses.
 
         The request returns a task. The
@@ -571,8 +592,11 @@ class PortsResource(PortsResourceCustomMixin, SyncAPIResource):
         - A floating IP of the port stays in the project. The task removes it from the
           port.
         - Each IPv4 address on the region's public network goes back to the external IP
-          quota. Rules
+          quota.
+        - `resources_to_delete` holds the port. `resources_to_preserve` holds the
+          floating IPs of the port. Rules
         - The port must not be attached. Detach it from the compute resource first.
+        - The port must not be the parent port of a trunk. Delete the trunk first.
         - The platform manages ports of routers, load balancers and DHCP. You cannot
           delete these ports.
         - A port that an attach or detach operation holds cannot be deleted. Try again
@@ -580,10 +604,18 @@ class PortsResource(PortsResourceCustomMixin, SyncAPIResource):
         - An address of the port must not be in `allowed_address_pairs` of other ports.
           Remove these entries first.
 
+        With `?dry_run=true` the request runs every check and changes nothing. The
+        response holds an empty `tasks` array and the same resource lists. A failed
+        check returns the same error as the real delete.
+
         Args:
           project_id: Project ID
 
           port_id: Port ID
+
+          dry_run: Run every check of the real request and change nothing. The response has the
+              status code and the schema of the real call, and an empty list of tasks. With
+              `false`, the default, the request does the operation.
 
           extra_headers: Send extra headers
 
@@ -600,9 +632,13 @@ class PortsResource(PortsResourceCustomMixin, SyncAPIResource):
         return self._delete(
             path_template("/cloud/v1/projects/{project_id}/ports/{port_id}", project_id=project_id, port_id=port_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"dry_run": dry_run}, port_delete_params.PortDeleteParams),
             ),
-            cast_to=TaskIDList,
+            cast_to=PortDeleteTasks,
         )
 
     def convert(
@@ -905,6 +941,7 @@ class AsyncPortsResource(AsyncPortsResourceCustomMixin, AsyncAPIResource):
         port_id: str,
         *,
         project_id: int | None = None,
+        dry_run: bool | Omit = omit,
         allowed_address_pairs: Iterable[port_update_params.AllowedAddressPair] | Omit = omit,
         ip_assignments: Iterable[IPAssignmentRequestParam] | Omit = omit,
         port_security_enabled: bool | Omit = omit,
@@ -974,10 +1011,18 @@ class AsyncPortsResource(AsyncPortsResourceCustomMixin, AsyncAPIResource):
         same project, and a range is not allowed. A network that no other client uses
         keeps the rules of an own network.
 
+        With `?dry_run=true` the request runs every check and changes nothing. The
+        response holds an empty `tasks` array. A failed check returns the same error as
+        the real update.
+
         Args:
           project_id: Project ID
 
           port_id: Port ID
+
+          dry_run: Run every check of the real request and change nothing. The response has the
+              status code and the schema of the real call, and an empty list of tasks. With
+              `false`, the default, the request does the operation.
 
           allowed_address_pairs: A set of zero or more allowed port address pair and/or subnet masks. Replaces
               the full set of allowed address pairs. Send `[]` to clear; omit the field to
@@ -1045,7 +1090,11 @@ class AsyncPortsResource(AsyncPortsResourceCustomMixin, AsyncAPIResource):
                 port_update_params.PortUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform({"dry_run": dry_run}, port_update_params.PortUpdateParams),
             ),
             cast_to=TaskIDList,
         )
@@ -1233,13 +1282,14 @@ class AsyncPortsResource(AsyncPortsResourceCustomMixin, AsyncAPIResource):
         port_id: str,
         *,
         project_id: int | None = None,
+        dry_run: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> TaskIDList:
+    ) -> PortDeleteTasks:
         """Delete a port that no compute resource uses.
 
         The request returns a task. The
@@ -1248,8 +1298,11 @@ class AsyncPortsResource(AsyncPortsResourceCustomMixin, AsyncAPIResource):
         - A floating IP of the port stays in the project. The task removes it from the
           port.
         - Each IPv4 address on the region's public network goes back to the external IP
-          quota. Rules
+          quota.
+        - `resources_to_delete` holds the port. `resources_to_preserve` holds the
+          floating IPs of the port. Rules
         - The port must not be attached. Detach it from the compute resource first.
+        - The port must not be the parent port of a trunk. Delete the trunk first.
         - The platform manages ports of routers, load balancers and DHCP. You cannot
           delete these ports.
         - A port that an attach or detach operation holds cannot be deleted. Try again
@@ -1257,10 +1310,18 @@ class AsyncPortsResource(AsyncPortsResourceCustomMixin, AsyncAPIResource):
         - An address of the port must not be in `allowed_address_pairs` of other ports.
           Remove these entries first.
 
+        With `?dry_run=true` the request runs every check and changes nothing. The
+        response holds an empty `tasks` array and the same resource lists. A failed
+        check returns the same error as the real delete.
+
         Args:
           project_id: Project ID
 
           port_id: Port ID
+
+          dry_run: Run every check of the real request and change nothing. The response has the
+              status code and the schema of the real call, and an empty list of tasks. With
+              `false`, the default, the request does the operation.
 
           extra_headers: Send extra headers
 
@@ -1277,9 +1338,13 @@ class AsyncPortsResource(AsyncPortsResourceCustomMixin, AsyncAPIResource):
         return await self._delete(
             path_template("/cloud/v1/projects/{project_id}/ports/{port_id}", project_id=project_id, port_id=port_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform({"dry_run": dry_run}, port_delete_params.PortDeleteParams),
             ),
-            cast_to=TaskIDList,
+            cast_to=PortDeleteTasks,
         )
 
     async def convert(

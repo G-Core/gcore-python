@@ -55,6 +55,7 @@ from .port_list_params import PortListParams as PortListParams
 from .task_list_params import TaskListParams as TaskListParams
 from .instance_regional import InstanceRegional as InstanceRegional
 from .network_interface import NetworkInterface as NetworkInterface
+from .port_delete_tasks import PortDeleteTasks as PortDeleteTasks
 from .region_get_params import RegionGetParams as RegionGetParams
 from .reserved_fixed_ip import ReservedFixedIP as ReservedFixedIP
 from .ddos_profile_field import DDOSProfileField as DDOSProfileField
@@ -62,6 +63,7 @@ from .floating_ip_status import FloatingIPStatus as FloatingIPStatus
 from .instance_isolation import InstanceIsolation as InstanceIsolation
 from .load_balancer_pool import LoadBalancerPool as LoadBalancerPool
 from .port_create_params import PortCreateParams as PortCreateParams
+from .port_delete_params import PortDeleteParams as PortDeleteParams
 from .port_update_params import PortUpdateParams as PortUpdateParams
 from .region_list_params import RegionListParams as RegionListParams
 from .secret_list_params import SecretListParams as SecretListParams
@@ -99,6 +101,7 @@ from .load_balancer_l7_rule import LoadBalancerL7Rule as LoadBalancerL7Rule
 from .load_balancer_metrics import LoadBalancerMetrics as LoadBalancerMetrics
 from .network_create_params import NetworkCreateParams as NetworkCreateParams
 from .network_update_params import NetworkUpdateParams as NetworkUpdateParams
+from .port_cascade_resource import PortCascadeResource as PortCascadeResource
 from .price_port_spec_param import PricePortSpecParam as PricePortSpecParam
 from .project_create_params import ProjectCreateParams as ProjectCreateParams
 from .project_update_params import ProjectUpdateParams as ProjectUpdateParams

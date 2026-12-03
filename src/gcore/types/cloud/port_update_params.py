@@ -16,6 +16,13 @@ class PortUpdateParams(TypedDict, total=False):
     project_id: int
     """Project ID"""
 
+    dry_run: bool
+    """Run every check of the real request and change nothing.
+
+    The response has the status code and the schema of the real call, and an empty
+    list of tasks. With `false`, the default, the request does the operation.
+    """
+
     allowed_address_pairs: Iterable[AllowedAddressPair]
     """A set of zero or more allowed port address pair and/or subnet masks.
 

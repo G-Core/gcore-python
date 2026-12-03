@@ -363,7 +363,7 @@ Methods:
 Types:
 
 ```python
-from gcore.types.cloud import Port
+from gcore.types.cloud import Port, PortCascadeResource, PortDeleteTasks
 ```
 
 Methods:
@@ -371,7 +371,7 @@ Methods:
 - <code title="post /cloud/v1/projects/{project_id}/ports">client.cloud.ports.<a href="./src/gcore/resources/cloud/ports.py">create</a>(\*, project_id, \*\*<a href="src/gcore/types/cloud/port_create_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
 - <code title="patch /cloud/v1/projects/{project_id}/ports/{port_id}">client.cloud.ports.<a href="./src/gcore/resources/cloud/ports.py">update</a>(port_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/port_update_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
 - <code title="get /cloud/v1/projects/{project_id}/ports">client.cloud.ports.<a href="./src/gcore/resources/cloud/ports.py">list</a>(\*, project_id, \*\*<a href="src/gcore/types/cloud/port_list_params.py">params</a>) -> <a href="./src/gcore/types/cloud/port.py">SyncOffsetPage[Port]</a></code>
-- <code title="delete /cloud/v1/projects/{project_id}/ports/{port_id}">client.cloud.ports.<a href="./src/gcore/resources/cloud/ports.py">delete</a>(port_id, \*, project_id) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
+- <code title="delete /cloud/v1/projects/{project_id}/ports/{port_id}">client.cloud.ports.<a href="./src/gcore/resources/cloud/ports.py">delete</a>(port_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/port_delete_params.py">params</a>) -> <a href="./src/gcore/types/cloud/port_delete_tasks.py">PortDeleteTasks</a></code>
 - <code title="post /cloud/v1/projects/{project_id}/ports/{port_id}/convert">client.cloud.ports.<a href="./src/gcore/resources/cloud/ports.py">convert</a>(port_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/port_convert_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
 - <code title="get /cloud/v1/projects/{project_id}/ports/{port_id}">client.cloud.ports.<a href="./src/gcore/resources/cloud/ports.py">get</a>(port_id, \*, project_id) -> <a href="./src/gcore/types/cloud/port.py">Port</a></code>
 
