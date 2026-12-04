@@ -98,7 +98,7 @@ class NoneAuthSourceS3SourceResponseConfig(BaseModel):
     """
 
     s3_access_key_id: Optional[str] = None
-    """Access key ID for the S3 account. Masked as `SECRET_VALUE` in responses.
+    """Access key ID for the S3 account. Returned as `*****`.
 
     The parameter is required if `s3_type` is `amazon` or `other`. Not allowed if
     `s3_type` is `gcore`: the CDN fills it and does not return it.
@@ -120,7 +120,7 @@ class NoneAuthSourceS3SourceResponseConfig(BaseModel):
     """
 
     s3_secret_access_key: Optional[str] = None
-    """Secret access key for the S3 account. Masked as `SECRET_VALUE` in responses.
+    """Secret access key for the S3 account. Returned as `*****`.
 
     The parameter is required if `s3_type` is `amazon` or `other`. Not allowed if
     `s3_type` is `gcore`: the CDN fills it and does not return it.

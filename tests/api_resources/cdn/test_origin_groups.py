@@ -76,9 +76,9 @@ class TestOriginGroups:
     def test_method_create_overload_2(self, client: Gcore) -> None:
         origin_group = client.cdn.origin_groups.create(
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
             },
             auth_type="awsSignatureV4",
@@ -90,9 +90,9 @@ class TestOriginGroups:
     def test_method_create_with_all_params_overload_2(self, client: Gcore) -> None:
         origin_group = client.cdn.origin_groups.create(
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
                 "s3_region": "us-east-2",
                 "s3_storage_hostname": "s3_storage_hostname",
@@ -108,9 +108,9 @@ class TestOriginGroups:
     def test_raw_response_create_overload_2(self, client: Gcore) -> None:
         response = client.cdn.origin_groups.with_raw_response.create(
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
             },
             auth_type="awsSignatureV4",
@@ -126,9 +126,9 @@ class TestOriginGroups:
     def test_streaming_response_create_overload_2(self, client: Gcore) -> None:
         with client.cdn.origin_groups.with_streaming_response.create(
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
             },
             auth_type="awsSignatureV4",
@@ -208,9 +208,9 @@ class TestOriginGroups:
         origin_group = client.cdn.origin_groups.update(
             origin_group_id=0,
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
                 "s3_region": "us-east-2",
                 "s3_storage_hostname": "s3_storage_hostname",
@@ -414,9 +414,9 @@ class TestOriginGroups:
         origin_group = client.cdn.origin_groups.replace(
             origin_group_id=0,
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
             },
             auth_type="awsSignatureV4",
@@ -430,9 +430,9 @@ class TestOriginGroups:
         origin_group = client.cdn.origin_groups.replace(
             origin_group_id=0,
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
                 "s3_region": "us-east-2",
                 "s3_storage_hostname": "s3_storage_hostname",
@@ -450,9 +450,9 @@ class TestOriginGroups:
         response = client.cdn.origin_groups.with_raw_response.replace(
             origin_group_id=0,
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
             },
             auth_type="awsSignatureV4",
@@ -470,9 +470,9 @@ class TestOriginGroups:
         with client.cdn.origin_groups.with_streaming_response.replace(
             origin_group_id=0,
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
             },
             auth_type="awsSignatureV4",
@@ -549,9 +549,9 @@ class TestAsyncOriginGroups:
     async def test_method_create_overload_2(self, async_client: AsyncGcore) -> None:
         origin_group = await async_client.cdn.origin_groups.create(
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
             },
             auth_type="awsSignatureV4",
@@ -563,9 +563,9 @@ class TestAsyncOriginGroups:
     async def test_method_create_with_all_params_overload_2(self, async_client: AsyncGcore) -> None:
         origin_group = await async_client.cdn.origin_groups.create(
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
                 "s3_region": "us-east-2",
                 "s3_storage_hostname": "s3_storage_hostname",
@@ -581,9 +581,9 @@ class TestAsyncOriginGroups:
     async def test_raw_response_create_overload_2(self, async_client: AsyncGcore) -> None:
         response = await async_client.cdn.origin_groups.with_raw_response.create(
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
             },
             auth_type="awsSignatureV4",
@@ -599,9 +599,9 @@ class TestAsyncOriginGroups:
     async def test_streaming_response_create_overload_2(self, async_client: AsyncGcore) -> None:
         async with async_client.cdn.origin_groups.with_streaming_response.create(
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
             },
             auth_type="awsSignatureV4",
@@ -681,9 +681,9 @@ class TestAsyncOriginGroups:
         origin_group = await async_client.cdn.origin_groups.update(
             origin_group_id=0,
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
                 "s3_region": "us-east-2",
                 "s3_storage_hostname": "s3_storage_hostname",
@@ -887,9 +887,9 @@ class TestAsyncOriginGroups:
         origin_group = await async_client.cdn.origin_groups.replace(
             origin_group_id=0,
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
             },
             auth_type="awsSignatureV4",
@@ -903,9 +903,9 @@ class TestAsyncOriginGroups:
         origin_group = await async_client.cdn.origin_groups.replace(
             origin_group_id=0,
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
                 "s3_region": "us-east-2",
                 "s3_storage_hostname": "s3_storage_hostname",
@@ -923,9 +923,9 @@ class TestAsyncOriginGroups:
         response = await async_client.cdn.origin_groups.with_raw_response.replace(
             origin_group_id=0,
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
             },
             auth_type="awsSignatureV4",
@@ -943,9 +943,9 @@ class TestAsyncOriginGroups:
         async with async_client.cdn.origin_groups.with_streaming_response.replace(
             origin_group_id=0,
             auth={
-                "s3_access_key_id": "EXAMPLEFODNN7EXAMPLE",
+                "s3_access_key_id": "<access-key-id>",
                 "s3_bucket_name": "example-bucket",
-                "s3_secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                "s3_secret_access_key": "<secret-access-key>",
                 "s3_type": "amazon",
             },
             auth_type="awsSignatureV4",
