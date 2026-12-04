@@ -76,7 +76,10 @@ class PortsResourceCustomMixin:
     ) -> Port:
         """
         Create a port, wait for the task to finish, and return the new port. The helper waits only for the first task. To wait for other tasks, use the `tasks.poll` method.
+
+        The helper does not support a dry run. Call `create` with `dry_run=True` instead.
         """
+        _reject_dry_run(self._client, extra_query)
         response = self.create(
             project_id=project_id,
             region_id=region_id,
@@ -299,7 +302,10 @@ class AsyncPortsResourceCustomMixin:
     ) -> Port:
         """
         Create a port, wait for the task to finish, and return the new port. The helper waits only for the first task. To wait for other tasks, use the `tasks.poll` method.
+
+        The helper does not support a dry run. Call `create` with `dry_run=True` instead.
         """
+        _reject_dry_run(self._client, extra_query)
         response = await self.create(
             project_id=project_id,
             region_id=region_id,

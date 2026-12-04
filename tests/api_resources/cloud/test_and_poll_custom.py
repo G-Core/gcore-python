@@ -994,8 +994,9 @@ async def test_port_update_and_poll_without_task_returns_port_async() -> None:
     assert port.id == "port-1"
 
 
-# (helper, invoke with the given extra_query); only update and delete take dry_run
+# (helper, invoke with the given extra_query) for every port helper whose method takes dry_run
 _PORT_DRY_RUN_HELPERS: list[tuple[str, Callable[[Any, Any], Any]]] = [
+    ("create_and_poll", lambda c, q: c.cloud.ports.create_and_poll(project_id=1, region_id=1, extra_query=q)),
     ("update_and_poll", lambda c, q: c.cloud.ports.update_and_poll("port-1", project_id=1, extra_query=q)),
     ("delete_and_poll", lambda c, q: c.cloud.ports.delete_and_poll("port-1", project_id=1, extra_query=q)),
 ]
