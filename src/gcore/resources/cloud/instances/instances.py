@@ -71,7 +71,7 @@ from .instances_custom import InstancesResourceCustomMixin, AsyncInstancesResour
 from ....types.cloud.instance import Instance
 from ....types.cloud.task_id_list import TaskIDList
 from ....types.cloud.tag_update_map_param import TagUpdateMapParam
-from ....types.cloud.instance_delete_response import InstanceDeleteResponse
+from ....types.cloud.instance_delete_tasks import InstanceDeleteTasks
 
 __all__ = ["InstancesResource", "AsyncInstancesResource"]
 
@@ -541,7 +541,7 @@ class InstancesResource(InstancesResourceCustomMixin, SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> InstanceDeleteResponse:
+    ) -> InstanceDeleteTasks:
         """Cascade-delete volumes, ports, floating IPs based on preservation params.
 
         By
@@ -625,7 +625,7 @@ class InstancesResource(InstancesResourceCustomMixin, SyncAPIResource):
                     instance_delete_params.InstanceDeleteParams,
                 ),
             ),
-            cast_to=InstanceDeleteResponse,
+            cast_to=InstanceDeleteTasks,
         )
 
     def action(
@@ -1277,7 +1277,7 @@ class AsyncInstancesResource(AsyncInstancesResourceCustomMixin, AsyncAPIResource
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> InstanceDeleteResponse:
+    ) -> InstanceDeleteTasks:
         """Cascade-delete volumes, ports, floating IPs based on preservation params.
 
         By
@@ -1361,7 +1361,7 @@ class AsyncInstancesResource(AsyncInstancesResourceCustomMixin, AsyncAPIResource
                     instance_delete_params.InstanceDeleteParams,
                 ),
             ),
-            cast_to=InstanceDeleteResponse,
+            cast_to=InstanceDeleteTasks,
         )
 
     async def action(

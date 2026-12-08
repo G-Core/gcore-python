@@ -39,7 +39,7 @@ from .....types.cloud.baremetal import (
 from .....types.cloud.task_id_list import TaskIDList
 from .....types.cloud.tag_update_map_param import TagUpdateMapParam
 from .....types.cloud.baremetal.baremetal_server import BaremetalServer
-from .....types.cloud.baremetal.server_delete_response import ServerDeleteResponse
+from .....types.cloud.baremetal.baremetal_server_delete_tasks import BaremetalServerDeleteTasks
 
 __all__ = ["ServersResource", "AsyncServersResource"]
 
@@ -476,7 +476,7 @@ class ServersResource(ServersResourceCustomMixin, SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ServerDeleteResponse:
+    ) -> BaremetalServerDeleteTasks:
         """Delete a bare metal server.
 
         Ports and floating IPs are preserved by default:
@@ -558,7 +558,7 @@ class ServersResource(ServersResourceCustomMixin, SyncAPIResource):
                     server_delete_params.ServerDeleteParams,
                 ),
             ),
-            cast_to=ServerDeleteResponse,
+            cast_to=BaremetalServerDeleteTasks,
         )
 
     def action(
@@ -1168,7 +1168,7 @@ class AsyncServersResource(AsyncServersResourceCustomMixin, AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ServerDeleteResponse:
+    ) -> BaremetalServerDeleteTasks:
         """Delete a bare metal server.
 
         Ports and floating IPs are preserved by default:
@@ -1250,7 +1250,7 @@ class AsyncServersResource(AsyncServersResourceCustomMixin, AsyncAPIResource):
                     server_delete_params.ServerDeleteParams,
                 ),
             ),
-            cast_to=ServerDeleteResponse,
+            cast_to=BaremetalServerDeleteTasks,
         )
 
     async def action(

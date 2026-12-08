@@ -13,4 +13,5 @@ from .server_create_params import ServerCreateParams as ServerCreateParams
 from .server_delete_params import ServerDeleteParams as ServerDeleteParams
 from .server_update_params import ServerUpdateParams as ServerUpdateParams
 from .server_rebuild_params import ServerRebuildParams as ServerRebuildParams
-from .server_delete_response import ServerDeleteResponse as ServerDeleteResponse
+from .baremetal_server_delete_tasks import BaremetalServerDeleteTasks as BaremetalServerDeleteTasks
+from .baremetal_server_cascade_resource import BaremetalServerCascadeResource as BaremetalServerCascadeResource

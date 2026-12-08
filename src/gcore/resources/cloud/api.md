@@ -671,14 +671,18 @@ Methods:
 Types:
 
 ```python
-from gcore.types.cloud import PlacementGroup, PlacementGroupDeleteResponse
+from gcore.types.cloud import (
+    PlacementGroup,
+    PlacementGroupCascadeResource,
+    PlacementGroupDeleteTasks,
+)
 ```
 
 Methods:
 
 - <code title="post /cloud/v1/projects/{project_id}/placement_groups">client.cloud.placement_groups.<a href="./src/gcore/resources/cloud/placement_groups.py">create</a>(\*, project_id, \*\*<a href="src/gcore/types/cloud/placement_group_create_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
 - <code title="get /cloud/v1/projects/{project_id}/placement_groups">client.cloud.placement_groups.<a href="./src/gcore/resources/cloud/placement_groups.py">list</a>(\*, project_id, \*\*<a href="src/gcore/types/cloud/placement_group_list_params.py">params</a>) -> <a href="./src/gcore/types/cloud/placement_group.py">SyncOffsetPage[PlacementGroup]</a></code>
-- <code title="delete /cloud/v1/projects/{project_id}/placement_groups/{placement_group_id}">client.cloud.placement_groups.<a href="./src/gcore/resources/cloud/placement_groups.py">delete</a>(placement_group_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/placement_group_delete_params.py">params</a>) -> <a href="./src/gcore/types/cloud/placement_group_delete_response.py">PlacementGroupDeleteResponse</a></code>
+- <code title="delete /cloud/v1/projects/{project_id}/placement_groups/{placement_group_id}">client.cloud.placement_groups.<a href="./src/gcore/resources/cloud/placement_groups.py">delete</a>(placement_group_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/placement_group_delete_params.py">params</a>) -> <a href="./src/gcore/types/cloud/placement_group_delete_tasks.py">PlacementGroupDeleteTasks</a></code>
 - <code title="get /cloud/v1/projects/{project_id}/placement_groups/{placement_group_id}">client.cloud.placement_groups.<a href="./src/gcore/resources/cloud/placement_groups.py">get</a>(placement_group_id, \*, project_id) -> <a href="./src/gcore/types/cloud/placement_group.py">PlacementGroup</a></code>
 
 ## Baremetal
@@ -712,7 +716,11 @@ Methods:
 Types:
 
 ```python
-from gcore.types.cloud.baremetal import BaremetalServer, ServerDeleteResponse
+from gcore.types.cloud.baremetal import (
+    BaremetalServer,
+    BaremetalServerCascadeResource,
+    BaremetalServerDeleteTasks,
+)
 ```
 
 Methods:
@@ -720,7 +728,7 @@ Methods:
 - <code title="post /cloud/v1/projects/{project_id}/baremetal/servers">client.cloud.baremetal.servers.<a href="./src/gcore/resources/cloud/baremetal/servers/servers.py">create</a>(\*, project_id, \*\*<a href="src/gcore/types/cloud/baremetal/server_create_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
 - <code title="patch /cloud/v1/projects/{project_id}/baremetal/servers/{server_id}">client.cloud.baremetal.servers.<a href="./src/gcore/resources/cloud/baremetal/servers/servers.py">update</a>(server_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/baremetal/server_update_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
 - <code title="get /cloud/v1/projects/{project_id}/baremetal/servers">client.cloud.baremetal.servers.<a href="./src/gcore/resources/cloud/baremetal/servers/servers.py">list</a>(\*, project_id, \*\*<a href="src/gcore/types/cloud/baremetal/server_list_params.py">params</a>) -> <a href="./src/gcore/types/cloud/baremetal/baremetal_server.py">SyncOffsetPage[BaremetalServer]</a></code>
-- <code title="delete /cloud/v1/projects/{project_id}/baremetal/servers/{server_id}">client.cloud.baremetal.servers.<a href="./src/gcore/resources/cloud/baremetal/servers/servers.py">delete</a>(server_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/baremetal/server_delete_params.py">params</a>) -> <a href="./src/gcore/types/cloud/baremetal/server_delete_response.py">ServerDeleteResponse</a></code>
+- <code title="delete /cloud/v1/projects/{project_id}/baremetal/servers/{server_id}">client.cloud.baremetal.servers.<a href="./src/gcore/resources/cloud/baremetal/servers/servers.py">delete</a>(server_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/baremetal/server_delete_params.py">params</a>) -> <a href="./src/gcore/types/cloud/baremetal/baremetal_server_delete_tasks.py">BaremetalServerDeleteTasks</a></code>
 - <code title="post /cloud/v1/projects/{project_id}/baremetal/servers/{server_id}/action">client.cloud.baremetal.servers.<a href="./src/gcore/resources/cloud/baremetal/servers/servers.py">action</a>(server_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/baremetal/server_action_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
 - <code title="get /cloud/v1/projects/{project_id}/baremetal/servers/{server_id}">client.cloud.baremetal.servers.<a href="./src/gcore/resources/cloud/baremetal/servers/servers.py">get</a>(server_id, \*, project_id) -> <a href="./src/gcore/types/cloud/baremetal/baremetal_server.py">BaremetalServer</a></code>
 - <code title="post /cloud/v1/bminstances/{project_id}/{region_id}/{server_id}/rebuild">client.cloud.baremetal.servers.<a href="./src/gcore/resources/cloud/baremetal/servers/servers.py">rebuild</a>(server_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/baremetal/server_rebuild_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
@@ -1035,7 +1043,7 @@ Methods:
 Types:
 
 ```python
-from gcore.types.cloud import Instance, InstanceDeleteResponse
+from gcore.types.cloud import Instance, InstanceCascadeResource, InstanceDeleteTasks
 ```
 
 Methods:
@@ -1043,7 +1051,7 @@ Methods:
 - <code title="post /cloud/v1/projects/{project_id}/instances">client.cloud.instances.<a href="./src/gcore/resources/cloud/instances/instances.py">create</a>(\*, project_id, \*\*<a href="src/gcore/types/cloud/instance_create_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
 - <code title="patch /cloud/v1/projects/{project_id}/instances/{instance_id}">client.cloud.instances.<a href="./src/gcore/resources/cloud/instances/instances.py">update</a>(instance_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/instance_update_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
 - <code title="get /cloud/v1/projects/{project_id}/instances">client.cloud.instances.<a href="./src/gcore/resources/cloud/instances/instances.py">list</a>(\*, project_id, \*\*<a href="src/gcore/types/cloud/instance_list_params.py">params</a>) -> <a href="./src/gcore/types/cloud/instance.py">SyncOffsetPage[Instance]</a></code>
-- <code title="delete /cloud/v1/projects/{project_id}/instances/{instance_id}">client.cloud.instances.<a href="./src/gcore/resources/cloud/instances/instances.py">delete</a>(instance_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/instance_delete_params.py">params</a>) -> <a href="./src/gcore/types/cloud/instance_delete_response.py">InstanceDeleteResponse</a></code>
+- <code title="delete /cloud/v1/projects/{project_id}/instances/{instance_id}">client.cloud.instances.<a href="./src/gcore/resources/cloud/instances/instances.py">delete</a>(instance_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/instance_delete_params.py">params</a>) -> <a href="./src/gcore/types/cloud/instance_delete_tasks.py">InstanceDeleteTasks</a></code>
 - <code title="post /cloud/v1/projects/{project_id}/instances/{instance_id}/action">client.cloud.instances.<a href="./src/gcore/resources/cloud/instances/instances.py">action</a>(instance_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/instance_action_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
 - <code title="get /cloud/v1/projects/{project_id}/instances/{instance_id}">client.cloud.instances.<a href="./src/gcore/resources/cloud/instances/instances.py">get</a>(instance_id, \*, project_id) -> <a href="./src/gcore/types/cloud/instance.py">Instance</a></code>
 - <code title="post /cloud/v3/instances/{project_id}/{region_id}/{instance_id}/rebuild">client.cloud.instances.<a href="./src/gcore/resources/cloud/instances/instances.py">rebuild</a>(instance_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instance_rebuild_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>

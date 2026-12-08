@@ -23,7 +23,7 @@ from ..._base_client import AsyncPaginator, make_request_options
 from .placement_groups_custom import PlacementGroupsResourceCustomMixin, AsyncPlacementGroupsResourceCustomMixin
 from ...types.cloud.task_id_list import TaskIDList
 from ...types.cloud.placement_group import PlacementGroup
-from ...types.cloud.placement_group_delete_response import PlacementGroupDeleteResponse
+from ...types.cloud.placement_group_delete_tasks import PlacementGroupDeleteTasks
 
 __all__ = ["PlacementGroupsResource", "AsyncPlacementGroupsResource"]
 
@@ -233,7 +233,7 @@ class PlacementGroupsResource(PlacementGroupsResourceCustomMixin, SyncAPIResourc
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> PlacementGroupDeleteResponse:
+    ) -> PlacementGroupDeleteTasks:
         """
         Returns the ID of the task performing the deletion.
 
@@ -281,7 +281,7 @@ class PlacementGroupsResource(PlacementGroupsResourceCustomMixin, SyncAPIResourc
                 timeout=timeout,
                 query=maybe_transform({"dry_run": dry_run}, placement_group_delete_params.PlacementGroupDeleteParams),
             ),
-            cast_to=PlacementGroupDeleteResponse,
+            cast_to=PlacementGroupDeleteTasks,
         )
 
     def get(
@@ -537,7 +537,7 @@ class AsyncPlacementGroupsResource(AsyncPlacementGroupsResourceCustomMixin, Asyn
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> PlacementGroupDeleteResponse:
+    ) -> PlacementGroupDeleteTasks:
         """
         Returns the ID of the task performing the deletion.
 
@@ -587,7 +587,7 @@ class AsyncPlacementGroupsResource(AsyncPlacementGroupsResourceCustomMixin, Asyn
                     {"dry_run": dry_run}, placement_group_delete_params.PlacementGroupDeleteParams
                 ),
             ),
-            cast_to=PlacementGroupDeleteResponse,
+            cast_to=PlacementGroupDeleteTasks,
         )
 
     async def get(

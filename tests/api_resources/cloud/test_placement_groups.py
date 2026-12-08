@@ -13,7 +13,7 @@ from gcore.pagination import SyncOffsetPage, AsyncOffsetPage
 from gcore.types.cloud import (
     TaskIDList,
     PlacementGroup,
-    PlacementGroupDeleteResponse,
+    PlacementGroupDeleteTasks,
 )
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -136,7 +136,7 @@ class TestPlacementGroups:
             placement_group_id="47003067-550a-4f17-93b6-81ee16ba061e",
             project_id=1,
         )
-        assert_matches_type(PlacementGroupDeleteResponse, placement_group, path=["response"])
+        assert_matches_type(PlacementGroupDeleteTasks, placement_group, path=["response"])
 
     @parametrize
     def test_method_delete_with_all_params(self, client: Gcore) -> None:
@@ -145,7 +145,7 @@ class TestPlacementGroups:
             project_id=1,
             dry_run=True,
         )
-        assert_matches_type(PlacementGroupDeleteResponse, placement_group, path=["response"])
+        assert_matches_type(PlacementGroupDeleteTasks, placement_group, path=["response"])
 
     @parametrize
     def test_raw_response_delete(self, client: Gcore) -> None:
@@ -157,7 +157,7 @@ class TestPlacementGroups:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         placement_group = response.parse()
-        assert_matches_type(PlacementGroupDeleteResponse, placement_group, path=["response"])
+        assert_matches_type(PlacementGroupDeleteTasks, placement_group, path=["response"])
 
     @parametrize
     def test_streaming_response_delete(self, client: Gcore) -> None:
@@ -169,7 +169,7 @@ class TestPlacementGroups:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             placement_group = response.parse()
-            assert_matches_type(PlacementGroupDeleteResponse, placement_group, path=["response"])
+            assert_matches_type(PlacementGroupDeleteTasks, placement_group, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -343,7 +343,7 @@ class TestAsyncPlacementGroups:
             placement_group_id="47003067-550a-4f17-93b6-81ee16ba061e",
             project_id=1,
         )
-        assert_matches_type(PlacementGroupDeleteResponse, placement_group, path=["response"])
+        assert_matches_type(PlacementGroupDeleteTasks, placement_group, path=["response"])
 
     @parametrize
     async def test_method_delete_with_all_params(self, async_client: AsyncGcore) -> None:
@@ -352,7 +352,7 @@ class TestAsyncPlacementGroups:
             project_id=1,
             dry_run=True,
         )
-        assert_matches_type(PlacementGroupDeleteResponse, placement_group, path=["response"])
+        assert_matches_type(PlacementGroupDeleteTasks, placement_group, path=["response"])
 
     @parametrize
     async def test_raw_response_delete(self, async_client: AsyncGcore) -> None:
@@ -364,7 +364,7 @@ class TestAsyncPlacementGroups:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         placement_group = await response.parse()
-        assert_matches_type(PlacementGroupDeleteResponse, placement_group, path=["response"])
+        assert_matches_type(PlacementGroupDeleteTasks, placement_group, path=["response"])
 
     @parametrize
     async def test_streaming_response_delete(self, async_client: AsyncGcore) -> None:
@@ -376,7 +376,7 @@ class TestAsyncPlacementGroups:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             placement_group = await response.parse()
-            assert_matches_type(PlacementGroupDeleteResponse, placement_group, path=["response"])
+            assert_matches_type(PlacementGroupDeleteTasks, placement_group, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

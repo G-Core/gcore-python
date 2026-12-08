@@ -14,7 +14,7 @@ from gcore.pagination import SyncOffsetPage, AsyncOffsetPage
 from gcore.types.cloud import TaskIDList
 from gcore.types.cloud.baremetal import (
     BaremetalServer,
-    ServerDeleteResponse,
+    BaremetalServerDeleteTasks,
 )
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -251,7 +251,7 @@ class TestServers:
             server_id="6c6aa80f-4234-4678-9abc-def012345678",
             project_id=1,
         )
-        assert_matches_type(ServerDeleteResponse, server, path=["response"])
+        assert_matches_type(BaremetalServerDeleteTasks, server, path=["response"])
 
     @parametrize
     def test_method_delete_with_all_params(self, client: Gcore) -> None:
@@ -264,7 +264,7 @@ class TestServers:
             floating_ip_ids=["string"],
             port_ids=["string"],
         )
-        assert_matches_type(ServerDeleteResponse, server, path=["response"])
+        assert_matches_type(BaremetalServerDeleteTasks, server, path=["response"])
 
     @parametrize
     def test_raw_response_delete(self, client: Gcore) -> None:
@@ -276,7 +276,7 @@ class TestServers:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         server = response.parse()
-        assert_matches_type(ServerDeleteResponse, server, path=["response"])
+        assert_matches_type(BaremetalServerDeleteTasks, server, path=["response"])
 
     @parametrize
     def test_streaming_response_delete(self, client: Gcore) -> None:
@@ -288,7 +288,7 @@ class TestServers:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             server = response.parse()
-            assert_matches_type(ServerDeleteResponse, server, path=["response"])
+            assert_matches_type(BaremetalServerDeleteTasks, server, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -689,7 +689,7 @@ class TestAsyncServers:
             server_id="6c6aa80f-4234-4678-9abc-def012345678",
             project_id=1,
         )
-        assert_matches_type(ServerDeleteResponse, server, path=["response"])
+        assert_matches_type(BaremetalServerDeleteTasks, server, path=["response"])
 
     @parametrize
     async def test_method_delete_with_all_params(self, async_client: AsyncGcore) -> None:
@@ -702,7 +702,7 @@ class TestAsyncServers:
             floating_ip_ids=["string"],
             port_ids=["string"],
         )
-        assert_matches_type(ServerDeleteResponse, server, path=["response"])
+        assert_matches_type(BaremetalServerDeleteTasks, server, path=["response"])
 
     @parametrize
     async def test_raw_response_delete(self, async_client: AsyncGcore) -> None:
@@ -714,7 +714,7 @@ class TestAsyncServers:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         server = await response.parse()
-        assert_matches_type(ServerDeleteResponse, server, path=["response"])
+        assert_matches_type(BaremetalServerDeleteTasks, server, path=["response"])
 
     @parametrize
     async def test_streaming_response_delete(self, async_client: AsyncGcore) -> None:
@@ -726,7 +726,7 @@ class TestAsyncServers:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             server = await response.parse()
-            assert_matches_type(ServerDeleteResponse, server, path=["response"])
+            assert_matches_type(BaremetalServerDeleteTasks, server, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
