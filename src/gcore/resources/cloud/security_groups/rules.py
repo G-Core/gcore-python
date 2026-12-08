@@ -117,7 +117,7 @@ class RulesResource(RulesResourceCustomMixin, SyncAPIResource):
 
           direction: Ingress or egress, which is the direction in which the security group is applied
 
-          description: Rule description
+          description: Rule description. Cannot contain characters above U+FFFF.
 
           ethertype: Ether type
 
@@ -300,7 +300,7 @@ class RulesResource(RulesResourceCustomMixin, SyncAPIResource):
 
           direction: Ingress or egress, which is the direction in which the security group is applied
 
-          description: Rule description
+          description: Rule description. Cannot contain characters above U+FFFF.
 
           ethertype: Ether type
 
@@ -445,7 +445,7 @@ class AsyncRulesResource(AsyncRulesResourceCustomMixin, AsyncAPIResource):
 
           direction: Ingress or egress, which is the direction in which the security group is applied
 
-          description: Rule description
+          description: Rule description. Cannot contain characters above U+FFFF.
 
           ethertype: Ether type
 
@@ -628,7 +628,7 @@ class AsyncRulesResource(AsyncRulesResourceCustomMixin, AsyncAPIResource):
 
           direction: Ingress or egress, which is the direction in which the security group is applied
 
-          description: Rule description
+          description: Rule description. Cannot contain characters above U+FFFF.
 
           ethertype: Ether type
 

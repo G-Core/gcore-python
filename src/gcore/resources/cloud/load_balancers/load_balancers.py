@@ -197,9 +197,9 @@ class LoadBalancersResource(LoadBalancersResourceCustomMixin, SyncAPIResource):
               can be associated with a resource, enabling efficient filtering and grouping for
               better organization and management. Both tag keys and values have a maximum
               length of 255 characters. Tag keys and values cannot contain characters from
-              U+0080 to U+00FF. Some tags are read-only and cannot be modified by the user.
-              Tags are also integrated with cost reports, allowing cost data to be filtered
-              based on tag keys or values.
+              U+0080 to U+00FF or above U+FFFF. Some tags are read-only and cannot be modified
+              by the user. Tags are also integrated with cost reports, allowing cost data to
+              be filtered based on tag keys or values.
 
           vip_ip_family: IP family for load balancer subnet auto-selection if `vip_network_id` is
               specified
@@ -207,8 +207,10 @@ class LoadBalancersResource(LoadBalancersResourceCustomMixin, SyncAPIResource):
           vip_network_id: Network ID for load balancer. If not specified, default external network will be
               used. Mutually exclusive with `vip_port_id`
 
-          vip_port_id: Existing Reserved Fixed IP port ID for load balancer. Mutually exclusive with
-              `vip_network_id`
+          vip_port_id: The ID of an existing port of the project for the load balancer VIP. The port
+              must not be attached to a device and must have no security groups. The listener
+              settings control the access to the load balancer. Do not use it together with
+              `vip_network_id`.
 
           vip_subnet_id: Subnet ID for load balancer. If not specified, any subnet from `vip_network_id`
               will be selected. Ignored when `vip_network_id` is not specified.
@@ -797,9 +799,9 @@ class AsyncLoadBalancersResource(AsyncLoadBalancersResourceCustomMixin, AsyncAPI
               can be associated with a resource, enabling efficient filtering and grouping for
               better organization and management. Both tag keys and values have a maximum
               length of 255 characters. Tag keys and values cannot contain characters from
-              U+0080 to U+00FF. Some tags are read-only and cannot be modified by the user.
-              Tags are also integrated with cost reports, allowing cost data to be filtered
-              based on tag keys or values.
+              U+0080 to U+00FF or above U+FFFF. Some tags are read-only and cannot be modified
+              by the user. Tags are also integrated with cost reports, allowing cost data to
+              be filtered based on tag keys or values.
 
           vip_ip_family: IP family for load balancer subnet auto-selection if `vip_network_id` is
               specified
@@ -807,8 +809,10 @@ class AsyncLoadBalancersResource(AsyncLoadBalancersResourceCustomMixin, AsyncAPI
           vip_network_id: Network ID for load balancer. If not specified, default external network will be
               used. Mutually exclusive with `vip_port_id`
 
-          vip_port_id: Existing Reserved Fixed IP port ID for load balancer. Mutually exclusive with
-              `vip_network_id`
+          vip_port_id: The ID of an existing port of the project for the load balancer VIP. The port
+              must not be attached to a device and must have no security groups. The listener
+              settings control the access to the load balancer. Do not use it together with
+              `vip_network_id`.
 
           vip_subnet_id: Subnet ID for load balancer. If not specified, any subnet from `vip_network_id`
               will be selected. Ignored when `vip_network_id` is not specified.

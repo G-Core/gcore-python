@@ -159,7 +159,8 @@ class RoutersResource(RoutersResourceCustomMixin, SyncAPIResource):
 
           router_id: Router ID
 
-          external_gateway_info: New external gateway configuration. Set to null to remove the external gateway.
+          external_gateway_info: A merge patch of the gateway: an omitted field keeps the current value of the
+              router.
 
           name: New name of router
 
@@ -599,7 +600,8 @@ class AsyncRoutersResource(AsyncRoutersResourceCustomMixin, AsyncAPIResource):
 
           router_id: Router ID
 
-          external_gateway_info: New external gateway configuration. Set to null to remove the external gateway.
+          external_gateway_info: A merge patch of the gateway: an omitted field keeps the current value of the
+              router.
 
           name: New name of router
 

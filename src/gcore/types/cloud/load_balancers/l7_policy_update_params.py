@@ -47,7 +47,10 @@ class UpdateL7PolicyRedirectToURLSerializer(TypedDict, total=False):
     """
 
     tags: SequenceNotStr[str]
-    """A list of simple strings assigned to the resource."""
+    """A list of simple strings assigned to the resource.
+
+    Cannot contain characters above U+FFFF.
+    """
 
 
 class UpdateL7PolicyRedirectPrefixSerializer(TypedDict, total=False):
@@ -81,7 +84,10 @@ class UpdateL7PolicyRedirectPrefixSerializer(TypedDict, total=False):
     """
 
     tags: SequenceNotStr[str]
-    """A list of simple strings assigned to the resource."""
+    """A list of simple strings assigned to the resource.
+
+    Cannot contain characters above U+FFFF.
+    """
 
 
 class UpdateL7PolicyRedirectToPoolSerializer(TypedDict, total=False):
@@ -104,7 +110,10 @@ class UpdateL7PolicyRedirectToPoolSerializer(TypedDict, total=False):
     """The position of this policy on the listener"""
 
     tags: SequenceNotStr[str]
-    """A list of simple strings assigned to the resource."""
+    """A list of simple strings assigned to the resource.
+
+    Cannot contain characters above U+FFFF.
+    """
 
 
 class UpdateL7PolicyRejectSerializer(TypedDict, total=False):
@@ -124,7 +133,10 @@ class UpdateL7PolicyRejectSerializer(TypedDict, total=False):
     """The position of this policy on the listener"""
 
     tags: SequenceNotStr[str]
-    """A list of simple strings assigned to the resource."""
+    """A list of simple strings assigned to the resource.
+
+    Cannot contain characters above U+FFFF.
+    """
 
 
 L7PolicyUpdateParams: TypeAlias = Union[

@@ -102,7 +102,8 @@ class L7PoliciesResource(L7PoliciesResourceCustomMixin, SyncAPIResource):
               URL with the HTTP response code. Valid options are 301, 302, 303, 307, or 308.
               Default is 302.
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -158,7 +159,8 @@ class L7PoliciesResource(L7PoliciesResourceCustomMixin, SyncAPIResource):
               URL with the HTTP response code. Valid options are 301, 302, 303, 307, or 308.
               Default is 302.
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -207,7 +209,8 @@ class L7PoliciesResource(L7PoliciesResourceCustomMixin, SyncAPIResource):
 
           position: The position of this policy on the listener
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -253,7 +256,8 @@ class L7PoliciesResource(L7PoliciesResourceCustomMixin, SyncAPIResource):
 
           position: The position of this policy on the listener
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -365,7 +369,8 @@ class L7PoliciesResource(L7PoliciesResourceCustomMixin, SyncAPIResource):
               URL with the HTTP response code. Valid if action is `REDIRECT_TO_URL` or
               `REDIRECT_PREFIX`. Valid options are 301, 302, 303, 307, or 308. Default is 302.
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -421,7 +426,8 @@ class L7PoliciesResource(L7PoliciesResourceCustomMixin, SyncAPIResource):
               URL with the HTTP response code. Valid options are 301, 302, 303, 307, or 308.
               Default is 302.
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -470,7 +476,8 @@ class L7PoliciesResource(L7PoliciesResourceCustomMixin, SyncAPIResource):
 
           position: The position of this policy on the listener
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -516,7 +523,8 @@ class L7PoliciesResource(L7PoliciesResourceCustomMixin, SyncAPIResource):
 
           position: The position of this policy on the listener
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -814,7 +822,8 @@ class AsyncL7PoliciesResource(AsyncL7PoliciesResourceCustomMixin, AsyncAPIResour
               URL with the HTTP response code. Valid options are 301, 302, 303, 307, or 308.
               Default is 302.
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -870,7 +879,8 @@ class AsyncL7PoliciesResource(AsyncL7PoliciesResourceCustomMixin, AsyncAPIResour
               URL with the HTTP response code. Valid options are 301, 302, 303, 307, or 308.
               Default is 302.
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -919,7 +929,8 @@ class AsyncL7PoliciesResource(AsyncL7PoliciesResourceCustomMixin, AsyncAPIResour
 
           position: The position of this policy on the listener
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -965,7 +976,8 @@ class AsyncL7PoliciesResource(AsyncL7PoliciesResourceCustomMixin, AsyncAPIResour
 
           position: The position of this policy on the listener
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -1077,7 +1089,8 @@ class AsyncL7PoliciesResource(AsyncL7PoliciesResourceCustomMixin, AsyncAPIResour
               URL with the HTTP response code. Valid if action is `REDIRECT_TO_URL` or
               `REDIRECT_PREFIX`. Valid options are 301, 302, 303, 307, or 308. Default is 302.
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -1133,7 +1146,8 @@ class AsyncL7PoliciesResource(AsyncL7PoliciesResourceCustomMixin, AsyncAPIResour
               URL with the HTTP response code. Valid options are 301, 302, 303, 307, or 308.
               Default is 302.
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -1182,7 +1196,8 @@ class AsyncL7PoliciesResource(AsyncL7PoliciesResourceCustomMixin, AsyncAPIResour
 
           position: The position of this policy on the listener
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -1228,7 +1243,8 @@ class AsyncL7PoliciesResource(AsyncL7PoliciesResourceCustomMixin, AsyncAPIResour
 
           position: The position of this policy on the listener
 
-          tags: A list of simple strings assigned to the resource.
+          tags: A list of simple strings assigned to the resource. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 

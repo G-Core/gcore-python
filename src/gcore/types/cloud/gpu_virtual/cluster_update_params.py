@@ -90,7 +90,8 @@ class ServersSettingsVolumeNewVolumeInputSerializer(TypedDict, total=False):
     tags: Dict[str, str]
     """Tags associated with the volume.
 
-    Tag keys and values cannot contain characters from U+0080 to U+00FF.
+    Tag keys and values cannot contain characters from U+0080 to U+00FF or above
+    U+FFFF.
     """
 
 
@@ -118,7 +119,8 @@ class ServersSettingsVolumeImageVolumeInputSerializer(TypedDict, total=False):
     tags: Dict[str, str]
     """Tags associated with the volume.
 
-    Tag keys and values cannot contain characters from U+0080 to U+00FF.
+    Tag keys and values cannot contain characters from U+0080 to U+00FF or above
+    U+FFFF.
     """
 
 

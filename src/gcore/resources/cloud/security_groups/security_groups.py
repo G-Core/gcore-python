@@ -102,7 +102,7 @@ class SecurityGroupsResource(SecurityGroupsResourceCustomMixin, SyncAPIResource)
 
           name: Security group name
 
-          description: Security group description
+          description: Security group description. Cannot contain characters above U+FFFF.
 
           rules: Security group rules. Omit to apply the default template (ingress + egress);
               send [] to create no rules.
@@ -111,9 +111,9 @@ class SecurityGroupsResource(SecurityGroupsResourceCustomMixin, SyncAPIResource)
               can be associated with a resource, enabling efficient filtering and grouping for
               better organization and management. Both tag keys and values have a maximum
               length of 255 characters. Tag keys and values cannot contain characters from
-              U+0080 to U+00FF. Some tags are read-only and cannot be modified by the user.
-              Tags are also integrated with cost reports, allowing cost data to be filtered
-              based on tag keys or values.
+              U+0080 to U+00FF or above U+FFFF. Some tags are read-only and cannot be modified
+              by the user. Tags are also integrated with cost reports, allowing cost data to
+              be filtered based on tag keys or values.
 
           extra_headers: Send extra headers
 
@@ -195,7 +195,7 @@ class SecurityGroupsResource(SecurityGroupsResourceCustomMixin, SyncAPIResource)
 
           security_group_id: Security group ID
 
-          description: Security group description
+          description: Security group description. Cannot contain characters above U+FFFF.
 
           name: Name
 
@@ -598,7 +598,7 @@ class AsyncSecurityGroupsResource(AsyncSecurityGroupsResourceCustomMixin, AsyncA
 
           name: Security group name
 
-          description: Security group description
+          description: Security group description. Cannot contain characters above U+FFFF.
 
           rules: Security group rules. Omit to apply the default template (ingress + egress);
               send [] to create no rules.
@@ -607,9 +607,9 @@ class AsyncSecurityGroupsResource(AsyncSecurityGroupsResourceCustomMixin, AsyncA
               can be associated with a resource, enabling efficient filtering and grouping for
               better organization and management. Both tag keys and values have a maximum
               length of 255 characters. Tag keys and values cannot contain characters from
-              U+0080 to U+00FF. Some tags are read-only and cannot be modified by the user.
-              Tags are also integrated with cost reports, allowing cost data to be filtered
-              based on tag keys or values.
+              U+0080 to U+00FF or above U+FFFF. Some tags are read-only and cannot be modified
+              by the user. Tags are also integrated with cost reports, allowing cost data to
+              be filtered based on tag keys or values.
 
           extra_headers: Send extra headers
 
@@ -691,7 +691,7 @@ class AsyncSecurityGroupsResource(AsyncSecurityGroupsResourceCustomMixin, AsyncA
 
           security_group_id: Security group ID
 
-          description: Security group description
+          description: Security group description. Cannot contain characters above U+FFFF.
 
           name: Name
 

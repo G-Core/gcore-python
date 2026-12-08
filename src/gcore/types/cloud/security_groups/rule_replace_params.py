@@ -21,7 +21,7 @@ class RuleReplaceParams(TypedDict, total=False):
     """
 
     description: str
-    """Rule description"""
+    """Rule description. Cannot contain characters above U+FFFF."""
 
     ethertype: Literal["IPv4", "IPv6"]
     """Ether type"""

@@ -18,7 +18,7 @@ class SecurityGroupUpdateParams(TypedDict, total=False):
     """Region ID"""
 
     description: str
-    """Security group description"""
+    """Security group description. Cannot contain characters above U+FFFF."""
 
     name: str
     """Name"""
@@ -59,7 +59,7 @@ class Rule(TypedDict, total=False):
     """
 
     description: str
-    """Rule description"""
+    """Rule description. Cannot contain characters above U+FFFF."""
 
     ethertype: Literal["IPv4", "IPv6"]
     """Ether type"""

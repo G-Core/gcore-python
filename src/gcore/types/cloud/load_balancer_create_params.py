@@ -70,9 +70,9 @@ class LoadBalancerCreateParams(TypedDict, total=False):
     A tag is a key-value pair that can be associated with a resource, enabling
     efficient filtering and grouping for better organization and management. Both
     tag keys and values have a maximum length of 255 characters. Tag keys and values
-    cannot contain characters from U+0080 to U+00FF. Some tags are read-only and
-    cannot be modified by the user. Tags are also integrated with cost reports,
-    allowing cost data to be filtered based on tag keys or values.
+    cannot contain characters from U+0080 to U+00FF or above U+FFFF. Some tags are
+    read-only and cannot be modified by the user. Tags are also integrated with cost
+    reports, allowing cost data to be filtered based on tag keys or values.
     """
 
     vip_ip_family: InterfaceIPFamily
@@ -89,9 +89,11 @@ class LoadBalancerCreateParams(TypedDict, total=False):
     """
 
     vip_port_id: str
-    """Existing Reserved Fixed IP port ID for load balancer.
+    """The ID of an existing port of the project for the load balancer VIP.
 
-    Mutually exclusive with `vip_network_id`
+    The port must not be attached to a device and must have no security groups. The
+    listener settings control the access to the load balancer. Do not use it
+    together with `vip_network_id`.
     """
 
     vip_subnet_id: str

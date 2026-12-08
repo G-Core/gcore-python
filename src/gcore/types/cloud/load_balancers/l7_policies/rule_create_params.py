@@ -43,4 +43,7 @@ class RuleCreateParams(TypedDict, total=False):
     """The key to use for the comparison. Required for COOKIE and HEADER `type` only."""
 
     tags: SequenceNotStr[str]
-    """A list of simple strings assigned to the l7 rule"""
+    """A list of simple strings assigned to the l7 rule.
+
+    Cannot contain characters above U+FFFF.
+    """

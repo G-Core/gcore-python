@@ -94,7 +94,8 @@ class RulesResource(RulesResourceCustomMixin, SyncAPIResource):
 
           key: The key to use for the comparison. Required for COOKIE and HEADER `type` only.
 
-          tags: A list of simple strings assigned to the l7 rule
+          tags: A list of simple strings assigned to the l7 rule. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -362,7 +363,8 @@ class RulesResource(RulesResourceCustomMixin, SyncAPIResource):
 
           key: The key to use for the comparison. Required for COOKIE and HEADER `type` only.
 
-          tags: A list of simple strings assigned to the l7 rule
+          tags: A list of simple strings assigned to the l7 rule. Cannot contain characters
+              above U+FFFF.
 
           type: The L7 rule type
 
@@ -478,7 +480,8 @@ class AsyncRulesResource(AsyncRulesResourceCustomMixin, AsyncAPIResource):
 
           key: The key to use for the comparison. Required for COOKIE and HEADER `type` only.
 
-          tags: A list of simple strings assigned to the l7 rule
+          tags: A list of simple strings assigned to the l7 rule. Cannot contain characters
+              above U+FFFF.
 
           extra_headers: Send extra headers
 
@@ -746,7 +749,8 @@ class AsyncRulesResource(AsyncRulesResourceCustomMixin, AsyncAPIResource):
 
           key: The key to use for the comparison. Required for COOKIE and HEADER `type` only.
 
-          tags: A list of simple strings assigned to the l7 rule
+          tags: A list of simple strings assigned to the l7 rule. Cannot contain characters
+              above U+FFFF.
 
           type: The L7 rule type
 

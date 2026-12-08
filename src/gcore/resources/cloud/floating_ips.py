@@ -94,9 +94,9 @@ class FloatingIPsResource(FloatingIPsResourceCustomMixin, SyncAPIResource):
               can be associated with a resource, enabling efficient filtering and grouping for
               better organization and management. Both tag keys and values have a maximum
               length of 255 characters. Tag keys and values cannot contain characters from
-              U+0080 to U+00FF. Some tags are read-only and cannot be modified by the user.
-              Tags are also integrated with cost reports, allowing cost data to be filtered
-              based on tag keys or values.
+              U+0080 to U+00FF or above U+FFFF. Some tags are read-only and cannot be modified
+              by the user. Tags are also integrated with cost reports, allowing cost data to
+              be filtered based on tag keys or values.
 
           extra_headers: Send extra headers
 
@@ -610,9 +610,9 @@ class AsyncFloatingIPsResource(AsyncFloatingIPsResourceCustomMixin, AsyncAPIReso
               can be associated with a resource, enabling efficient filtering and grouping for
               better organization and management. Both tag keys and values have a maximum
               length of 255 characters. Tag keys and values cannot contain characters from
-              U+0080 to U+00FF. Some tags are read-only and cannot be modified by the user.
-              Tags are also integrated with cost reports, allowing cost data to be filtered
-              based on tag keys or values.
+              U+0080 to U+00FF or above U+FFFF. Some tags are read-only and cannot be modified
+              by the user. Tags are also integrated with cost reports, allowing cost data to
+              be filtered based on tag keys or values.
 
           extra_headers: Send extra headers
 

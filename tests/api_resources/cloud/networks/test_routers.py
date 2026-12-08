@@ -99,8 +99,8 @@ class TestRouters:
             project_id=1,
             region_id=1,
             external_gateway_info={
-                "network_id": "d7745dcf-b302-4795-9d61-6cc52487af48",
                 "enable_snat": False,
+                "network_id": "d7745dcf-b302-4795-9d61-6cc52487af48",
             },
             name="my_renamed_router",
             routes=[
@@ -481,8 +481,8 @@ class TestAsyncRouters:
             project_id=1,
             region_id=1,
             external_gateway_info={
-                "network_id": "d7745dcf-b302-4795-9d61-6cc52487af48",
                 "enable_snat": False,
+                "network_id": "d7745dcf-b302-4795-9d61-6cc52487af48",
             },
             name="my_renamed_router",
             routes=[
