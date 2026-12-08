@@ -10,6 +10,7 @@ from typing_extensions import Literal
 import httpx
 
 from ...._types import NOT_GIVEN, Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
+from ....lib.polling import reject_dry_run
 from ....types.cloud import instance_create_params, instance_update_params
 from ....types.cloud.instance import Instance
 from ....types.cloud.tag_update_map_param import TagUpdateMapParam
@@ -57,7 +58,10 @@ class InstancesResourceCustomMixin:
         Create an instance, wait for the task to finish, and return the new instance. The helper waits only for the first task. To wait for other tasks, use the `tasks.poll` method.
 
         After the task, the helper gets the instance once and returns it.
+
+        The helper does not support a dry run. Call `create` with `dry_run=True` instead.
         """
+        reject_dry_run(self._client, extra_query)
         response = self.create(
             project_id=project_id,
             boot_volume_id=boot_volume_id,
@@ -125,7 +129,10 @@ class InstancesResourceCustomMixin:
         If the API creates no task, the helper returns the instance at once.
 
         After the task, the helper gets the instance once and returns it.
+
+        The helper does not support a dry run. Call `update` with `dry_run=True` instead.
         """
+        reject_dry_run(self._client, extra_query)
         response = self.update(
             instance_id=instance_id,
             project_id=project_id,
@@ -182,7 +189,10 @@ class InstancesResourceCustomMixin:
         Run a power action on an instance, wait for the task to finish, and return the instance. The helper waits only for the first task. To wait for other tasks, use the `tasks.poll` method.
 
         After the task, the helper gets the instance once and returns it.
+
+        The helper does not support a dry run. Call `action` with `dry_run=True` instead.
         """
+        reject_dry_run(self._client, extra_query)
         response = self.action(
             instance_id=instance_id,
             project_id=project_id,
@@ -237,7 +247,10 @@ class InstancesResourceCustomMixin:
     ) -> None:
         """
         Delete an instance and wait for the task to finish. The helper waits only for the first task. To wait for other tasks, use the `tasks.poll` method.
+
+        The helper does not support a dry run. Call `delete` with `dry_run=True` instead.
         """
+        reject_dry_run(self._client, extra_query)
         response = self.delete(
             instance_id=instance_id,
             project_id=project_id,
@@ -349,7 +362,10 @@ class AsyncInstancesResourceCustomMixin:
         Create an instance, wait for the task to finish, and return the new instance. The helper waits only for the first task. To wait for other tasks, use the `tasks.poll` method.
 
         After the task, the helper gets the instance once and returns it.
+
+        The helper does not support a dry run. Call `create` with `dry_run=True` instead.
         """
+        reject_dry_run(self._client, extra_query)
         response = await self.create(
             project_id=project_id,
             boot_volume_id=boot_volume_id,
@@ -417,7 +433,10 @@ class AsyncInstancesResourceCustomMixin:
         If the API creates no task, the helper returns the instance at once.
 
         After the task, the helper gets the instance once and returns it.
+
+        The helper does not support a dry run. Call `update` with `dry_run=True` instead.
         """
+        reject_dry_run(self._client, extra_query)
         response = await self.update(
             instance_id=instance_id,
             project_id=project_id,
@@ -474,7 +493,10 @@ class AsyncInstancesResourceCustomMixin:
         Run a power action on an instance, wait for the task to finish, and return the instance. The helper waits only for the first task. To wait for other tasks, use the `tasks.poll` method.
 
         After the task, the helper gets the instance once and returns it.
+
+        The helper does not support a dry run. Call `action` with `dry_run=True` instead.
         """
+        reject_dry_run(self._client, extra_query)
         response = await self.action(
             instance_id=instance_id,
             project_id=project_id,
@@ -529,7 +551,10 @@ class AsyncInstancesResourceCustomMixin:
     ) -> None:
         """
         Delete an instance and wait for the task to finish. The helper waits only for the first task. To wait for other tasks, use the `tasks.poll` method.
+
+        The helper does not support a dry run. Call `delete` with `dry_run=True` instead.
         """
+        reject_dry_run(self._client, extra_query)
         response = await self.delete(
             instance_id=instance_id,
             project_id=project_id,

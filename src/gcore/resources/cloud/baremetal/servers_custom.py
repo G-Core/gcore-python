@@ -5,13 +5,14 @@
 from __future__ import annotations
 
 import time
-from typing import TYPE_CHECKING, Any, Dict, List, Iterable, Optional, Sequence, cast
+from typing import TYPE_CHECKING, Any, Dict, List, Iterable, Optional, cast
 from typing_extensions import Literal
 
 import httpx
 
 from ...._types import NOT_GIVEN, Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ...._utils import is_given
+from ....lib.polling import reject_dry_run
 from ....types.cloud.task import Task
 from ....types.cloud.baremetal import server_create_params, server_update_params
 from ....types.cloud.tag_update_map_param import TagUpdateMapParam
@@ -20,31 +21,6 @@ from ....types.cloud.baremetal_regional.baremetal_regional_server import Baremet
 
 if TYPE_CHECKING:
     from ...._client import Gcore, AsyncGcore
-
-# the values that the API reads as true in a boolean query parameter
-_TRUE_QUERY_VALUES = {"1", "on", "t", "true", "y", "yes"}
-
-
-def _is_true(value: object) -> bool:
-    if isinstance(value, bool):
-        return value
-    if isinstance(value, int):
-        return value != 0
-    if isinstance(value, str):
-        return value.strip().lower() in _TRUE_QUERY_VALUES
-    if isinstance(value, (list, tuple)):
-        return any(_is_true(item) for item in cast("Sequence[object]", value))
-    return False
-
-
-def _reject_dry_run(client: Gcore | AsyncGcore, extra_query: Query | None) -> None:
-    """Raise before any request when the client or `extra_query` asks for a dry run."""
-    query = {**client.default_query, **(extra_query or {})}
-    if _is_true(query.get("dry_run")):
-        raise ValueError(
-            "The *_and_poll helpers do not support a dry run, because a dry run starts no task. "
-            "Call the method without `_and_poll` and pass `dry_run=True`."
-        )
 
 
 def _require_tasks(task_ids: List[str]) -> List[str]:
@@ -165,7 +141,7 @@ class ServersResourceCustomMixin:
         The helper does not support a dry run. Call `create` with `dry_run=True` instead.
         `extra_body` goes only to the create request.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = self.create(
             project_id=project_id,
             flavor_name=flavor_name,
@@ -226,7 +202,7 @@ class ServersResourceCustomMixin:
         The helper does not support a dry run. Call `update` with `dry_run=True` instead.
         `extra_body` goes only to the update request.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = self.update(
             server_id=server_id,
             project_id=project_id,
@@ -280,7 +256,7 @@ class ServersResourceCustomMixin:
         The helper does not support a dry run. Call `action` with `dry_run=True` instead.
         `extra_body` goes only to the action request.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = self.action(
             server_id=server_id,
             project_id=project_id,
@@ -334,7 +310,7 @@ class ServersResourceCustomMixin:
 
         The helper does not support a dry run. Call `delete` with `dry_run=True` instead.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = self.delete(
             server_id=server_id,
             project_id=project_id,
@@ -473,7 +449,7 @@ class AsyncServersResourceCustomMixin:
         The helper does not support a dry run. Call `create` with `dry_run=True` instead.
         `extra_body` goes only to the create request.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = await self.create(
             project_id=project_id,
             flavor_name=flavor_name,
@@ -534,7 +510,7 @@ class AsyncServersResourceCustomMixin:
         The helper does not support a dry run. Call `update` with `dry_run=True` instead.
         `extra_body` goes only to the update request.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = await self.update(
             server_id=server_id,
             project_id=project_id,
@@ -588,7 +564,7 @@ class AsyncServersResourceCustomMixin:
         The helper does not support a dry run. Call `action` with `dry_run=True` instead.
         `extra_body` goes only to the action request.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = await self.action(
             server_id=server_id,
             project_id=project_id,
@@ -642,7 +618,7 @@ class AsyncServersResourceCustomMixin:
 
         The helper does not support a dry run. Call `delete` with `dry_run=True` instead.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = await self.delete(
             server_id=server_id,
             project_id=project_id,

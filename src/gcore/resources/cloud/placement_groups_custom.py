@@ -8,6 +8,7 @@ import httpx
 
 from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from ..._utils import is_given
+from ...lib.polling import reject_dry_run
 from ...types.cloud.task import Task
 from ...types.cloud.placement_group import PlacementGroup
 
@@ -16,19 +17,6 @@ if TYPE_CHECKING:
 
 _Policy = Literal["affinity", "anti-affinity", "soft-affinity", "soft-anti-affinity"]
 _Timeout = Union[float, httpx.Timeout, None, NotGiven]
-
-
-def _is_true(value: object) -> bool:
-    if isinstance(value, (list, tuple)):
-        return any(_is_true(item) for item in cast("Sequence[object]", value))
-    return str(value).strip().lower() in {"1", "on", "t", "true", "y", "yes"}
-
-
-def _reject_dry_run(client: Gcore | AsyncGcore, extra_query: Query | None) -> None:
-    """Raise before any request when the client or request asks for a dry run."""
-    query = {**client.default_query, **(extra_query or {})}
-    if _is_true(query.get("dry_run")):
-        raise ValueError("Polling helpers do not support dry_run; use create or delete with dry_run=True.")
 
 
 def _created_group_id(tasks: Sequence[Task]) -> str:
@@ -108,7 +96,7 @@ class PlacementGroupsResourceCustomMixin:
         This helper does not support dry runs. Use `create` with
         `dry_run=True` instead.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = self.create(
             name=name,
             policy=policy,
@@ -149,7 +137,7 @@ class PlacementGroupsResourceCustomMixin:
         This helper does not support dry runs. Use `delete` with
         `dry_run=True` instead.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = self._client.cloud.placement_groups.delete(
             placement_group_id,
             project_id=project_id,
@@ -210,7 +198,7 @@ class AsyncPlacementGroupsResourceCustomMixin:
         This helper does not support dry runs. Use `create` with
         `dry_run=True` instead.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = await self.create(
             name=name,
             policy=policy,
@@ -253,7 +241,7 @@ class AsyncPlacementGroupsResourceCustomMixin:
         This helper does not support dry runs. Use `delete` with
         `dry_run=True` instead.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = await self._client.cloud.placement_groups.delete(
             placement_group_id,
             project_id=project_id,

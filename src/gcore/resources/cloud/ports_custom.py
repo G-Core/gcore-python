@@ -4,12 +4,13 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Dict, Iterable, Optional, Sequence, cast
+from typing import TYPE_CHECKING, Any, Dict, Iterable, Optional, cast
 from typing_extensions import Literal
 
 import httpx
 
 from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
+from ...lib.polling import reject_dry_run
 from ...types.cloud import port_create_params, port_update_params
 from ...types.cloud.port import Port
 from ...types.cloud.floating_ip import FloatingIP
@@ -18,31 +19,6 @@ from ...types.cloud.ip_assignment_request_param import IPAssignmentRequestParam
 
 if TYPE_CHECKING:
     from ..._client import Gcore, AsyncGcore
-
-# the values that the API reads as true in a boolean query parameter
-_TRUE_QUERY_VALUES = {"1", "on", "t", "true", "y", "yes"}
-
-
-def _is_true(value: object) -> bool:
-    if isinstance(value, bool):
-        return value
-    if isinstance(value, int):
-        return value != 0
-    if isinstance(value, str):
-        return value.strip().lower() in _TRUE_QUERY_VALUES
-    if isinstance(value, (list, tuple)):
-        return any(_is_true(item) for item in cast("Sequence[object]", value))
-    return False
-
-
-def _reject_dry_run(client: Gcore | AsyncGcore, extra_query: Query | None) -> None:
-    """Raise before any request when the client or `extra_query` asks for a dry run."""
-    query = {**client.default_query, **(extra_query or {})}
-    if _is_true(query.get("dry_run")):
-        raise ValueError(
-            "The *_and_poll helpers do not support a dry run, because a dry run starts no task. "
-            "Call the method without `_and_poll` and pass `dry_run=True`."
-        )
 
 
 class PortsResourceCustomMixin:
@@ -79,7 +55,7 @@ class PortsResourceCustomMixin:
 
         The helper does not support a dry run. Call `create` with `dry_run=True` instead.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = self.create(
             project_id=project_id,
             region_id=region_id,
@@ -144,7 +120,7 @@ class PortsResourceCustomMixin:
 
         The helper does not support a dry run. Call `update` with `dry_run=True` instead.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = self.update(
             port_id=port_id,
             project_id=project_id,
@@ -200,7 +176,7 @@ class PortsResourceCustomMixin:
 
         The helper does not support a dry run. Call `delete` with `dry_run=True` instead.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = self.delete(
             port_id=port_id,
             project_id=project_id,
@@ -305,7 +281,7 @@ class AsyncPortsResourceCustomMixin:
 
         The helper does not support a dry run. Call `create` with `dry_run=True` instead.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = await self.create(
             project_id=project_id,
             region_id=region_id,
@@ -371,7 +347,7 @@ class AsyncPortsResourceCustomMixin:
 
         The helper does not support a dry run. Call `update` with `dry_run=True` instead.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = await self.update(
             port_id=port_id,
             project_id=project_id,
@@ -427,7 +403,7 @@ class AsyncPortsResourceCustomMixin:
 
         The helper does not support a dry run. Call `delete` with `dry_run=True` instead.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = await self.delete(
             port_id=port_id,
             project_id=project_id,
