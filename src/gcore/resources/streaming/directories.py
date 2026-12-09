@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any, Optional, cast
+
 import httpx
 
 from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
@@ -14,12 +16,18 @@ from ..._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ..._base_client import make_request_options
-from ...types.streaming import directory_create_params, directory_update_params
+from ...pagination import SyncPageStreamingItems, AsyncPageStreamingItems
+from ..._base_client import AsyncPaginator, make_request_options
+from ...types.streaming import (
+    directory_get_params,
+    directory_list_params,
+    directory_create_params,
+    directory_update_params,
+)
 from ...types.streaming.directory import Directory
-from ...types.streaming.directory_base import DirectoryBase
 from ...types.streaming.directories_tree import DirectoriesTree
 from ...types.streaming.directory_response import DirectoryResponse
+from ...types.streaming.directory_content_item import DirectoryContentItem
 
 __all__ = ["DirectoriesResource", "AsyncDirectoriesResource"]
 
@@ -48,7 +56,7 @@ class DirectoriesResource(SyncAPIResource):
         self,
         *,
         name: str,
-        parent_id: int | Omit = omit,
+        parent_id: Optional[int] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -60,7 +68,8 @@ class DirectoriesResource(SyncAPIResource):
         Use this method to create a new directory entity.
 
         Args:
-          name: Title of the directory.
+          name: Title of the directory, from 1 to 255 characters. The title must be unique among
+              the directories with the same parent.
 
           parent_id: ID of a parent directory. "null" if it's in the root.
 
@@ -92,22 +101,23 @@ class DirectoriesResource(SyncAPIResource):
         directory_id: int,
         *,
         name: str | Omit = omit,
-        parent_id: int | Omit = omit,
+        parent_id: Optional[int] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> DirectoryBase:
+    ) -> DirectoryResponse:
         """
         Change a directory name or move to another "parent_id".
 
         Args:
-          name: Title of the directory. Omit this if you don't want to change.
+          name: Title of the directory, from 1 to 255 characters. The title must be unique among
+              the directories with the same parent. Omit this if you don't want to change.
 
-          parent_id: ID of a parent directory. "null" if it's in the root. Omit this if you don't
-              want to change.
+          parent_id: ID of a parent directory. Send "null" to move the directory to the root. Omit
+              this if you don't want to change.
 
           extra_headers: Send extra headers
 
@@ -129,7 +139,74 @@ class DirectoriesResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=DirectoryBase,
+            cast_to=DirectoryResponse,
+        )
+
+    def list(
+        self,
+        *,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
+        search: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SyncPageStreamingItems[DirectoryContentItem]:
+        """
+        List of directories and videos at the root level of the client's video hosting.
+        For the hierarchical structure, use the "/directories/tree" method.
+
+        Use the "id" of a directory from this list as "directory_id" when uploading
+        videos or creating subdirectories.
+
+        The list is paginated. Use "page" and "per_page" to go through it. The
+        pagination data is returned in the "x-page", "x-per-page", "x-total" and
+        "x-total-pages" response headers. A page past the end returns an empty "items"
+        array.
+
+        The items are sorted: directories first, then videos. Within each group the
+        newest items come first.
+
+        Args:
+          page: Page number. Starts at 1.
+
+          per_page: Number of items (directories and videos) per page. The maximum is 100, a larger
+              value is reduced to 100.
+
+          search: Case-insensitive search by part of the name or slug of directories and videos.
+              When set, the search covers all levels of the client's directories, not only the
+              root level. The characters "\\__" and "%" in the search text work as wildcards
+              (any one character, any number of characters).
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get_api_list(
+            "/streaming/directories",
+            page=SyncPageStreamingItems[DirectoryContentItem],
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                        "search": search,
+                    },
+                    directory_list_params.DirectoryListParams,
+                ),
+            ),
+            model=cast(Any, DirectoryContentItem),  # Union types cannot be passed in as arguments in the type system
         )
 
     def delete(
@@ -178,6 +255,9 @@ class DirectoriesResource(SyncAPIResource):
         self,
         directory_id: int,
         *,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
+        search: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -190,7 +270,27 @@ class DirectoriesResource(SyncAPIResource):
         The structure contains both
         subfolders and videos in a continuous list.
 
+        The contents ("items") are paginated. Use "page" and "per_page" to go through
+        them. The pagination data is returned in the "x-page", "x-per-page", "x-total"
+        and "x-total-pages" response headers. A page past the end returns an empty
+        "items" array. The "items_count" field is the total number of objects in the
+        directory and is the same on every page.
+
+        The items are sorted: subdirectories first, then videos. Within each group the
+        newest items come first.
+
         Args:
+          page: Page number. Starts at 1.
+
+          per_page: Number of directory items (subdirectories and videos) per page. The maximum is
+              100, a larger value is reduced to 100.
+
+          search: Case-insensitive search by part of the name or slug of subdirectories and
+              videos. When set, the search covers all levels of the client's directories, not
+              only the requested one. The characters "\\__" and "%" in the search text work as
+              wildcards (any one character, any number of characters). The "items_count" field
+              does not depend on it.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -202,7 +302,18 @@ class DirectoriesResource(SyncAPIResource):
         return self._get(
             path_template("/streaming/directories/{directory_id}", directory_id=directory_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                        "search": search,
+                    },
+                    directory_get_params.DirectoryGetParams,
+                ),
             ),
             cast_to=Directory,
         )
@@ -255,7 +366,7 @@ class AsyncDirectoriesResource(AsyncAPIResource):
         self,
         *,
         name: str,
-        parent_id: int | Omit = omit,
+        parent_id: Optional[int] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -267,7 +378,8 @@ class AsyncDirectoriesResource(AsyncAPIResource):
         Use this method to create a new directory entity.
 
         Args:
-          name: Title of the directory.
+          name: Title of the directory, from 1 to 255 characters. The title must be unique among
+              the directories with the same parent.
 
           parent_id: ID of a parent directory. "null" if it's in the root.
 
@@ -299,22 +411,23 @@ class AsyncDirectoriesResource(AsyncAPIResource):
         directory_id: int,
         *,
         name: str | Omit = omit,
-        parent_id: int | Omit = omit,
+        parent_id: Optional[int] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> DirectoryBase:
+    ) -> DirectoryResponse:
         """
         Change a directory name or move to another "parent_id".
 
         Args:
-          name: Title of the directory. Omit this if you don't want to change.
+          name: Title of the directory, from 1 to 255 characters. The title must be unique among
+              the directories with the same parent. Omit this if you don't want to change.
 
-          parent_id: ID of a parent directory. "null" if it's in the root. Omit this if you don't
-              want to change.
+          parent_id: ID of a parent directory. Send "null" to move the directory to the root. Omit
+              this if you don't want to change.
 
           extra_headers: Send extra headers
 
@@ -336,7 +449,74 @@ class AsyncDirectoriesResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=DirectoryBase,
+            cast_to=DirectoryResponse,
+        )
+
+    def list(
+        self,
+        *,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
+        search: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncPaginator[DirectoryContentItem, AsyncPageStreamingItems[DirectoryContentItem]]:
+        """
+        List of directories and videos at the root level of the client's video hosting.
+        For the hierarchical structure, use the "/directories/tree" method.
+
+        Use the "id" of a directory from this list as "directory_id" when uploading
+        videos or creating subdirectories.
+
+        The list is paginated. Use "page" and "per_page" to go through it. The
+        pagination data is returned in the "x-page", "x-per-page", "x-total" and
+        "x-total-pages" response headers. A page past the end returns an empty "items"
+        array.
+
+        The items are sorted: directories first, then videos. Within each group the
+        newest items come first.
+
+        Args:
+          page: Page number. Starts at 1.
+
+          per_page: Number of items (directories and videos) per page. The maximum is 100, a larger
+              value is reduced to 100.
+
+          search: Case-insensitive search by part of the name or slug of directories and videos.
+              When set, the search covers all levels of the client's directories, not only the
+              root level. The characters "\\__" and "%" in the search text work as wildcards
+              (any one character, any number of characters).
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get_api_list(
+            "/streaming/directories",
+            page=AsyncPageStreamingItems[DirectoryContentItem],
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                        "search": search,
+                    },
+                    directory_list_params.DirectoryListParams,
+                ),
+            ),
+            model=cast(Any, DirectoryContentItem),  # Union types cannot be passed in as arguments in the type system
         )
 
     async def delete(
@@ -385,6 +565,9 @@ class AsyncDirectoriesResource(AsyncAPIResource):
         self,
         directory_id: int,
         *,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
+        search: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -397,7 +580,27 @@ class AsyncDirectoriesResource(AsyncAPIResource):
         The structure contains both
         subfolders and videos in a continuous list.
 
+        The contents ("items") are paginated. Use "page" and "per_page" to go through
+        them. The pagination data is returned in the "x-page", "x-per-page", "x-total"
+        and "x-total-pages" response headers. A page past the end returns an empty
+        "items" array. The "items_count" field is the total number of objects in the
+        directory and is the same on every page.
+
+        The items are sorted: subdirectories first, then videos. Within each group the
+        newest items come first.
+
         Args:
+          page: Page number. Starts at 1.
+
+          per_page: Number of directory items (subdirectories and videos) per page. The maximum is
+              100, a larger value is reduced to 100.
+
+          search: Case-insensitive search by part of the name or slug of subdirectories and
+              videos. When set, the search covers all levels of the client's directories, not
+              only the requested one. The characters "\\__" and "%" in the search text work as
+              wildcards (any one character, any number of characters). The "items_count" field
+              does not depend on it.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -409,7 +612,18 @@ class AsyncDirectoriesResource(AsyncAPIResource):
         return await self._get(
             path_template("/streaming/directories/{directory_id}", directory_id=directory_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                        "search": search,
+                    },
+                    directory_get_params.DirectoryGetParams,
+                ),
             ),
             cast_to=Directory,
         )
@@ -448,6 +662,9 @@ class DirectoriesResourceWithRawResponse:
         self.update = to_raw_response_wrapper(
             directories.update,
         )
+        self.list = to_raw_response_wrapper(
+            directories.list,
+        )
         self.delete = to_raw_response_wrapper(
             directories.delete,
         )
@@ -468,6 +685,9 @@ class AsyncDirectoriesResourceWithRawResponse:
         )
         self.update = async_to_raw_response_wrapper(
             directories.update,
+        )
+        self.list = async_to_raw_response_wrapper(
+            directories.list,
         )
         self.delete = async_to_raw_response_wrapper(
             directories.delete,
@@ -490,6 +710,9 @@ class DirectoriesResourceWithStreamingResponse:
         self.update = to_streamed_response_wrapper(
             directories.update,
         )
+        self.list = to_streamed_response_wrapper(
+            directories.list,
+        )
         self.delete = to_streamed_response_wrapper(
             directories.delete,
         )
@@ -510,6 +733,9 @@ class AsyncDirectoriesResourceWithStreamingResponse:
         )
         self.update = async_to_streamed_response_wrapper(
             directories.update,
+        )
+        self.list = async_to_streamed_response_wrapper(
+            directories.list,
         )
         self.delete = async_to_streamed_response_wrapper(
             directories.delete,

@@ -3581,14 +3581,17 @@ class AITasksResource(SyncAPIResource):
         Args:
           date_created: Time when task was created. Datetime in ISO 8601 format.
 
-          limit: Number of results to return per page.
+          limit: Number of results to return per page. The default is 10, the maximum is 100, a
+              larger value is reduced to 100. A value that is not a positive integer (0, a
+              negative number, text) is replaced with the default 10, it is not rejected.
 
           ordering: Which field to use when ordering the results: `task_id`, status, and
               `task_name`. Sorting is done in ascending (ASC) order.
 
               If parameter is omitted then "started_at DESC" is used for ordering by default.
 
-          page: Page to view from task list, starting from 1
+          page: Page to view from task list, starting from 1. A value below 1, a value that is
+              not a number, and a page past the last one return 400.
 
           search: This is an field for combined text search in the following fields: `task_id`,
               `task_name`, status, and `task_data`.
@@ -7397,14 +7400,17 @@ class AsyncAITasksResource(AsyncAPIResource):
         Args:
           date_created: Time when task was created. Datetime in ISO 8601 format.
 
-          limit: Number of results to return per page.
+          limit: Number of results to return per page. The default is 10, the maximum is 100, a
+              larger value is reduced to 100. A value that is not a positive integer (0, a
+              negative number, text) is replaced with the default 10, it is not rejected.
 
           ordering: Which field to use when ordering the results: `task_id`, status, and
               `task_name`. Sorting is done in ascending (ASC) order.
 
               If parameter is omitted then "started_at DESC" is used for ordering by default.
 
-          page: Page to view from task list, starting from 1
+          page: Page to view from task list, starting from 1. A value below 1, a value that is
+              not a number, and a page past the last one return 400.
 
           search: This is an field for combined text search in the following fields: `task_id`,
               `task_name`, status, and `task_data`.

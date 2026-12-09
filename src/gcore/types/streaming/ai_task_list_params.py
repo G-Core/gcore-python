@@ -12,7 +12,12 @@ class AITaskListParams(TypedDict, total=False):
     """Time when task was created. Datetime in ISO 8601 format."""
 
     limit: int
-    """Number of results to return per page."""
+    """Number of results to return per page.
+
+    The default is 10, the maximum is 100, a larger value is reduced to 100. A value
+    that is not a positive integer (0, a negative number, text) is replaced with the
+    default 10, it is not rejected.
+    """
 
     ordering: Literal["task_id", "status", "task_name", "started_at"]
     """
@@ -23,7 +28,11 @@ class AITaskListParams(TypedDict, total=False):
     """
 
     page: int
-    """Page to view from task list, starting from 1"""
+    """Page to view from task list, starting from 1.
+
+    A value below 1, a value that is not a number, and a page past the last one
+    return 400.
+    """
 
     search: str
     """

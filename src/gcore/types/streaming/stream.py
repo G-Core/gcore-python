@@ -148,12 +148,11 @@ class Stream(BaseModel):
     Low Latency support: YES.
 
     This is CMAF-based MPEG-DASH stream. Encoder and packager dynamically assemble
-    the video stream with fMP4 fragments. Chunks have ±2-4 seconds duration
-    depending on the settings. All chunks for DASH are transferred through CDN using
-    chunk transfer technology, which allows to use all the advantages of low latency
-    delivery of DASH.
+    the video stream with fMP4 fragments. Chunks (segments) have 6 seconds duration.
+    All chunks for DASH are transferred through CDN using chunk transfer technology,
+    which allows to use all the advantages of low latency delivery of DASH.
 
-    - by default low latency is ±4 sec, because it's stable for almost all last-mile
+    - by default low latency is ±5 sec, because it's stable for almost all last-mile
       use cases.
     - and its possible to enable ±2 sec for DASH, just ask our Support Team.
 
@@ -206,14 +205,15 @@ class Stream(BaseModel):
     Low Latency support: YES.
 
     This is CMAF-based HLS stream. Encoder and packager dynamically assemble the
-    video stream with fMP4 fragments. Chunks have ±2-4 seconds duration depending on
-    the settings. All chunks for LL-HLS are transferred through CDN via dividing
-    into parts (small segments `#EXT-X-PART` of 0.5-1.0 sec duration), which allows
-    to use all the advantages of low latency delivery of LL-HLS.
+    video stream with fMP4 fragments. Chunks (segments) have 6 seconds duration.
+
+    All chunks for LL-HLS are transferred through CDN via dividing into parts (small
+    segments `#EXT-X-PART` of 0.5 sec duration), which allows to use all the
+    advantages of low latency delivery of LL-HLS.
 
     - by default low latency is ±5 sec, because it's stable for almost all last-mile
       use cases.
-    - and its possible to enable ±3 sec for LL-HLS, just ask our Support Team.
+    - and it's possible to decrease to ±3 sec for LL-HLS, just ask our Support Team.
 
     It is also possible to use modifier-attributes, which are described in the
     "hls_mpegts_url" field above. If you need to get MPEG-TS (.ts) chunks, look at
@@ -294,6 +294,8 @@ class Stream(BaseModel):
     main HLS CMAF. Both formats are sharing same segments size, manifest length
     (DVR), etc.
 
+    Segment duration is 6 seconds.
+
     It is also possible to use additional modifier-attributes:
 
     - ?`get_duration_sec`=true – Adds the real segment duration in seconds to chunk
@@ -313,11 +315,11 @@ class Stream(BaseModel):
     ```
     #EXTM3U
     #EXT-X-VERSION:6
-    #EXT-X-TARGETDURATION:2
+    #EXT-X-TARGETDURATION:6
     ...
-    #EXTINF:2.000000,
+    #EXTINF:6.000000,
     #EXT-X-PROGRAM-DATE-TIME:2025-08-14T08:15:00
-    seg1.ts?duration_sec=2
+    seg1.ts?duration_sec=6
     ...
     ```
     """
@@ -536,6 +538,9 @@ class Stream(BaseModel):
     - Stream disabled: HTTP 403, `X-Reason-Code: 2004`.
     - Client's live streams limit reached: HTTP 403, `X-Reason-Code: 2005`.
     - Client's status is not "active": HTTP 403, `X-Reason-Code: 2006`.
+
+    The reason code is returned in the response headers only. The response body is
+    not JSON, so do not parse it.
 
     Please note that only 1 connection and 1 protocol can be used at a single moment
     in time per unique stream key input. Trying to send 2+ connection requests into

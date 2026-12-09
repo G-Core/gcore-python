@@ -133,7 +133,8 @@ class PlaylistVideo(BaseModel):
     """
     URL to an original file which you want to copy from external storage. If
     specified, system will download the file and will use it as video source for
-    transcoding.
+    transcoding. The link can be set only when the video is created. When an
+    existing video is changed, a new value is ignored.
     """
 
     poster: Optional[str] = None

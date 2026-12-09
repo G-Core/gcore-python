@@ -46,6 +46,7 @@ from .video_create_params import VideoCreateParams as VideoCreateParams
 from .video_list_response import VideoListResponse as VideoListResponse
 from .video_update_params import VideoUpdateParams as VideoUpdateParams
 from .ai_task_get_response import AITaskGetResponse as AITaskGetResponse
+from .directory_get_params import DirectoryGetParams as DirectoryGetParams
 from .player_create_params import PlayerCreateParams as PlayerCreateParams
 from .player_update_params import PlayerUpdateParams as PlayerUpdateParams
 from .playlist_list_params import PlaylistListParams as PlaylistListParams
@@ -54,7 +55,9 @@ from .stream_create_params import StreamCreateParams as StreamCreateParams
 from .stream_update_params import StreamUpdateParams as StreamUpdateParams
 from .ai_task_create_params import AITaskCreateParams as AITaskCreateParams
 from .broadcast_list_params import BroadcastListParams as BroadcastListParams
+from .directory_list_params import DirectoryListParams as DirectoryListParams
 from .vod_statistics_series import VodStatisticsSeries as VodStatisticsSeries
+from .directory_content_item import DirectoryContentItem as DirectoryContentItem
 from .playlist_create_params import PlaylistCreateParams as PlaylistCreateParams
 from .playlist_update_params import PlaylistUpdateParams as PlaylistUpdateParams
 from .restream_create_params import RestreamCreateParams as RestreamCreateParams

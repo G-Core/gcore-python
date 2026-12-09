@@ -238,7 +238,10 @@ class Video(BaseModel):
     """Additional text field for video description"""
 
     directory_id: Optional[int] = None
-    """ID of the directory where the video is stored."""
+    """ID of the directory where the video is stored.
+
+    "null" if the video is in the root.
+    """
 
     duration: Optional[int] = None
     """Video duration in milliseconds.
@@ -359,15 +362,26 @@ class Video(BaseModel):
     origin_url: Optional[str] = None
     """URL to an original file from which the information for transcoding was taken.
 
-    May contain a link for scenarios:
+    The field is present in the full video entity: in single video, create and batch
+    responses without the "fields" parameter. It is not returned in list and batch
+    responses when "fields" is used, because it is not one of the allowed fields. It
+    contains a link for scenarios:
 
     - If the video was downloaded from another origin
     - If the video is a recording of a live stream
-    - Otherwise it is "null"
+    - Otherwise it is "null", for example when the video was uploaded directly from
+      a local device via TUS
 
-    **Copy from another server** URL to an original file that was downloaded. Look
-    at method "Copy from another server" in POST /videos. **Recording of an original
-    live stream**
+    **Copy from another server**
+
+    URL to an original file that was downloaded. Look at method "Copy from another
+    server" in POST /videos.
+
+    The link is returned exactly as it was passed on creation. Do not put
+    credentials or tokens into the link, use the "origin_http_headers" parameter for
+    authorization instead. "origin_http_headers" itself is never returned.
+
+    **Recording of an original live stream**
 
     URL to the original non-transcoded stream recording with original quality, saved
     in MP4 format. File is created immediately after the completion of the stream

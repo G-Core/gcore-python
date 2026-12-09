@@ -92,11 +92,13 @@ class VideosResource(SyncAPIResource):
           original video file (i.e. "https://domain.com/video.mp4"). After method
           execution file will be uploaded and will be sent to transcoding automatically,
           you don't have to do anything else. Use extra field `origin_http_headers` if
-          authorization is required on the external server.
+          authorization is required on the external server. The link is then returned in
+          the `origin_url` field of the video entity.
         - **Direct upload from a local device** – If you need to upload video directly
           from your local device or from a mobile app, then use this method. Keep
-          `origin_url` empty and use TUS protocol ([tus.io](https://tus.io)) to upload
-          file. More details are here
+          `origin_url` empty (the `origin_url` field of the video entity will be "null")
+          and use TUS protocol ([tus.io](https://tus.io)) to upload file. More details
+          are here
           ["Get TUS' upload"](/api-reference/streaming/videos/get-tus-parameters-for-direct-upload)
 
         After getting the video, it is processed through the queue. There are 2 priority
@@ -211,8 +213,12 @@ class VideosResource(SyncAPIResource):
         Please note that some parameters are used on initial step (before transcoding)
         only, so after transcoding there is no use in changing their values. For
         example, "origin_url" parameter is used for downloading an original file from a
-        source and never used after transcoding; or "priority" parameter is used to set
-        priority of processing and never used after transcoding.
+        source and never used after transcoding (the link can be set only when the video
+        is created. Any new value of "origin_url" is ignored when the video is changed,
+        because the source file of an existing video cannot be replaced. The original
+        link stays visible in the "origin_url" field of the video entity); or "priority"
+        parameter is used to set priority of processing and never used after
+        transcoding.
 
         Args:
           name: Video name
@@ -317,7 +323,8 @@ class VideosResource(SyncAPIResource):
 
           origin_url: URL to an original file which you want to copy from external storage. If
               specified, system will download the file and will use it as video source for
-              transcoding.
+              transcoding. The link can be set only when the video is created. When an
+              existing video is changed, a new value is ignored.
 
           poster: Poster is your own static image which can be displayed before the video starts.
 
@@ -481,7 +488,8 @@ class VideosResource(SyncAPIResource):
               dataset. Specify, if you need to get short response. The following fields are
               available for specifying: id, name, duration, status, `created_at`,
               `updated_at`, `hls_url`, screenshots, `converted_videos`, priority, `stream_id`.
-              Example, ?fields=id,name,`hls_url`
+              Example, ?fields=id,name,`hls_url`. Any other attribute name, for example
+              "origin_url", is silently ignored and is not returned.
 
           page: Page number. Use it to list the paginated content
 
@@ -616,7 +624,8 @@ class VideosResource(SyncAPIResource):
               dataset. Specify, if you need to get short response. The following fields are
               available for specifying: id, name, duration, status, `created_at`,
               `updated_at`, `hls_url`, screenshots, `converted_videos`, priority. Example,
-              ?fields=id,name,`hls_url`
+              ?fields=id,name,`hls_url`. Any other attribute name, for example "origin_url",
+              is silently ignored and is not returned.
 
           extra_headers: Send extra headers
 
@@ -839,11 +848,13 @@ class AsyncVideosResource(AsyncAPIResource):
           original video file (i.e. "https://domain.com/video.mp4"). After method
           execution file will be uploaded and will be sent to transcoding automatically,
           you don't have to do anything else. Use extra field `origin_http_headers` if
-          authorization is required on the external server.
+          authorization is required on the external server. The link is then returned in
+          the `origin_url` field of the video entity.
         - **Direct upload from a local device** – If you need to upload video directly
           from your local device or from a mobile app, then use this method. Keep
-          `origin_url` empty and use TUS protocol ([tus.io](https://tus.io)) to upload
-          file. More details are here
+          `origin_url` empty (the `origin_url` field of the video entity will be "null")
+          and use TUS protocol ([tus.io](https://tus.io)) to upload file. More details
+          are here
           ["Get TUS' upload"](/api-reference/streaming/videos/get-tus-parameters-for-direct-upload)
 
         After getting the video, it is processed through the queue. There are 2 priority
@@ -958,8 +969,12 @@ class AsyncVideosResource(AsyncAPIResource):
         Please note that some parameters are used on initial step (before transcoding)
         only, so after transcoding there is no use in changing their values. For
         example, "origin_url" parameter is used for downloading an original file from a
-        source and never used after transcoding; or "priority" parameter is used to set
-        priority of processing and never used after transcoding.
+        source and never used after transcoding (the link can be set only when the video
+        is created. Any new value of "origin_url" is ignored when the video is changed,
+        because the source file of an existing video cannot be replaced. The original
+        link stays visible in the "origin_url" field of the video entity); or "priority"
+        parameter is used to set priority of processing and never used after
+        transcoding.
 
         Args:
           name: Video name
@@ -1064,7 +1079,8 @@ class AsyncVideosResource(AsyncAPIResource):
 
           origin_url: URL to an original file which you want to copy from external storage. If
               specified, system will download the file and will use it as video source for
-              transcoding.
+              transcoding. The link can be set only when the video is created. When an
+              existing video is changed, a new value is ignored.
 
           poster: Poster is your own static image which can be displayed before the video starts.
 
@@ -1228,7 +1244,8 @@ class AsyncVideosResource(AsyncAPIResource):
               dataset. Specify, if you need to get short response. The following fields are
               available for specifying: id, name, duration, status, `created_at`,
               `updated_at`, `hls_url`, screenshots, `converted_videos`, priority, `stream_id`.
-              Example, ?fields=id,name,`hls_url`
+              Example, ?fields=id,name,`hls_url`. Any other attribute name, for example
+              "origin_url", is silently ignored and is not returned.
 
           page: Page number. Use it to list the paginated content
 
@@ -1363,7 +1380,8 @@ class AsyncVideosResource(AsyncAPIResource):
               dataset. Specify, if you need to get short response. The following fields are
               available for specifying: id, name, duration, status, `created_at`,
               `updated_at`, `hls_url`, screenshots, `converted_videos`, priority. Example,
-              ?fields=id,name,`hls_url`
+              ?fields=id,name,`hls_url`. Any other attribute name, for example "origin_url",
+              is silently ignored and is not returned.
 
           extra_headers: Send extra headers
 

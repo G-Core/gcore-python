@@ -21,7 +21,8 @@ class DirectoryBase(BaseModel):
     """Number of objects in this directory.
 
     Counting files and folders. The quantity is calculated only at one level (not
-    recursively in all subfolders).
+    recursively in all subfolders). It is the total count and does not depend on the
+    page of the paginated "items" or on the "search" parameter.
     """
 
     name: Optional[str] = None

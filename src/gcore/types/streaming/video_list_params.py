@@ -24,7 +24,8 @@ class VideoListParams(TypedDict, total=False):
     dataset. Specify, if you need to get short response. The following fields are
     available for specifying: id, name, duration, status, `created_at`,
     `updated_at`, `hls_url`, screenshots, `converted_videos`, priority, `stream_id`.
-    Example, ?fields=id,name,`hls_url`
+    Example, ?fields=id,name,`hls_url`. Any other attribute name, for example
+    "origin_url", is silently ignored and is not returned.
     """
 
     page: int

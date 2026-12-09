@@ -18,7 +18,10 @@ class Restream(TypedDict, total=False):
     - **true** — restream is enabled and can be started
     - **false** — restream is disabled.
 
-    Default is true
+    Default is true.
+    Only active restreams count toward the restreams limit of your account. Creating
+    or enabling an active restream over the limit returns HTTP 422 with
+    `restreams_limit_exceeded`. Restreams with `active=false` are never counted.
     """
 
     client_user_id: int

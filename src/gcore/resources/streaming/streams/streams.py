@@ -116,14 +116,25 @@ class StreamsResource(SyncAPIResource):
         send streams outside the EU or US), then contact our Support Team.
 
         The output is HLS and MPEG-DASH with ABR. We transcode video for you by our
-        cloud-based infrastructure. ABR ladder supports all qualities from SD to 8K HDR
-        60fps.
+        cloud-based infrastructure. Default ABR ladder is up to 1080p Full HD. Premium
+        encoding ABR ladder supports all qualities up to 8K HDR 60fps.
 
-        All our streams are Low Latency enabled. We support a delay of ±4 seconds for
-        video streams by utilizing Common Media Application Format (CMAF) technology. So
-        you obtain latency from the traditional 30-50 seconds to ±4 seconds only by
-        default. If you need legacy non-low-latency HLS, then look at HLS MPEG-TS
-        delivery below.
+        All streams are Low Latency enabled. We support a delay of ±5 seconds for video
+        streams by utilizing Common Media Application Format (CMAF) technology. So you
+        obtain latency from the traditional ~30 seconds to ±5 seconds only by default.
+        If you need legacy non-low-latency HLS, then look at HLS MPEG-TS delivery below.
+
+        **Limit of live streams:** the limit of simultaneous live streams is not checked
+        when you create or change a stream (including `active`), so these methods never
+        return a limit error. This is the same for PUSH and PULL streams and for all
+        protocols. A stream takes a slot only while it is live, so the limit is applied
+        later, when the video actually starts. A PUSH stream is rejected or dropped,
+        depending on the protocol (see the rejection reasons of `push_url_whip`). A PULL
+        stream is started asynchronously, long after the API call and without any link
+        to the state of the origin server, so the API has no error to return for it. If
+        there is no free slot, the pull is not started. The stream stays `active: true`
+        with `live: false` and starts automatically when another live stream stops and a
+        slot is free. Use the `live` field of the stream to see its real state.
 
         You have access to additional functions such as:
 
@@ -360,7 +371,10 @@ class StreamsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Stream:
         """
-        Updates stream settings
+        Updates stream settings.
+
+        The limit of live streams is not checked here, even when you change `active`. It
+        is applied when the video starts, see the description of "Create live stream".
 
         Args:
           extra_headers: Send extra headers
@@ -546,7 +560,7 @@ class StreamsResource(SyncAPIResource):
 
         Playback URLs & Low Latency The platform provides several Adaptive Bitrate (ABR)
         playback options. Modern delivery utilizes Common Media Application Format
-        (CMAF) to achieve Low Latency (±4 seconds):
+        (CMAF) to achieve Low Latency (±5 seconds):
 
         - **LL-HLS (HLS CMAF)**: `hls_cmaf_url`. Recommended for most modern players to
           get aka Low Latency (LL-HLS).
@@ -765,14 +779,25 @@ class AsyncStreamsResource(AsyncAPIResource):
         send streams outside the EU or US), then contact our Support Team.
 
         The output is HLS and MPEG-DASH with ABR. We transcode video for you by our
-        cloud-based infrastructure. ABR ladder supports all qualities from SD to 8K HDR
-        60fps.
+        cloud-based infrastructure. Default ABR ladder is up to 1080p Full HD. Premium
+        encoding ABR ladder supports all qualities up to 8K HDR 60fps.
 
-        All our streams are Low Latency enabled. We support a delay of ±4 seconds for
-        video streams by utilizing Common Media Application Format (CMAF) technology. So
-        you obtain latency from the traditional 30-50 seconds to ±4 seconds only by
-        default. If you need legacy non-low-latency HLS, then look at HLS MPEG-TS
-        delivery below.
+        All streams are Low Latency enabled. We support a delay of ±5 seconds for video
+        streams by utilizing Common Media Application Format (CMAF) technology. So you
+        obtain latency from the traditional ~30 seconds to ±5 seconds only by default.
+        If you need legacy non-low-latency HLS, then look at HLS MPEG-TS delivery below.
+
+        **Limit of live streams:** the limit of simultaneous live streams is not checked
+        when you create or change a stream (including `active`), so these methods never
+        return a limit error. This is the same for PUSH and PULL streams and for all
+        protocols. A stream takes a slot only while it is live, so the limit is applied
+        later, when the video actually starts. A PUSH stream is rejected or dropped,
+        depending on the protocol (see the rejection reasons of `push_url_whip`). A PULL
+        stream is started asynchronously, long after the API call and without any link
+        to the state of the origin server, so the API has no error to return for it. If
+        there is no free slot, the pull is not started. The stream stays `active: true`
+        with `live: false` and starts automatically when another live stream stops and a
+        slot is free. Use the `live` field of the stream to see its real state.
 
         You have access to additional functions such as:
 
@@ -1009,7 +1034,10 @@ class AsyncStreamsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Stream:
         """
-        Updates stream settings
+        Updates stream settings.
+
+        The limit of live streams is not checked here, even when you change `active`. It
+        is applied when the video starts, see the description of "Create live stream".
 
         Args:
           extra_headers: Send extra headers
@@ -1195,7 +1223,7 @@ class AsyncStreamsResource(AsyncAPIResource):
 
         Playback URLs & Low Latency The platform provides several Adaptive Bitrate (ABR)
         playback options. Modern delivery utilizes Common Media Application Format
-        (CMAF) to achieve Low Latency (±4 seconds):
+        (CMAF) to achieve Low Latency (±5 seconds):
 
         - **LL-HLS (HLS CMAF)**: `hls_cmaf_url`. Recommended for most modern players to
           get aka Low Latency (LL-HLS).
