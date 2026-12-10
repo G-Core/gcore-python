@@ -18,6 +18,14 @@ from .ports import (
     PortsResourceWithStreamingResponse,
     AsyncPortsResourceWithStreamingResponse,
 )
+from .routers import (
+    RoutersResource,
+    AsyncRoutersResource,
+    RoutersResourceWithRawResponse,
+    AsyncRoutersResourceWithRawResponse,
+    RoutersResourceWithStreamingResponse,
+    AsyncRoutersResourceWithStreamingResponse,
+)
 from ...._compat import cached_property
 from ...._resource import SyncAPIResource, AsyncAPIResource
 from .baremetal.baremetal import (
@@ -42,7 +50,7 @@ __all__ = ["PricingResource", "AsyncPricingResource"]
 
 class PricingResource(SyncAPIResource):
     """
-    Pricing gives the prices of instances, bare metal servers and ports in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
+    Pricing gives the prices of instances, bare metal servers, ports and routers in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
     """
 
     @cached_property
@@ -56,6 +64,10 @@ class PricingResource(SyncAPIResource):
     @cached_property
     def ports(self) -> PortsResource:
         return PortsResource(self._client)
+
+    @cached_property
+    def routers(self) -> RoutersResource:
+        return RoutersResource(self._client)
 
     @cached_property
     def gpu(self) -> GPUResource:
@@ -86,7 +98,7 @@ class PricingResource(SyncAPIResource):
 
 class AsyncPricingResource(AsyncAPIResource):
     """
-    Pricing gives the prices of instances, bare metal servers and ports in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
+    Pricing gives the prices of instances, bare metal servers, ports and routers in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
     """
 
     @cached_property
@@ -100,6 +112,10 @@ class AsyncPricingResource(AsyncAPIResource):
     @cached_property
     def ports(self) -> AsyncPortsResource:
         return AsyncPortsResource(self._client)
+
+    @cached_property
+    def routers(self) -> AsyncRoutersResource:
+        return AsyncRoutersResource(self._client)
 
     @cached_property
     def gpu(self) -> AsyncGPUResource:
@@ -145,6 +161,10 @@ class PricingResourceWithRawResponse:
         return PortsResourceWithRawResponse(self._pricing.ports)
 
     @cached_property
+    def routers(self) -> RoutersResourceWithRawResponse:
+        return RoutersResourceWithRawResponse(self._pricing.routers)
+
+    @cached_property
     def gpu(self) -> GPUResourceWithRawResponse:
         """
         GPU pricing lists the public list prices of bare metal and virtual GPUs in EUR and USD.
@@ -167,6 +187,10 @@ class AsyncPricingResourceWithRawResponse:
     @cached_property
     def ports(self) -> AsyncPortsResourceWithRawResponse:
         return AsyncPortsResourceWithRawResponse(self._pricing.ports)
+
+    @cached_property
+    def routers(self) -> AsyncRoutersResourceWithRawResponse:
+        return AsyncRoutersResourceWithRawResponse(self._pricing.routers)
 
     @cached_property
     def gpu(self) -> AsyncGPUResourceWithRawResponse:
@@ -193,6 +217,10 @@ class PricingResourceWithStreamingResponse:
         return PortsResourceWithStreamingResponse(self._pricing.ports)
 
     @cached_property
+    def routers(self) -> RoutersResourceWithStreamingResponse:
+        return RoutersResourceWithStreamingResponse(self._pricing.routers)
+
+    @cached_property
     def gpu(self) -> GPUResourceWithStreamingResponse:
         """
         GPU pricing lists the public list prices of bare metal and virtual GPUs in EUR and USD.
@@ -215,6 +243,10 @@ class AsyncPricingResourceWithStreamingResponse:
     @cached_property
     def ports(self) -> AsyncPortsResourceWithStreamingResponse:
         return AsyncPortsResourceWithStreamingResponse(self._pricing.ports)
+
+    @cached_property
+    def routers(self) -> AsyncRoutersResourceWithStreamingResponse:
+        return AsyncRoutersResourceWithStreamingResponse(self._pricing.routers)
 
     @cached_property
     def gpu(self) -> AsyncGPUResourceWithStreamingResponse:

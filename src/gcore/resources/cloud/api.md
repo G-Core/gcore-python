@@ -1295,6 +1295,7 @@ from gcore.types.cloud import (
     PricePortSpec,
     PriceVolumeReference,
     PriceVolumeSpec,
+    RouterPrice,
     ServerPrice,
 )
 ```
@@ -1332,6 +1333,12 @@ Methods:
 Methods:
 
 - <code title="post /cloud/v1/projects/{project_id}/pricing/ports">client.cloud.pricing.ports.<a href="./src/gcore/resources/cloud/pricing/ports.py">preview</a>(\*, project_id, \*\*<a href="src/gcore/types/cloud/pricing/port_preview_params.py">params</a>) -> <a href="./src/gcore/types/cloud/port_price.py">PortPrice</a></code>
+
+### Routers
+
+Methods:
+
+- <code title="post /cloud/v1/projects/{project_id}/pricing/routers">client.cloud.pricing.routers.<a href="./src/gcore/resources/cloud/pricing/routers.py">preview</a>(\*, project_id, \*\*<a href="src/gcore/types/cloud/pricing/router_preview_params.py">params</a>) -> <a href="./src/gcore/types/cloud/router_price.py">RouterPrice</a></code>
 
 ### GPU
 

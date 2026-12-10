@@ -457,7 +457,7 @@ class CloudResource(SyncAPIResource):
     @cached_property
     def pricing(self) -> PricingResource:
         """
-        Pricing gives the prices of instances, bare metal servers and ports in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
+        Pricing gives the prices of instances, bare metal servers, ports and routers in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
         """
         return PricingResource(self._client)
 
@@ -673,7 +673,7 @@ class AsyncCloudResource(AsyncAPIResource):
     @cached_property
     def pricing(self) -> AsyncPricingResource:
         """
-        Pricing gives the prices of instances, bare metal servers and ports in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
+        Pricing gives the prices of instances, bare metal servers, ports and routers in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
         """
         return AsyncPricingResource(self._client)
 
@@ -892,7 +892,7 @@ class CloudResourceWithRawResponse:
     @cached_property
     def pricing(self) -> PricingResourceWithRawResponse:
         """
-        Pricing gives the prices of instances, bare metal servers and ports in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
+        Pricing gives the prices of instances, bare metal servers, ports and routers in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
         """
         return PricingResourceWithRawResponse(self._cloud.pricing)
 
@@ -1092,7 +1092,7 @@ class AsyncCloudResourceWithRawResponse:
     @cached_property
     def pricing(self) -> AsyncPricingResourceWithRawResponse:
         """
-        Pricing gives the prices of instances, bare metal servers and ports in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
+        Pricing gives the prices of instances, bare metal servers, ports and routers in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
         """
         return AsyncPricingResourceWithRawResponse(self._cloud.pricing)
 
@@ -1292,7 +1292,7 @@ class CloudResourceWithStreamingResponse:
     @cached_property
     def pricing(self) -> PricingResourceWithStreamingResponse:
         """
-        Pricing gives the prices of instances, bare metal servers and ports in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
+        Pricing gives the prices of instances, bare metal servers, ports and routers in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
         """
         return PricingResourceWithStreamingResponse(self._cloud.pricing)
 
@@ -1492,7 +1492,7 @@ class AsyncCloudResourceWithStreamingResponse:
     @cached_property
     def pricing(self) -> AsyncPricingResourceWithStreamingResponse:
         """
-        Pricing gives the prices of instances, bare metal servers and ports in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
+        Pricing gives the prices of instances, bare metal servers, ports and routers in all regions of the project: flavor prices, the price of a configuration before you create it, and the price of an existing server.
         """
         return AsyncPricingResourceWithStreamingResponse(self._cloud.pricing)
 

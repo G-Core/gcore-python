@@ -24,6 +24,14 @@ from .pricing import (
     PricingResourceWithStreamingResponse,
     AsyncPricingResourceWithStreamingResponse,
 )
+from .routers import (
+    RoutersResource,
+    AsyncRoutersResource,
+    RoutersResourceWithRawResponse,
+    AsyncRoutersResourceWithRawResponse,
+    RoutersResourceWithStreamingResponse,
+    AsyncRoutersResourceWithStreamingResponse,
+)
 from .baremetal import (
     BaremetalResource,
     AsyncBaremetalResource,
@@ -60,6 +68,12 @@ __all__ = [
     "AsyncPortsResourceWithRawResponse",
     "PortsResourceWithStreamingResponse",
     "AsyncPortsResourceWithStreamingResponse",
+    "RoutersResource",
+    "AsyncRoutersResource",
+    "RoutersResourceWithRawResponse",
+    "AsyncRoutersResourceWithRawResponse",
+    "RoutersResourceWithStreamingResponse",
+    "AsyncRoutersResourceWithStreamingResponse",
     "GPUResource",
     "AsyncGPUResource",
     "GPUResourceWithRawResponse",

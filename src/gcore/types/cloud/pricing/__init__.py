@@ -8,4 +8,5 @@ from .gpu_price_detail import GPUPriceDetail as GPUPriceDetail
 from .gpu_price_catalog import GPUPriceCatalog as GPUPriceCatalog
 from .gpu_deployment_type import GPUDeploymentType as GPUDeploymentType
 from .port_preview_params import PortPreviewParams as PortPreviewParams
+from .router_preview_params import RouterPreviewParams as RouterPreviewParams
 from .instance_preview_params import InstancePreviewParams as InstancePreviewParams

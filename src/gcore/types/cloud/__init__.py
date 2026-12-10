@@ -32,6 +32,7 @@ from .ddos_profile import DDOSProfile as DDOSProfile
 from .flavor_price import FlavorPrice as FlavorPrice
 from .lb_algorithm import LbAlgorithm as LbAlgorithm
 from .registry_tag import RegistryTag as RegistryTag
+from .router_price import RouterPrice as RouterPrice
 from .server_price import ServerPrice as ServerPrice
 from .task_id_list import TaskIDList as TaskIDList
 from .usage_report import UsageReport as UsageReport
