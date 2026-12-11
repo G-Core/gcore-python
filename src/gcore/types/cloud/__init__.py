@@ -129,8 +129,6 @@ from .ddos_profile_option_list import DDOSProfileOptionList as DDOSProfileOption
 from .file_share_create_params import FileShareCreateParams as FileShareCreateParams
 from .file_share_resize_params import FileShareResizeParams as FileShareResizeParams
 from .file_share_update_params import FileShareUpdateParams as FileShareUpdateParams
-from .k8s_cluster_version_list import K8SClusterVersionList as K8SClusterVersionList
-from .k8s_list_versions_params import K8SListVersionsParams as K8SListVersionsParams
 from .load_balancer_get_params import LoadBalancerGetParams as LoadBalancerGetParams
 from .load_balancer_statistics import LoadBalancerStatistics as LoadBalancerStatistics
 from .baremetal_regional_flavor import BaremetalRegionalFlavor as BaremetalRegionalFlavor

@@ -7,6 +7,7 @@ from .k8s_cluster import K8SCluster as K8SCluster
 from .k8s_cluster_list import K8SClusterList as K8SClusterList
 from .flavor_list_params import FlavorListParams as FlavorListParams
 from .cluster_list_params import ClusterListParams as ClusterListParams
+from .version_list_params import VersionListParams as VersionListParams
 from .cluster_create_params import ClusterCreateParams as ClusterCreateParams
 from .cluster_delete_params import ClusterDeleteParams as ClusterDeleteParams
 from .cluster_update_params import ClusterUpdateParams as ClusterUpdateParams
