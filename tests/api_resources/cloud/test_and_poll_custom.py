@@ -80,18 +80,18 @@ _CREATED_RESOURCES: dict[str, Any] = {
 _CREATED_RESOURCES["projects"] = [1]
 _CREATED_RESOURCES["ddos_profiles"] = [1]
 
-# Shape mirrors a real FINISHED create_fip task captured from the Cloud API.
+# A FINISHED create_fip task in the shape the Cloud API returns. All IDs are made up.
 _TASK: dict[str, Any] = {
-    "id": "50e2042d-761b-4f5a-b5bf-e11031c747b0",
+    "id": "00000000-0000-4000-8000-0000000000a1",
     "state": "FINISHED",
     "task_type": "create_fip",
-    "client_id": 3621,
-    "user_id": 4585,
-    "user_client_id": 3621,
-    "project_id": 379987,
+    "client_id": 111,
+    "user_id": 222,
+    "user_client_id": 111,
+    "project_id": 333,
     "region_id": 76,
     "detailed_state": None,
-    "request_id": "01601532933a3a7e7a71f935befd1dd1",
+    "request_id": "00000000000000000000000000000001",
     "error": None,
     "created_on": "2026-07-01T13:37:14",
     "updated_on": "2026-07-01T13:37:17",

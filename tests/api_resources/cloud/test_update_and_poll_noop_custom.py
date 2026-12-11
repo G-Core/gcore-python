@@ -21,18 +21,18 @@ from gcore import Gcore, AsyncGcore
 
 base_url = "http://127.0.0.1:4010"
 
-# Shape mirrors a real FINISHED update_router task captured from the Cloud API.
+# A FINISHED update_router task in the shape the Cloud API returns. All IDs are made up.
 _TASK: dict[str, Any] = {
-    "id": "6465bbb6-6009-4f2c-89e5-4ccffabdf98f",
+    "id": "00000000-0000-4000-8000-0000000000a2",
     "state": "FINISHED",
     "task_type": "update_router",
-    "client_id": 3621,
-    "user_id": 4585,
-    "user_client_id": 3621,
-    "project_id": 379987,
+    "client_id": 111,
+    "user_id": 222,
+    "user_client_id": 111,
+    "project_id": 333,
     "region_id": 76,
     "detailed_state": None,
-    "request_id": "a5700e8820e3f8d6e30d8d814472a0ea",
+    "request_id": "00000000000000000000000000000002",
     "error": None,
     "created_on": "2026-07-01T13:33:36",
     "updated_on": "2026-07-01T13:33:37",
