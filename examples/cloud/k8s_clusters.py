@@ -333,7 +333,7 @@ def list_flavors(*, client: Gcore) -> List[K8SFlavor]:
 
 def list_versions(*, client: Gcore) -> List[K8SClusterVersion]:
     print("\n=== LIST K8S VERSIONS ===")
-    versions = client.cloud.k8s.list_versions()
+    versions = client.cloud.k8s.versions.list()
     for count, version in enumerate(versions.results, 1):
         print(f"  {count}. Version: {version.version}")
     print(f"Total k8s versions: {len(versions.results)}")

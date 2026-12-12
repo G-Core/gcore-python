@@ -331,7 +331,7 @@ async def list_flavors(*, client: AsyncGcore) -> List[K8SFlavor]:
 
 async def list_versions(*, client: AsyncGcore) -> List[K8SClusterVersion]:
     print("\n=== LIST K8S VERSIONS ===")
-    versions = await client.cloud.k8s.list_versions()
+    versions = await client.cloud.k8s.versions.list()
     for count, version in enumerate(versions.results, 1):
         print(f"  {count}. Version: {version.version}")
     print(f"Total k8s versions: {len(versions.results)}")
