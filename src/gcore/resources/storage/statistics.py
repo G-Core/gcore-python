@@ -19,6 +19,7 @@ from ..._response import (
 from ..._base_client import make_request_options
 from ...types.storage import statistic_get_usage_series_params, statistic_get_usage_aggregated_params
 from ...types.storage.usage_total import UsageTotal
+from ...types.storage.free_allowance import FreeAllowance
 from ...types.storage.statistic_get_usage_series_response import StatisticGetUsageSeriesResponse
 
 __all__ = ["StatisticsResource", "AsyncStatisticsResource"]
@@ -43,6 +44,42 @@ class StatisticsResource(SyncAPIResource):
         For more information, see https://www.github.com/G-Core/gcore-python#with_streaming_response
         """
         return StatisticsResourceWithStreamingResponse(self)
+
+    def get_free_allowance(
+        self,
+        *,
+        accept_language: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FreeAllowance:
+        """
+        Returns how much of the monthly free allowance the authenticated client has used
+        in the current calendar month (UTC), per storage type and summed over all
+        regions. The numbers are the ones billing charges. A storage type without a free
+        tier, such as S3 Fast, is not listed; `results` is empty when the client's plan
+        has no free tier.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {**strip_not_given({"Accept-Language": accept_language}), **(extra_headers or {})}
+        return self._get(
+            "/storage/v4/free_allowance",
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=FreeAllowance,
+        )
 
     def get_usage_aggregated(
         self,
@@ -217,6 +254,42 @@ class AsyncStatisticsResource(AsyncAPIResource):
         """
         return AsyncStatisticsResourceWithStreamingResponse(self)
 
+    async def get_free_allowance(
+        self,
+        *,
+        accept_language: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> FreeAllowance:
+        """
+        Returns how much of the monthly free allowance the authenticated client has used
+        in the current calendar month (UTC), per storage type and summed over all
+        regions. The numbers are the ones billing charges. A storage type without a free
+        tier, such as S3 Fast, is not listed; `results` is empty when the client's plan
+        has no free tier.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {**strip_not_given({"Accept-Language": accept_language}), **(extra_headers or {})}
+        return await self._get(
+            "/storage/v4/free_allowance",
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=FreeAllowance,
+        )
+
     async def get_usage_aggregated(
         self,
         *,
@@ -374,6 +447,9 @@ class StatisticsResourceWithRawResponse:
     def __init__(self, statistics: StatisticsResource) -> None:
         self._statistics = statistics
 
+        self.get_free_allowance = to_raw_response_wrapper(
+            statistics.get_free_allowance,
+        )
         self.get_usage_aggregated = to_raw_response_wrapper(
             statistics.get_usage_aggregated,
         )
@@ -386,6 +462,9 @@ class AsyncStatisticsResourceWithRawResponse:
     def __init__(self, statistics: AsyncStatisticsResource) -> None:
         self._statistics = statistics
 
+        self.get_free_allowance = async_to_raw_response_wrapper(
+            statistics.get_free_allowance,
+        )
         self.get_usage_aggregated = async_to_raw_response_wrapper(
             statistics.get_usage_aggregated,
         )
@@ -398,6 +477,9 @@ class StatisticsResourceWithStreamingResponse:
     def __init__(self, statistics: StatisticsResource) -> None:
         self._statistics = statistics
 
+        self.get_free_allowance = to_streamed_response_wrapper(
+            statistics.get_free_allowance,
+        )
         self.get_usage_aggregated = to_streamed_response_wrapper(
             statistics.get_usage_aggregated,
         )
@@ -410,6 +492,9 @@ class AsyncStatisticsResourceWithStreamingResponse:
     def __init__(self, statistics: AsyncStatisticsResource) -> None:
         self._statistics = statistics
 
+        self.get_free_allowance = async_to_streamed_response_wrapper(
+            statistics.get_free_allowance,
+        )
         self.get_usage_aggregated = async_to_streamed_response_wrapper(
             statistics.get_usage_aggregated,
         )

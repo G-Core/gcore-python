@@ -95,10 +95,18 @@ Methods:
 Types:
 
 ```python
-from gcore.types.storage import UsageSeries, UsageTotal, StatisticGetUsageSeriesResponse
+from gcore.types.storage import (
+    FreeAllowance,
+    FreeAllowanceMetric,
+    FreeAllowanceStorageType,
+    UsageSeries,
+    UsageTotal,
+    StatisticGetUsageSeriesResponse,
+)
 ```
 
 Methods:
 
+- <code title="get /storage/v4/free_allowance">client.storage.statistics.<a href="./src/gcore/resources/storage/statistics.py">get_free_allowance</a>() -> <a href="./src/gcore/types/storage/free_allowance.py">FreeAllowance</a></code>
 - <code title="post /storage/stats/v1/storage/usage/total">client.storage.statistics.<a href="./src/gcore/resources/storage/statistics.py">get_usage_aggregated</a>(\*\*<a href="src/gcore/types/storage/statistic_get_usage_aggregated_params.py">params</a>) -> <a href="./src/gcore/types/storage/usage_total.py">UsageTotal</a></code>
 - <code title="post /storage/stats/v1/storage/usage/series">client.storage.statistics.<a href="./src/gcore/resources/storage/statistics.py">get_usage_series</a>(\*\*<a href="src/gcore/types/storage/statistic_get_usage_series_params.py">params</a>) -> <a href="./src/gcore/types/storage/statistic_get_usage_series_response.py">StatisticGetUsageSeriesResponse</a></code>
