@@ -338,74 +338,6 @@ AND_POLL_CASES: list[tuple[str, Callable[[Any], Any]]] = [
     ),
     ("cloud.instances.update_and_poll", lambda c: c.cloud.instances.update_and_poll("test", project_id=1)),
     (
-        "cloud.instances_regional.action_and_poll",
-        lambda c: c.cloud.instances_regional.action_and_poll("test", project_id=1, region_id=1, action="reboot"),
-    ),
-    (
-        "cloud.instances_regional.action_and_poll",
-        lambda c: c.cloud.instances_regional.action_and_poll("test", project_id=1, region_id=1, action="start"),
-    ),
-    (
-        "cloud.instances_regional.action_and_poll",
-        lambda c: c.cloud.instances_regional.action_and_poll("test", project_id=1, region_id=1, action="start"),
-    ),
-    (
-        "cloud.instances_regional.add_to_placement_group_and_poll",
-        lambda c: c.cloud.instances_regional.add_to_placement_group_and_poll(
-            "test", project_id=1, region_id=1, servergroup_id="test"
-        ),
-    ),
-    (
-        "cloud.instances_regional.create_and_poll",
-        lambda c: c.cloud.instances_regional.create_and_poll(
-            project_id=1, region_id=1, flavor="test", interfaces=[], volumes=[]
-        ),
-    ),
-    (
-        "cloud.instances_regional.delete_and_poll",
-        lambda c: c.cloud.instances_regional.delete_and_poll("test", project_id=1, region_id=1),
-    ),
-    (
-        "cloud.instances_regional.interfaces.attach_and_poll",
-        lambda c: c.cloud.instances_regional.interfaces.attach_and_poll("test", project_id=1, region_id=1),
-    ),
-    (
-        "cloud.instances_regional.interfaces.attach_and_poll",
-        lambda c: c.cloud.instances_regional.interfaces.attach_and_poll("test", project_id=1, region_id=1),
-    ),
-    (
-        "cloud.instances_regional.interfaces.attach_and_poll",
-        lambda c: c.cloud.instances_regional.interfaces.attach_and_poll(
-            "test", project_id=1, region_id=1, network_id="test"
-        ),
-    ),
-    (
-        "cloud.instances_regional.interfaces.attach_and_poll",
-        lambda c: c.cloud.instances_regional.interfaces.attach_and_poll(
-            "test", project_id=1, region_id=1, port_id="test"
-        ),
-    ),
-    (
-        "cloud.instances_regional.interfaces.attach_and_poll",
-        lambda c: c.cloud.instances_regional.interfaces.attach_and_poll(
-            "test", project_id=1, region_id=1, subnet_id="test"
-        ),
-    ),
-    (
-        "cloud.instances_regional.interfaces.detach_and_poll",
-        lambda c: c.cloud.instances_regional.interfaces.detach_and_poll(
-            "test", project_id=1, region_id=1, ip_address="test", port_id="test"
-        ),
-    ),
-    (
-        "cloud.instances_regional.remove_from_placement_group_and_poll",
-        lambda c: c.cloud.instances_regional.remove_from_placement_group_and_poll("test", project_id=1, region_id=1),
-    ),
-    (
-        "cloud.instances_regional.resize_and_poll",
-        lambda c: c.cloud.instances_regional.resize_and_poll("test", project_id=1, region_id=1, flavor_id="test"),
-    ),
-    (
         "cloud.k8s.clusters.create_and_poll",
         lambda c: c.cloud.k8s.clusters.create_and_poll(
             project_id=1, region_id=1, keypair="test", name="test", pools=[], version="test"
@@ -721,7 +653,7 @@ async def test_and_poll_async(case_id: str, invoke: Callable[[Any], Any]) -> Non
 
 def test_and_poll_case_count() -> None:
     # Canary: if codegen adds/removes an *_and_poll method, keep the table in sync.
-    assert len(AND_POLL_CASES) == 121
+    assert len(AND_POLL_CASES) == 107
 
 
 def test_create_and_poll_requires_task() -> None:
@@ -1086,15 +1018,12 @@ async def test_port_and_poll_allows_false_dry_run_async(helper: str, invoke: Cal
         assert [r.url.params["dry_run"] for r in _mutations(router)] == ["false"], helper
 
 
-# the task-based helpers of both instance clients; the regional client has no update helper
+# the task-based helpers of the instance client
 _INSTANCE_CASE_IDS = {
     "cloud.instances.action_and_poll",
     "cloud.instances.create_and_poll",
     "cloud.instances.delete_and_poll",
     "cloud.instances.update_and_poll",
-    "cloud.instances_regional.action_and_poll",
-    "cloud.instances_regional.create_and_poll",
-    "cloud.instances_regional.delete_and_poll",
 }
 _INSTANCE_CASES = [case for case in AND_POLL_CASES if case[0] in _INSTANCE_CASE_IDS]
 _INSTANCE_INVOKES = [case[1] for case in _INSTANCE_CASES]
@@ -1105,13 +1034,10 @@ _INSTANCE_TASK_REQUIRED_CASES = [case for case in _INSTANCE_CASES if case[0] != 
 _INSTANCE_TASK_REQUIRED_INVOKES = [case[1] for case in _INSTANCE_TASK_REQUIRED_CASES]
 _INSTANCE_TASK_REQUIRED_IDS = [case[0] for case in _INSTANCE_TASK_REQUIRED_CASES]
 
-# the legacy create helper of the regional client expects exactly one task
-_NO_TASK_ERROR = "Expected (at least|exactly) one task"
+_NO_TASK_ERROR = "Expected at least one task"
 
-# every request of a helper, except the task poll, must use the routes of its own client;
-# the legacy routes of the regional client are a mix of v1 and v2
+# every request of a helper, except the task poll, must use the global instance routes
 _GLOBAL_INSTANCE_ROUTE = r"/cloud/v1/projects/1/instances(/|$)"
-_REGIONAL_INSTANCE_ROUTE = r"/cloud/v[12]/instances/1/1(/|$)"
 
 _CREATED_INSTANCE_PATH = f"/cloud/v1/projects/1/instances/{CREATED_ID}"
 
@@ -1123,10 +1049,6 @@ _INSTANCE_DELETE_RESPONSE: dict[str, Any] = {
     ],
     "resources_to_preserve": [{"id": "port-1", "name": "port-1", "type": "ports"}],
 }
-
-
-def _instance_route(case_id: str) -> str:
-    return _GLOBAL_INSTANCE_ROUTE if case_id.startswith("cloud.instances.") else _REGIONAL_INSTANCE_ROUTE
 
 
 def _resource_paths(router: respx.MockRouter, method: str | None = None) -> list[str]:
@@ -1235,24 +1157,24 @@ async def test_instance_update_and_poll_without_task_returns_instance_async() ->
     assert instance.id == "instance-1"
 
 
-@pytest.mark.parametrize(("case_id", "invoke"), _INSTANCE_CASES, ids=_INSTANCE_IDS)
-def test_instance_and_poll_uses_routes_of_its_client(case_id: str, invoke: Callable[[Any], Any]) -> None:
+@pytest.mark.parametrize("invoke", _INSTANCE_INVOKES, ids=_INSTANCE_IDS)
+def test_instance_and_poll_uses_global_routes(invoke: Callable[[Any], Any]) -> None:
     client = Gcore(base_url=base_url, api_key="test", _strict_response_validation=False)
     with respx.mock(base_url=base_url) as router:
         router.route(url__regex=r".+").mock(side_effect=_resource_handler(["task-1"]))
         invoke(client)
         # the set is {True} only when the helper sent requests and all of them match
-        assert {bool(re.match(_instance_route(case_id), path)) for path in _resource_paths(router)} == {True}
+        assert {bool(re.match(_GLOBAL_INSTANCE_ROUTE, path)) for path in _resource_paths(router)} == {True}
 
 
-@pytest.mark.parametrize(("case_id", "invoke"), _INSTANCE_CASES, ids=_INSTANCE_IDS)
-async def test_instance_and_poll_uses_routes_of_its_client_async(case_id: str, invoke: Callable[[Any], Any]) -> None:
+@pytest.mark.parametrize("invoke", _INSTANCE_INVOKES, ids=_INSTANCE_IDS)
+async def test_instance_and_poll_uses_global_routes_async(invoke: Callable[[Any], Any]) -> None:
     client = AsyncGcore(base_url=base_url, api_key="test", _strict_response_validation=False)
     with respx.mock(base_url=base_url) as router:
         router.route(url__regex=r".+").mock(side_effect=_resource_handler(["task-1"]))
         await invoke(client)
         # the set is {True} only when the helper sent requests and all of them match
-        assert {bool(re.match(_instance_route(case_id), path)) for path in _resource_paths(router)} == {True}
+        assert {bool(re.match(_GLOBAL_INSTANCE_ROUTE, path)) for path in _resource_paths(router)} == {True}
 
 
 def test_instance_create_and_poll_returns_created_instance() -> None:

@@ -252,14 +252,6 @@ from .security_groups.security_groups import (
     SecurityGroupsResourceWithStreamingResponse,
     AsyncSecurityGroupsResourceWithStreamingResponse,
 )
-from .instances_regional.instances_regional import (
-    InstancesRegionalResource,
-    AsyncInstancesRegionalResource,
-    InstancesRegionalResourceWithRawResponse,
-    AsyncInstancesRegionalResourceWithRawResponse,
-    InstancesRegionalResourceWithStreamingResponse,
-    AsyncInstancesRegionalResourceWithStreamingResponse,
-)
 from .reserved_fixed_ips.reserved_fixed_ips import (
     ReservedFixedIPsResource,
     AsyncReservedFixedIPsResource,
@@ -414,13 +406,6 @@ class CloudResource(SyncAPIResource):
         Instances are cloud virtual machines that boot from a volume and connect to networks through ports, in any region of the project.
         """
         return InstancesResource(self._client)
-
-    @cached_property
-    def instances_regional(self) -> InstancesRegionalResource:
-        """
-        Instances are cloud virtual machines with configurable CPU, memory, storage, and networking, supporting various operating systems and workloads.
-        """
-        return InstancesRegionalResource(self._client)
 
     @cached_property
     def k8s(self) -> K8SResource:
@@ -622,13 +607,6 @@ class AsyncCloudResource(AsyncAPIResource):
         Instances are cloud virtual machines that boot from a volume and connect to networks through ports, in any region of the project.
         """
         return AsyncInstancesResource(self._client)
-
-    @cached_property
-    def instances_regional(self) -> AsyncInstancesRegionalResource:
-        """
-        Instances are cloud virtual machines with configurable CPU, memory, storage, and networking, supporting various operating systems and workloads.
-        """
-        return AsyncInstancesRegionalResource(self._client)
 
     @cached_property
     def k8s(self) -> AsyncK8SResource:
@@ -835,13 +813,6 @@ class CloudResourceWithRawResponse:
         return InstancesResourceWithRawResponse(self._cloud.instances)
 
     @cached_property
-    def instances_regional(self) -> InstancesRegionalResourceWithRawResponse:
-        """
-        Instances are cloud virtual machines with configurable CPU, memory, storage, and networking, supporting various operating systems and workloads.
-        """
-        return InstancesRegionalResourceWithRawResponse(self._cloud.instances_regional)
-
-    @cached_property
     def k8s(self) -> K8SResourceWithRawResponse:
         return K8SResourceWithRawResponse(self._cloud.k8s)
 
@@ -1025,13 +996,6 @@ class AsyncCloudResourceWithRawResponse:
         Instances are cloud virtual machines that boot from a volume and connect to networks through ports, in any region of the project.
         """
         return AsyncInstancesResourceWithRawResponse(self._cloud.instances)
-
-    @cached_property
-    def instances_regional(self) -> AsyncInstancesRegionalResourceWithRawResponse:
-        """
-        Instances are cloud virtual machines with configurable CPU, memory, storage, and networking, supporting various operating systems and workloads.
-        """
-        return AsyncInstancesRegionalResourceWithRawResponse(self._cloud.instances_regional)
 
     @cached_property
     def k8s(self) -> AsyncK8SResourceWithRawResponse:
@@ -1219,13 +1183,6 @@ class CloudResourceWithStreamingResponse:
         return InstancesResourceWithStreamingResponse(self._cloud.instances)
 
     @cached_property
-    def instances_regional(self) -> InstancesRegionalResourceWithStreamingResponse:
-        """
-        Instances are cloud virtual machines with configurable CPU, memory, storage, and networking, supporting various operating systems and workloads.
-        """
-        return InstancesRegionalResourceWithStreamingResponse(self._cloud.instances_regional)
-
-    @cached_property
     def k8s(self) -> K8SResourceWithStreamingResponse:
         return K8SResourceWithStreamingResponse(self._cloud.k8s)
 
@@ -1409,13 +1366,6 @@ class AsyncCloudResourceWithStreamingResponse:
         Instances are cloud virtual machines that boot from a volume and connect to networks through ports, in any region of the project.
         """
         return AsyncInstancesResourceWithStreamingResponse(self._cloud.instances)
-
-    @cached_property
-    def instances_regional(self) -> AsyncInstancesRegionalResourceWithStreamingResponse:
-        """
-        Instances are cloud virtual machines with configurable CPU, memory, storage, and networking, supporting various operating systems and workloads.
-        """
-        return AsyncInstancesRegionalResourceWithStreamingResponse(self._cloud.instances_regional)
 
     @cached_property
     def k8s(self) -> AsyncK8SResourceWithStreamingResponse:

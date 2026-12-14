@@ -25,6 +25,7 @@ from gcore.types.cloud import (
     InstanceIsolation,
     InstanceMetricsTimeUnit,
     InstanceRegional,
+    InstanceRegionalInterface,
     InstanceRegionalList,
     InterfaceIPFamily,
     IPAssignment,
@@ -1078,54 +1079,6 @@ from gcore.types.cloud.instances import Metrics, MetricsList
 Methods:
 
 - <code title="get /cloud/v1/projects/{project_id}/instances/{instance_id}/metrics">client.cloud.instances.metrics.<a href="./src/gcore/resources/cloud/instances/metrics.py">list</a>(instance_id, \*, project_id, \*\*<a href="src/gcore/types/cloud/instances/metric_list_params.py">params</a>) -> <a href="./src/gcore/types/cloud/instances/metrics.py">SyncOffsetPage[Metrics]</a></code>
-
-## InstancesRegional
-
-Types:
-
-```python
-from gcore.types.cloud import InstanceRegionalInterface
-```
-
-Methods:
-
-- <code title="post /cloud/v2/instances/{project_id}/{region_id}">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">create</a>(\*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional_create_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
-- <code title="patch /cloud/v1/instances/{project_id}/{region_id}/{instance_id}">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">update</a>(instance_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional_update_params.py">params</a>) -> <a href="./src/gcore/types/cloud/instance_regional.py">InstanceRegional</a></code>
-- <code title="get /cloud/v1/instances/{project_id}/{region_id}">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">list</a>(\*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional_list_params.py">params</a>) -> <a href="./src/gcore/types/cloud/instance_regional.py">SyncOffsetPage[InstanceRegional]</a></code>
-- <code title="delete /cloud/v1/instances/{project_id}/{region_id}/{instance_id}">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">delete</a>(instance_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional_delete_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
-- <code title="post /cloud/v2/instances/{project_id}/{region_id}/{instance_id}/action">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">action</a>(instance_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional_action_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
-- <code title="post /cloud/v1/instances/{project_id}/{region_id}/{instance_id}/put_into_servergroup">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">add_to_placement_group</a>(instance_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional_add_to_placement_group_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
-- <code title="post /cloud/v1/instances/{project_id}/{region_id}/{instance_id}/addsecuritygroup">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">assign_security_group</a>(instance_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional_assign_security_group_params.py">params</a>) -> None</code>
-- <code title="post /cloud/v1/ports/{project_id}/{region_id}/{port_id}/disable_port_security">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">disable_port_security</a>(port_id, \*, project_id, region_id) -> <a href="./src/gcore/types/cloud/instance_regional_interface.py">InstanceRegionalInterface</a></code>
-- <code title="post /cloud/v1/ports/{project_id}/{region_id}/{port_id}/enable_port_security">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">enable_port_security</a>(port_id, \*, project_id, region_id) -> <a href="./src/gcore/types/cloud/instance_regional_interface.py">InstanceRegionalInterface</a></code>
-- <code title="get /cloud/v1/instances/{project_id}/{region_id}/{instance_id}">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">get</a>(instance_id, \*, project_id, region_id) -> <a href="./src/gcore/types/cloud/instance_regional.py">InstanceRegional</a></code>
-- <code title="get /cloud/v1/instances/{project_id}/{region_id}/{instance_id}/get_console">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">get_console</a>(instance_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional_get_console_params.py">params</a>) -> <a href="./src/gcore/types/cloud/console.py">Console</a></code>
-- <code title="post /cloud/v1/instances/{project_id}/{region_id}/{instance_id}/remove_from_servergroup">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">remove_from_placement_group</a>(instance_id, \*, project_id, region_id) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
-- <code title="post /cloud/v1/instances/{project_id}/{region_id}/{instance_id}/changeflavor">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">resize</a>(instance_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional_resize_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
-- <code title="post /cloud/v1/instances/{project_id}/{region_id}/{instance_id}/delsecuritygroup">client.cloud.instances_regional.<a href="./src/gcore/resources/cloud/instances_regional/instances_regional.py">unassign_security_group</a>(instance_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional_unassign_security_group_params.py">params</a>) -> None</code>
-
-### Flavors
-
-Types:
-
-```python
-from gcore.types.cloud.instances_regional import (
-    InstanceRegionalFlavorDetailed,
-    InstanceRegionalFlavorList,
-)
-```
-
-Methods:
-
-- <code title="get /cloud/v1/flavors/{project_id}/{region_id}">client.cloud.instances_regional.flavors.<a href="./src/gcore/resources/cloud/instances_regional/flavors.py">list</a>(\*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional/flavor_list_params.py">params</a>) -> <a href="./src/gcore/types/cloud/instances_regional/instance_regional_flavor_detailed.py">SyncOffsetPage[InstanceRegionalFlavorDetailed]</a></code>
-
-### Interfaces
-
-Methods:
-
-- <code title="get /cloud/v1/instances/{project_id}/{region_id}/{instance_id}/interfaces">client.cloud.instances_regional.interfaces.<a href="./src/gcore/resources/cloud/instances_regional/interfaces.py">list</a>(instance_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional/interface_list_params.py">params</a>) -> <a href="./src/gcore/types/cloud/network_interface.py">SyncOffsetPage[NetworkInterface]</a></code>
-- <code title="post /cloud/v1/instances/{project_id}/{region_id}/{instance_id}/attach_interface">client.cloud.instances_regional.interfaces.<a href="./src/gcore/resources/cloud/instances_regional/interfaces.py">attach</a>(instance_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional/interface_attach_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
-- <code title="post /cloud/v1/instances/{project_id}/{region_id}/{instance_id}/detach_interface">client.cloud.instances_regional.interfaces.<a href="./src/gcore/resources/cloud/instances_regional/interfaces.py">detach</a>(instance_id, \*, project_id, region_id, \*\*<a href="src/gcore/types/cloud/instances_regional/interface_detach_params.py">params</a>) -> <a href="./src/gcore/types/cloud/task_id_list.py">TaskIDList</a></code>
 
 ## K8S
 

@@ -44,7 +44,7 @@ SDK paths: `resources/cloud/`, `types/cloud/`
 | Floating IPs | `cloud/floating_ips*` |
 | GPU Bare Metal | `cloud/gpu_baremetal/`, `cloud/gpu_baremetal_clusters/` |
 | GPU Virtual | `cloud/gpu_virtual/`, `cloud/gpu_virtual_clusters/` |
-| Instances | `cloud/instances/`, `cloud/instances_regional*`, `cloud/instance_regional*` |
+| Instances | `cloud/instances/`, `cloud/instance_regional*` |
 | IP Ranges | `cloud/ip_ranges*` |
 | Load Balancers | `cloud/load_balancers/` |
 | Managed Kubernetes | `cloud/k8s/` |
