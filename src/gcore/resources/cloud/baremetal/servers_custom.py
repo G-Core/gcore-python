@@ -359,7 +359,7 @@ class ServersResourceCustomMixin:
         The helper does not support a dry run. Call `rebuild` with `dry_run=True` instead.
         `extra_body` goes only to the rebuild request.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = self.rebuild(
             server_id=server_id,
             project_id=project_id,
@@ -673,7 +673,7 @@ class AsyncServersResourceCustomMixin:
         The helper does not support a dry run. Call `rebuild` with `dry_run=True` instead.
         `extra_body` goes only to the rebuild request.
         """
-        _reject_dry_run(self._client, extra_query)
+        reject_dry_run(self._client, extra_query)
         response = await self.rebuild(
             server_id=server_id,
             project_id=project_id,
