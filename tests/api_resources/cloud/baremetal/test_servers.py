@@ -401,29 +401,31 @@ class TestServers:
     @parametrize
     def test_method_rebuild(self, client: Gcore) -> None:
         server = client.cloud.baremetal.servers.rebuild(
-            server_id="024a29e-b4b7-4c91-9a46-505be123d9f8",
+            server_id="6c6aa80f-4234-4678-9abc-def012345678",
             project_id=1,
-            region_id=1,
+            image_id="2fa8c5b1-1234-4abc-9def-0123456789ab",
         )
         assert_matches_type(TaskIDList, server, path=["response"])
 
     @parametrize
     def test_method_rebuild_with_all_params(self, client: Gcore) -> None:
         server = client.cloud.baremetal.servers.rebuild(
-            server_id="024a29e-b4b7-4c91-9a46-505be123d9f8",
+            server_id="6c6aa80f-4234-4678-9abc-def012345678",
             project_id=1,
-            region_id=1,
-            image_id="b5b4d65d-945f-4b98-ab6f-332319c724ef",
-            user_data="aGVsbG9fd29ybGQ=",
+            image_id="2fa8c5b1-1234-4abc-9def-0123456789ab",
+            dry_run=True,
+            password="x",
+            ssh_key_id="21b3c2d5-efe8-4367-99ff-86e1e060d27f",
+            user_data="x",
         )
         assert_matches_type(TaskIDList, server, path=["response"])
 
     @parametrize
     def test_raw_response_rebuild(self, client: Gcore) -> None:
         response = client.cloud.baremetal.servers.with_raw_response.rebuild(
-            server_id="024a29e-b4b7-4c91-9a46-505be123d9f8",
+            server_id="6c6aa80f-4234-4678-9abc-def012345678",
             project_id=1,
-            region_id=1,
+            image_id="2fa8c5b1-1234-4abc-9def-0123456789ab",
         )
 
         assert response.is_closed is True
@@ -434,9 +436,9 @@ class TestServers:
     @parametrize
     def test_streaming_response_rebuild(self, client: Gcore) -> None:
         with client.cloud.baremetal.servers.with_streaming_response.rebuild(
-            server_id="024a29e-b4b7-4c91-9a46-505be123d9f8",
+            server_id="6c6aa80f-4234-4678-9abc-def012345678",
             project_id=1,
-            region_id=1,
+            image_id="2fa8c5b1-1234-4abc-9def-0123456789ab",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -452,7 +454,7 @@ class TestServers:
             client.cloud.baremetal.servers.with_raw_response.rebuild(
                 server_id="",
                 project_id=1,
-                region_id=1,
+                image_id="2fa8c5b1-1234-4abc-9def-0123456789ab",
             )
 
 
@@ -839,29 +841,31 @@ class TestAsyncServers:
     @parametrize
     async def test_method_rebuild(self, async_client: AsyncGcore) -> None:
         server = await async_client.cloud.baremetal.servers.rebuild(
-            server_id="024a29e-b4b7-4c91-9a46-505be123d9f8",
+            server_id="6c6aa80f-4234-4678-9abc-def012345678",
             project_id=1,
-            region_id=1,
+            image_id="2fa8c5b1-1234-4abc-9def-0123456789ab",
         )
         assert_matches_type(TaskIDList, server, path=["response"])
 
     @parametrize
     async def test_method_rebuild_with_all_params(self, async_client: AsyncGcore) -> None:
         server = await async_client.cloud.baremetal.servers.rebuild(
-            server_id="024a29e-b4b7-4c91-9a46-505be123d9f8",
+            server_id="6c6aa80f-4234-4678-9abc-def012345678",
             project_id=1,
-            region_id=1,
-            image_id="b5b4d65d-945f-4b98-ab6f-332319c724ef",
-            user_data="aGVsbG9fd29ybGQ=",
+            image_id="2fa8c5b1-1234-4abc-9def-0123456789ab",
+            dry_run=True,
+            password="x",
+            ssh_key_id="21b3c2d5-efe8-4367-99ff-86e1e060d27f",
+            user_data="x",
         )
         assert_matches_type(TaskIDList, server, path=["response"])
 
     @parametrize
     async def test_raw_response_rebuild(self, async_client: AsyncGcore) -> None:
         response = await async_client.cloud.baremetal.servers.with_raw_response.rebuild(
-            server_id="024a29e-b4b7-4c91-9a46-505be123d9f8",
+            server_id="6c6aa80f-4234-4678-9abc-def012345678",
             project_id=1,
-            region_id=1,
+            image_id="2fa8c5b1-1234-4abc-9def-0123456789ab",
         )
 
         assert response.is_closed is True
@@ -872,9 +876,9 @@ class TestAsyncServers:
     @parametrize
     async def test_streaming_response_rebuild(self, async_client: AsyncGcore) -> None:
         async with async_client.cloud.baremetal.servers.with_streaming_response.rebuild(
-            server_id="024a29e-b4b7-4c91-9a46-505be123d9f8",
+            server_id="6c6aa80f-4234-4678-9abc-def012345678",
             project_id=1,
-            region_id=1,
+            image_id="2fa8c5b1-1234-4abc-9def-0123456789ab",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -890,5 +894,5 @@ class TestAsyncServers:
             await async_client.cloud.baremetal.servers.with_raw_response.rebuild(
                 server_id="",
                 project_id=1,
-                region_id=1,
+                image_id="2fa8c5b1-1234-4abc-9def-0123456789ab",
             )

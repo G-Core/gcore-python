@@ -675,8 +675,10 @@ class ServersResource(ServersResourceCustomMixin, SyncAPIResource):
         server_id: str,
         *,
         project_id: int | None = None,
-        region_id: int | None = None,
-        image_id: str | Omit = omit,
+        image_id: str,
+        dry_run: bool | Omit = omit,
+        password: str | Omit = omit,
+        ssh_key_id: str | Omit = omit,
         user_data: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -685,21 +687,46 @@ class ServersResource(ServersResourceCustomMixin, SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TaskIDList:
-        """
-        Rebuild a bare metal server with a new image while preserving its configuration.
+        """Write a new OS image to the local disk of a bare metal server.
+
+        The rebuild
+        erases all data on the disk. The server keeps its ID, flavor, ports and floating
+        IPs. The server keeps its user data and keypair. To change them, send
+        `user_data` or `ssh_key_id`. The image must suit the flavor of the server. A
+        Windows image needs `password`. The server must be active, stopped or in error,
+        not locked and without a running task. A stopped server stays stopped. A server
+        of a Kubernetes cluster changes only through Kubernetes. Returns the ID of the
+        task that rebuilds the server.
+
+        With `?dry_run=true` the request runs every check and changes nothing. The
+        response holds an empty `tasks` array. A failed check returns the same error as
+        the real rebuild.
 
         Args:
-          project_id: Project ID
+          project_id: Project ID.
 
-          region_id: Region ID
+          server_id: Bare metal server ID.
 
-          server_id: Server ID
+          image_id: OS image to write to the local disk of the server.
 
-          image_id: Image ID
+          dry_run: Run every check of the real request and change nothing. The response has the
+              status code and the schema of the real call, and an empty list of tasks. With
+              `false`, the default, the request does the operation.
 
-          user_data: String in base64 format. Must not be passed together with 'username' or
-              'password'. Examples of the `user_data`:
-              https://cloudinit.readthedocs.io/en/latest/topics/examples.html
+          password: Write-only. No response returns it. Windows: the image needs it, and it sets the
+              Administrator password. A Windows password has 6 or more characters. It has
+              characters of 3 of these groups: digits, lowercase letters, uppercase letters,
+              symbols. It does not contain `admin`. Linux: it sets the password of the default
+              user in new cloud-init user data. This user data replaces the current user data.
+              You cannot send it with `user_data`.
+
+          ssh_key_id: Keypair UUID to inject via cloud-init. If you omit it, the server keeps its
+              current keypair.
+
+          user_data: cloud-init user data (raw or base64) for the new image. The limit is 65535 bytes
+              after base64 encoding. If you omit it, the server keeps its current user data.
+              Windows: you can send it with `password`. Linux: you cannot send it with
+              `password`.
 
           extra_headers: Send extra headers
 
@@ -711,26 +738,29 @@ class ServersResource(ServersResourceCustomMixin, SyncAPIResource):
         """
         if project_id is None:
             project_id = self._client._get_cloud_project_id_path_param()
-        if region_id is None:
-            region_id = self._client._get_cloud_region_id_path_param()
         if not server_id:
             raise ValueError(f"Expected a non-empty value for `server_id` but received {server_id!r}")
         return self._post(
             path_template(
-                "/cloud/v1/bminstances/{project_id}/{region_id}/{server_id}/rebuild",
+                "/cloud/v1/projects/{project_id}/baremetal/servers/{server_id}/rebuild",
                 project_id=project_id,
-                region_id=region_id,
                 server_id=server_id,
             ),
             body=maybe_transform(
                 {
                     "image_id": image_id,
+                    "password": password,
+                    "ssh_key_id": ssh_key_id,
                     "user_data": user_data,
                 },
                 server_rebuild_params.ServerRebuildParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"dry_run": dry_run}, server_rebuild_params.ServerRebuildParams),
             ),
             cast_to=TaskIDList,
         )
@@ -1367,8 +1397,10 @@ class AsyncServersResource(AsyncServersResourceCustomMixin, AsyncAPIResource):
         server_id: str,
         *,
         project_id: int | None = None,
-        region_id: int | None = None,
-        image_id: str | Omit = omit,
+        image_id: str,
+        dry_run: bool | Omit = omit,
+        password: str | Omit = omit,
+        ssh_key_id: str | Omit = omit,
         user_data: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1377,21 +1409,46 @@ class AsyncServersResource(AsyncServersResourceCustomMixin, AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TaskIDList:
-        """
-        Rebuild a bare metal server with a new image while preserving its configuration.
+        """Write a new OS image to the local disk of a bare metal server.
+
+        The rebuild
+        erases all data on the disk. The server keeps its ID, flavor, ports and floating
+        IPs. The server keeps its user data and keypair. To change them, send
+        `user_data` or `ssh_key_id`. The image must suit the flavor of the server. A
+        Windows image needs `password`. The server must be active, stopped or in error,
+        not locked and without a running task. A stopped server stays stopped. A server
+        of a Kubernetes cluster changes only through Kubernetes. Returns the ID of the
+        task that rebuilds the server.
+
+        With `?dry_run=true` the request runs every check and changes nothing. The
+        response holds an empty `tasks` array. A failed check returns the same error as
+        the real rebuild.
 
         Args:
-          project_id: Project ID
+          project_id: Project ID.
 
-          region_id: Region ID
+          server_id: Bare metal server ID.
 
-          server_id: Server ID
+          image_id: OS image to write to the local disk of the server.
 
-          image_id: Image ID
+          dry_run: Run every check of the real request and change nothing. The response has the
+              status code and the schema of the real call, and an empty list of tasks. With
+              `false`, the default, the request does the operation.
 
-          user_data: String in base64 format. Must not be passed together with 'username' or
-              'password'. Examples of the `user_data`:
-              https://cloudinit.readthedocs.io/en/latest/topics/examples.html
+          password: Write-only. No response returns it. Windows: the image needs it, and it sets the
+              Administrator password. A Windows password has 6 or more characters. It has
+              characters of 3 of these groups: digits, lowercase letters, uppercase letters,
+              symbols. It does not contain `admin`. Linux: it sets the password of the default
+              user in new cloud-init user data. This user data replaces the current user data.
+              You cannot send it with `user_data`.
+
+          ssh_key_id: Keypair UUID to inject via cloud-init. If you omit it, the server keeps its
+              current keypair.
+
+          user_data: cloud-init user data (raw or base64) for the new image. The limit is 65535 bytes
+              after base64 encoding. If you omit it, the server keeps its current user data.
+              Windows: you can send it with `password`. Linux: you cannot send it with
+              `password`.
 
           extra_headers: Send extra headers
 
@@ -1403,26 +1460,29 @@ class AsyncServersResource(AsyncServersResourceCustomMixin, AsyncAPIResource):
         """
         if project_id is None:
             project_id = self._client._get_cloud_project_id_path_param()
-        if region_id is None:
-            region_id = self._client._get_cloud_region_id_path_param()
         if not server_id:
             raise ValueError(f"Expected a non-empty value for `server_id` but received {server_id!r}")
         return await self._post(
             path_template(
-                "/cloud/v1/bminstances/{project_id}/{region_id}/{server_id}/rebuild",
+                "/cloud/v1/projects/{project_id}/baremetal/servers/{server_id}/rebuild",
                 project_id=project_id,
-                region_id=region_id,
                 server_id=server_id,
             ),
             body=await async_maybe_transform(
                 {
                     "image_id": image_id,
+                    "password": password,
+                    "ssh_key_id": ssh_key_id,
                     "user_data": user_data,
                 },
                 server_rebuild_params.ServerRebuildParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform({"dry_run": dry_run}, server_rebuild_params.ServerRebuildParams),
             ),
             cast_to=TaskIDList,
         )

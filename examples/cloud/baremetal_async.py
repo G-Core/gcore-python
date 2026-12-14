@@ -13,7 +13,7 @@ async def main() -> None:
     # TODO set cloud project ID before running
     # cloud_project_id = os.environ["GCORE_CLOUD_PROJECT_ID"]
     # TODO set cloud region ID before running
-    # servers, flavors and ports take the region from their parameters. Images and rebuild are regional
+    # servers, flavors and ports take the region from their parameters. Images are regional
     # and take it from the client when you omit it
     cloud_region_id = int(os.environ["GCORE_CLOUD_REGION_ID"])
 
@@ -59,7 +59,7 @@ async def main() -> None:
 
             await get_console(client=gcore, server_id=server.id)
             await reboot_server(client=gcore, server_id=server.id)
-            await rebuild_server(client=gcore, server_id=server.id, region_id=cloud_region_id, image_id=image.id)
+            await rebuild_server(client=gcore, server_id=server.id, image_id=image.id)
         finally:
             await delete_server(client=gcore, server_id=server.id)
     finally:
@@ -225,12 +225,10 @@ async def reboot_server(*, client: AsyncGcore, server_id: str) -> None:
     print("========================")
 
 
-async def rebuild_server(*, client: AsyncGcore, server_id: str, region_id: int, image_id: str) -> None:
+async def rebuild_server(*, client: AsyncGcore, server_id: str, image_id: str) -> None:
     print("\n=== REBUILD BAREMETAL SERVER ===")
-    # rebuild keeps its regional route. The helper returns the legacy BaremetalRegionalServer model
-    server = await client.cloud.baremetal.servers.rebuild_and_poll(
-        server_id=server_id, region_id=region_id, image_id=image_id
-    )
+    # the rebuild erases the local disk of the server
+    server = await client.cloud.baremetal.servers.rebuild_and_poll(server_id=server_id, image_id=image_id)
     print(f"Rebuilt baremetal server: ID={server.id}, name={server.name}, status={server.status}")
     print("========================")
 

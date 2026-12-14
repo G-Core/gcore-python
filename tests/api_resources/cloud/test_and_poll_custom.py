@@ -28,7 +28,6 @@ from gcore import (
 from gcore.lib.polling import DRY_RUN_POLLING_ERROR
 from gcore.resources.cloud import tasks as tasks_resource
 from gcore.resources.cloud.baremetal import servers_custom as baremetal_servers_custom
-from gcore.types.cloud.baremetal_regional import BaremetalRegionalServer
 
 # respx intercepts the transport, so the host is irrelevant.
 base_url = "http://127.0.0.1:4010"
@@ -149,17 +148,11 @@ AND_POLL_CASES: list[tuple[str, Callable[[Any], Any]]] = [
     ),
     (
         "cloud.baremetal.servers.rebuild_and_poll",
-        lambda c: c.cloud.baremetal.servers.rebuild_and_poll("test", project_id=1, region_id=1),
+        lambda c: c.cloud.baremetal.servers.rebuild_and_poll("test", project_id=1, image_id="test"),
     ),
     (
         "cloud.baremetal.servers.update_and_poll",
         lambda c: c.cloud.baremetal.servers.update_and_poll("test", project_id=1, name="test"),
-    ),
-    (
-        "cloud.baremetal_regional.servers.create_and_poll",
-        lambda c: c.cloud.baremetal_regional.servers.create_and_poll(
-            project_id=1, region_id=1, flavor="test", interfaces=[]
-        ),
     ),
     (
         "cloud.file_shares.create_and_poll",
@@ -728,7 +721,7 @@ async def test_and_poll_async(case_id: str, invoke: Callable[[Any], Any]) -> Non
 
 def test_and_poll_case_count() -> None:
     # Canary: if codegen adds/removes an *_and_poll method, keep the table in sync.
-    assert len(AND_POLL_CASES) == 122
+    assert len(AND_POLL_CASES) == 121
 
 
 def test_create_and_poll_requires_task() -> None:
@@ -1348,6 +1341,7 @@ _BAREMETAL_CASE_IDS = {
     "cloud.baremetal.servers.action_and_poll",
     "cloud.baremetal.servers.create_and_poll",
     "cloud.baremetal.servers.delete_and_poll",
+    "cloud.baremetal.servers.rebuild_and_poll",
     "cloud.baremetal.servers.update_and_poll",
 }
 _BAREMETAL_CASES = [case for case in AND_POLL_CASES if case[0] in _BAREMETAL_CASE_IDS]
@@ -1686,7 +1680,7 @@ def _result_id(case_id: str) -> str | None:
     return "test"
 
 
-# create, update and action return the server of the global get
+# create, update, action and rebuild return the server of the global get
 _BAREMETAL_RESULT_CASES = [(case_id, invoke, _result_id(case_id)) for case_id, invoke in _BAREMETAL_CASES]
 
 
@@ -1978,6 +1972,12 @@ _DRY_RUN_HELPERS: list[tuple[str, Callable[[Any, Any], Any]]] = [
         "delete_and_poll",
         lambda c, q: c.cloud.baremetal.servers.delete_and_poll("server-1", project_id=1, extra_query=q),
     ),
+    (
+        "rebuild_and_poll",
+        lambda c, q: c.cloud.baremetal.servers.rebuild_and_poll(
+            "server-1", project_id=1, image_id="image-1", extra_query=q
+        ),
+    ),
 ]
 _DRY_RUN_HELPER_IDS = [case[0] for case in _DRY_RUN_HELPERS]
 _TRUE_DRY_RUNS: list[object] = [True, "true", "True", "1", ["true"]]
@@ -2080,203 +2080,53 @@ async def test_baremetal_and_poll_sends_extra_body_only_with_the_mutation_async(
         assert [(r.method, r.content != b"", r.headers.get("X-Test")) for r in requests] == _EXTRA_OPTION_REQUESTS
 
 
-# the legacy create helper moved to the temporary regional client with its old arguments and task key
-def _regional_handler(
-    action_tasks: list[str], created: dict[str, Any] | None = None
-) -> Callable[[httpx.Request], httpx.Response]:
-    """Answer the mutation with `action_tasks`, a task poll with a finished task, and a list with the asked UUID."""
-
-    def handler(request: httpx.Request) -> httpx.Response:
-        path = request.url.path
-        if request.method == "GET" and "/tasks/" in path:
-            task_created = created if created is not None else {"instances": [CREATED_ID]}
-            return httpx.Response(200, json=_baremetal_task(path.rsplit("/", 1)[-1], task_created))
-        if request.method == "GET":
-            server = {"id": request.url.params.get("uuid"), "status": "ACTIVE", "vm_state": "active"}
-            return httpx.Response(200, json={"count": 1, "results": [server]})
-        return httpx.Response(200, json={"tasks": action_tasks})
-
-    return handler
-
-
-def _create_regional_server(client: Any) -> Any:
-    return client.cloud.baremetal_regional.servers.create_and_poll(
-        project_id=1,
-        region_id=1,
-        flavor="bm2-hf-small",
-        interfaces=[{"type": "external"}],
-        image_id="image-1",
-        name_template="bm-{two_ip_octets}",
-        ssh_key_name="my-key",
-        username="admin",
-    )
-
-
-_LEGACY_AND_NEW_KEYS = {"instances": [CREATED_ID], "baremetal_server": [_OTHER_ID]}
-
-
-def test_baremetal_regional_create_and_poll_reads_legacy_task_key() -> None:
-    client = Gcore(base_url=base_url, api_key="test", _strict_response_validation=False)
-    with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1"], _LEGACY_AND_NEW_KEYS))
-        _create_regional_server(client)
-        assert [(r.url.path, r.url.params.get("uuid")) for r in _gets(router) if "/tasks/" not in r.url.path] == [
-            ("/cloud/v1/bminstances/1/1", CREATED_ID)
-        ]
-
-
-async def test_baremetal_regional_create_and_poll_reads_legacy_task_key_async() -> None:
-    client = AsyncGcore(base_url=base_url, api_key="test", _strict_response_validation=False)
-    with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1"], _LEGACY_AND_NEW_KEYS))
-        await _create_regional_server(client)
-        assert [(r.url.path, r.url.params.get("uuid")) for r in _gets(router) if "/tasks/" not in r.url.path] == [
-            ("/cloud/v1/bminstances/1/1", CREATED_ID)
-        ]
-
-
-def test_baremetal_regional_create_and_poll_returns_regional_server() -> None:
-    client = Gcore(base_url=base_url, api_key="test", _strict_response_validation=False)
-    with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1"]))
-        server = _create_regional_server(client)
-    assert isinstance(server, BaremetalRegionalServer) and server.vm_state == "active"
-
-
-async def test_baremetal_regional_create_and_poll_returns_regional_server_async() -> None:
-    client = AsyncGcore(base_url=base_url, api_key="test", _strict_response_validation=False)
-    with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1"]))
-        server = await _create_regional_server(client)
-    assert isinstance(server, BaremetalRegionalServer) and server.vm_state == "active"
-
-
-_LEGACY_CREATE_BODY = {
-    "flavor": "bm2-hf-small",
-    "interfaces": [{"type": "external"}],
-    "image_id": "image-1",
-    "name_template": "bm-{two_ip_octets}",
-    "ssh_key_name": "my-key",
-    "username": "admin",
-}
-
-
-def test_baremetal_regional_create_and_poll_sends_legacy_request() -> None:
-    client = Gcore(base_url=base_url, api_key="test", _strict_response_validation=False)
-    with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1"]))
-        _create_regional_server(client)
-        assert [(r.url.path, json.loads(r.content)) for r in _mutations(router)] == [
-            ("/cloud/v1/bminstances/1/1", _LEGACY_CREATE_BODY)
-        ]
-
-
-async def test_baremetal_regional_create_and_poll_sends_legacy_request_async() -> None:
-    client = AsyncGcore(base_url=base_url, api_key="test", _strict_response_validation=False)
-    with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1"]))
-        await _create_regional_server(client)
-        assert [(r.url.path, json.loads(r.content)) for r in _mutations(router)] == [
-            ("/cloud/v1/bminstances/1/1", _LEGACY_CREATE_BODY)
-        ]
-
-
-def test_baremetal_regional_create_and_poll_keeps_one_task_rule() -> None:
-    client = Gcore(base_url=base_url, api_key="test", _strict_response_validation=False)
-    with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1", "task-2"]))
-        with pytest.raises(ValueError, match="Expected exactly one task"):
-            _create_regional_server(client)
-
-
-async def test_baremetal_regional_create_and_poll_keeps_one_task_rule_async() -> None:
-    client = AsyncGcore(base_url=base_url, api_key="test", _strict_response_validation=False)
-    with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1", "task-2"]))
-        with pytest.raises(ValueError, match="Expected exactly one task"):
-            await _create_regional_server(client)
-
-
-# rebuild stays on the public client; only its final read goes through the regional list
+# rebuild calls the global route, waits for every task, and reads the server through the global get
 def _rebuild_server(client: Any) -> Any:
     return client.cloud.baremetal.servers.rebuild_and_poll(
-        CREATED_ID, project_id=1, region_id=1, image_id="image-2", user_data="dXNlcg=="
+        CREATED_ID, project_id=1, image_id="image-2", user_data="dXNlcg=="
     )
 
 
 _REBUILD_REQUESTS = [
-    ("POST", f"/cloud/v1/bminstances/1/1/{CREATED_ID}/rebuild", None),
-    ("GET", "/cloud/v1/bminstances/1/1", CREATED_ID),
+    ("POST", f"/cloud/v1/projects/1/baremetal/servers/{CREATED_ID}/rebuild"),
+    ("GET", _CREATED_SERVER_PATH),
 ]
 
 
-def test_baremetal_rebuild_and_poll_reads_result_from_regional_list() -> None:
+def test_baremetal_rebuild_and_poll_uses_global_rebuild_and_get() -> None:
     client = Gcore(base_url=base_url, api_key="test", _strict_response_validation=False)
     with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1"]))
-        _rebuild_server(client)
-        assert [
-            (r.method, r.url.path, r.url.params.get("uuid")) for r in _requests(router) if "/tasks/" not in r.url.path
-        ] == _REBUILD_REQUESTS
-
-
-async def test_baremetal_rebuild_and_poll_reads_result_from_regional_list_async() -> None:
-    client = AsyncGcore(base_url=base_url, api_key="test", _strict_response_validation=False)
-    with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1"]))
-        await _rebuild_server(client)
-        assert [
-            (r.method, r.url.path, r.url.params.get("uuid")) for r in _requests(router) if "/tasks/" not in r.url.path
-        ] == _REBUILD_REQUESTS
-
-
-def test_baremetal_rebuild_and_poll_returns_regional_server() -> None:
-    client = Gcore(base_url=base_url, api_key="test", _strict_response_validation=False)
-    with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1"]))
+        router.route(url__regex=r".+").mock(side_effect=_baremetal_handler(["task-1", "task-2"]))
         server = _rebuild_server(client)
-    assert isinstance(server, BaremetalRegionalServer) and server.vm_state == "active"
+        assert [(r.method, r.url.path) for r in _requests(router) if "/tasks/" not in r.url.path] == _REBUILD_REQUESTS
+        assert [r.url.path for r in _task_polls(router)] == ["/cloud/v1/tasks/task-1", "/cloud/v1/tasks/task-2"]
+    assert server.id == CREATED_ID
 
 
-async def test_baremetal_rebuild_and_poll_returns_regional_server_async() -> None:
+async def test_baremetal_rebuild_and_poll_uses_global_rebuild_and_get_async() -> None:
     client = AsyncGcore(base_url=base_url, api_key="test", _strict_response_validation=False)
     with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1"]))
+        router.route(url__regex=r".+").mock(side_effect=_baremetal_handler(["task-1", "task-2"]))
         server = await _rebuild_server(client)
-    assert isinstance(server, BaremetalRegionalServer) and server.vm_state == "active"
+        assert [(r.method, r.url.path) for r in _requests(router) if "/tasks/" not in r.url.path] == _REBUILD_REQUESTS
+        assert [r.url.path for r in _task_polls(router)] == ["/cloud/v1/tasks/task-1", "/cloud/v1/tasks/task-2"]
+    assert server.id == CREATED_ID
 
 
-def test_baremetal_rebuild_and_poll_sends_old_arguments() -> None:
+def test_baremetal_rebuild_and_poll_sends_the_body() -> None:
     client = Gcore(base_url=base_url, api_key="test", _strict_response_validation=False)
     with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1"]))
+        router.route(url__regex=r".+").mock(side_effect=_baremetal_handler(["task-1"]))
         _rebuild_server(client)
         assert [json.loads(r.content) for r in _mutations(router)] == [{"image_id": "image-2", "user_data": "dXNlcg=="}]
 
 
-async def test_baremetal_rebuild_and_poll_sends_old_arguments_async() -> None:
+async def test_baremetal_rebuild_and_poll_sends_the_body_async() -> None:
     client = AsyncGcore(base_url=base_url, api_key="test", _strict_response_validation=False)
     with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1"]))
+        router.route(url__regex=r".+").mock(side_effect=_baremetal_handler(["task-1"]))
         await _rebuild_server(client)
         assert [json.loads(r.content) for r in _mutations(router)] == [{"image_id": "image-2", "user_data": "dXNlcg=="}]
-
-
-# the rebuild helper keeps its old behaviour: it waits only for the first task
-def test_baremetal_rebuild_and_poll_waits_for_first_task_only() -> None:
-    client = Gcore(base_url=base_url, api_key="test", _strict_response_validation=False)
-    with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1", "task-2"]))
-        _rebuild_server(client)
-        assert [r.url.path for r in _task_polls(router)] == ["/cloud/v1/tasks/task-1"]
-
-
-async def test_baremetal_rebuild_and_poll_waits_for_first_task_only_async() -> None:
-    client = AsyncGcore(base_url=base_url, api_key="test", _strict_response_validation=False)
-    with respx.mock(base_url=base_url) as router:
-        router.route(url__regex=r".+").mock(side_effect=_regional_handler(["task-1", "task-2"]))
-        await _rebuild_server(client)
-        assert [r.url.path for r in _task_polls(router)] == ["/cloud/v1/tasks/task-1"]
 
 
 # the client region (1) differs from the task region (76), so the path shows which one the helper uses

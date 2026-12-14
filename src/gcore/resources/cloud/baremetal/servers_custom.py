@@ -10,14 +10,13 @@ from typing_extensions import Literal
 
 import httpx
 
-from ...._types import NOT_GIVEN, Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
+from ...._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ...._utils import is_given
 from ....lib.polling import reject_dry_run
 from ....types.cloud.task import Task
 from ....types.cloud.baremetal import server_create_params, server_update_params
 from ....types.cloud.tag_update_map_param import TagUpdateMapParam
 from ....types.cloud.baremetal.baremetal_server import BaremetalServer
-from ....types.cloud.baremetal_regional.baremetal_regional_server import BaremetalRegionalServer
 
 if TYPE_CHECKING:
     from ...._client import Gcore, AsyncGcore
@@ -336,54 +335,60 @@ class ServersResourceCustomMixin:
         server_id: str,
         *,
         project_id: int | None = None,
-        region_id: int | None = None,
-        image_id: str | Omit = omit,
+        image_id: str,
+        password: str | Omit = omit,
+        ssh_key_id: str | Omit = omit,
         user_data: str | Omit = omit,
         polling_interval_seconds: int | Omit = omit,
         polling_timeout_seconds: int | Omit = omit,
-        timeout: float | httpx.Timeout | None | NotGiven = NOT_GIVEN,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
-    ) -> BaremetalRegionalServer:
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BaremetalServer:
         """
-        Rebuild a bare metal server and wait for it to be ready. Only the first task will be polled. If you need to poll more tasks, use the `tasks.poll` method.
+        Rebuild a bare metal server, wait for every task to finish, and return the server.
 
-        The helper reads the result through the temporary regional client, so it returns the legacy `BaremetalRegionalServer` model.
+        The rebuild writes a new image to the local disk and erases all data on it.
+
+        The helper waits for the tasks, not for the global read to show every change. So the returned server can
+        show old data, such as the old status or image, for a few seconds after the tasks finish.
+
+        The helper does not support a dry run. Call `rebuild` with `dry_run=True` instead.
+        `extra_body` goes only to the rebuild request.
         """
+        _reject_dry_run(self._client, extra_query)
         response = self.rebuild(
             server_id=server_id,
             project_id=project_id,
-            region_id=region_id,
             image_id=image_id,
+            password=password,
+            ssh_key_id=ssh_key_id,
             user_data=user_data,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,
             timeout=timeout,
         )
-        if not response.tasks:
-            raise ValueError("Expected at least one task to be created")
-        self._client.cloud.tasks.poll(
-            response.tasks[0],
-            extra_headers=extra_headers,
+        self._wait_for_tasks(
+            response.tasks,
             polling_interval_seconds=polling_interval_seconds,
             polling_timeout_seconds=polling_timeout_seconds,
-        )
-        servers = self._client.cloud.baremetal_regional.servers.list(
-            project_id=project_id,
-            region_id=region_id,
-            uuid=server_id,
             extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
             timeout=timeout,
         )
-        if len(servers.results) != 1:
-            raise ValueError(f"Server {server_id} not found")
-        return servers.results[0]
+        return cast(
+            BaremetalServer,
+            self.get(
+                server_id,
+                project_id=project_id,
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                timeout=timeout,
+            ),
+        )
 
 
 class AsyncServersResourceCustomMixin:
@@ -644,51 +649,57 @@ class AsyncServersResourceCustomMixin:
         server_id: str,
         *,
         project_id: int | None = None,
-        region_id: int | None = None,
-        image_id: str | Omit = omit,
+        image_id: str,
+        password: str | Omit = omit,
+        ssh_key_id: str | Omit = omit,
         user_data: str | Omit = omit,
         polling_interval_seconds: int | Omit = omit,
         polling_timeout_seconds: int | Omit = omit,
-        timeout: float | httpx.Timeout | None | NotGiven = NOT_GIVEN,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
-    ) -> BaremetalRegionalServer:
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BaremetalServer:
         """
-        Rebuild a bare metal server and wait for it to be ready. Only the first task will be polled. If you need to poll more tasks, use the `tasks.poll` method.
+        Rebuild a bare metal server, wait for every task to finish, and return the server.
 
-        The helper reads the result through the temporary regional client, so it returns the legacy `BaremetalRegionalServer` model.
+        The rebuild writes a new image to the local disk and erases all data on it.
+
+        The helper waits for the tasks, not for the global read to show every change. So the returned server can
+        show old data, such as the old status or image, for a few seconds after the tasks finish.
+
+        The helper does not support a dry run. Call `rebuild` with `dry_run=True` instead.
+        `extra_body` goes only to the rebuild request.
         """
+        _reject_dry_run(self._client, extra_query)
         response = await self.rebuild(
             server_id=server_id,
             project_id=project_id,
-            region_id=region_id,
             image_id=image_id,
+            password=password,
+            ssh_key_id=ssh_key_id,
             user_data=user_data,
             extra_headers=extra_headers,
             extra_query=extra_query,
             extra_body=extra_body,
             timeout=timeout,
         )
-        if not response.tasks:
-            raise ValueError("Expected at least one task to be created")
-        await self._client.cloud.tasks.poll(
-            response.tasks[0],
-            extra_headers=extra_headers,
+        await self._wait_for_tasks(
+            response.tasks,
             polling_interval_seconds=polling_interval_seconds,
             polling_timeout_seconds=polling_timeout_seconds,
-        )
-        servers = await self._client.cloud.baremetal_regional.servers.list(
-            project_id=project_id,
-            region_id=region_id,
-            uuid=server_id,
             extra_headers=extra_headers,
-            extra_query=extra_query,
-            extra_body=extra_body,
             timeout=timeout,
         )
-        if len(servers.results) != 1:
-            raise ValueError(f"Server {server_id} not found")
-        return servers.results[0]
+        return cast(
+            BaremetalServer,
+            await self.get(
+                server_id,
+                project_id=project_id,
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                timeout=timeout,
+            ),
+        )

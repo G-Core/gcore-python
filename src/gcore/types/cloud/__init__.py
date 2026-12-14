@@ -131,7 +131,6 @@ from .file_share_resize_params import FileShareResizeParams as FileShareResizePa
 from .file_share_update_params import FileShareUpdateParams as FileShareUpdateParams
 from .load_balancer_get_params import LoadBalancerGetParams as LoadBalancerGetParams
 from .load_balancer_statistics import LoadBalancerStatistics as LoadBalancerStatistics
-from .baremetal_regional_flavor import BaremetalRegionalFlavor as BaremetalRegionalFlavor
 from .floating_ip_assign_params import FloatingIPAssignParams as FloatingIPAssignParams
 from .floating_ip_create_params import FloatingIPCreateParams as FloatingIPCreateParams
 from .floating_ip_update_params import FloatingIPUpdateParams as FloatingIPUpdateParams
