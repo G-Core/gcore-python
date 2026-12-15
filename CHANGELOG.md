@@ -1,5 +1,64 @@
 # Changelog
 
+## [0.66.0](https://github.com/G-Core/gcore-python/compare/v0.65.0...v0.66.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **cloud:** remove the regional instances client
+* **cloud:** move terraform bare metal servers to the global view API
+* **cloud:** move terraform instances to the global view API
+* **cloud:** add gcore_cloud_k8s_versions data source
+* **cloud:** add gcore_cloud_port and remove the reserved fixed IP types
+* **streaming:** page directories, share item type, wrap update
+* **cloud:** name the delete response models of instances, bare metal servers and placement groups
+* **cdn:** remove deprecated service.enabled from gcore_cdn_client_config data source
+* **cloud:** remove inline members from gcore_cloud_load_balancer_pool
+* **terraform:** remove rules from the CDN resource
+
+### Features
+
+* **cdn:** remove deprecated service.enabled from gcore_cdn_client_config data source ([b9d19e8](https://github.com/G-Core/gcore-python/commit/b9d19e8e798c989350a9db1f19bc5e388f07eb3b))
+* **cloud:** add gcore_cloud_k8s_versions data source ([c24dd89](https://github.com/G-Core/gcore-python/commit/c24dd8902fed29fcc0c57573f7ff5bbdabc8d95f))
+* **cloud:** add gcore_cloud_port and remove the reserved fixed IP types ([0a31123](https://github.com/G-Core/gcore-python/commit/0a311232db3b80aced76b264d404a11095346523))
+* **cloud:** add router price preview ([4ef774c](https://github.com/G-Core/gcore-python/commit/4ef774c8e3008ce0f5af0cc5afd5f4c038338a03))
+* **cloud:** move terraform bare metal servers to the global view API ([ad16f34](https://github.com/G-Core/gcore-python/commit/ad16f342c5ee2dfa1b3d31a0d0d9bff61ca5669c))
+* **cloud:** move terraform instances to the global view API ([22a89c8](https://github.com/G-Core/gcore-python/commit/22a89c82f16786311668564dfc672945468375ac))
+* **cloud:** remove inline members from gcore_cloud_load_balancer_pool ([f08f9ab](https://github.com/G-Core/gcore-python/commit/f08f9ab2a2a397801b9315d5b8d46c342c1d69f8))
+* **cloud:** remove the regional instances client ([7cc1feb](https://github.com/G-Core/gcore-python/commit/7cc1feb06d788eea2ee0f53848f4d4958cd75aa2))
+* **dns:** add the gcore_dns_zone_dnssec resource and data source ([f0cfc80](https://github.com/G-Core/gcore-python/commit/f0cfc80942837e51a090293f8a2191ca4c0fcd9e))
+* **storage:** add the free allowance endpoint ([da7c642](https://github.com/G-Core/gcore-python/commit/da7c6423ff41036d33329c4bc0b82648efed5502))
+* **terraform:** private load balancer VIP via vip_network_id and vip_subnet_id ([6690e2e](https://github.com/G-Core/gcore-python/commit/6690e2ef0d2bd2e9656c46bd28f837d0cc53e4dd))
+
+
+### Bug Fixes
+
+* **cloud:** name the delete response models of instances, bare metal servers and placement groups ([3423ce8](https://github.com/G-Core/gcore-python/commit/3423ce87f69e5bdb14eed89edcb8d515cb923392))
+* **cloud:** reject dry_run in instance poll helpers with one shared check ([8309ee9](https://github.com/G-Core/gcore-python/commit/8309ee99e3801c07f807d43fad15017c647a2b8a))
+* **cloud:** reject dry_run in port create_and_poll ([2ff6fce](https://github.com/G-Core/gcore-python/commit/2ff6fcee78aafc03b78443c3bf3e122248490a2b))
+* **cloud:** use the shared dry-run check in bare metal rebuild_and_poll ([fa720db](https://github.com/G-Core/gcore-python/commit/fa720db6f0a0ac783c63071cd3a38169bbda322f))
+* **examples:** list k8s versions with the versions resource ([e3e1b70](https://github.com/G-Core/gcore-python/commit/e3e1b70f0955e2d89ad9383b42ef2eb42823e39f))
+* **streaming:** page directories, share item type, wrap update ([29b5732](https://github.com/G-Core/gcore-python/commit/29b57326d5c71e99d5c13876f7b88e618fde324a))
+* **terraform:** remove rules from the CDN resource ([41388d8](https://github.com/G-Core/gcore-python/commit/41388d819f3ba3d9c8524f1874fd7b9ef49f6843))
+
+
+### Chores
+
+* **cloud:** skip task_id for terraform instances, volumes, file shares ([40ce2cd](https://github.com/G-Core/gcore-python/commit/40ce2cd44c8af326899e637f9c769028d8c2df3e))
+* **cloud:** update cloud OpenAPI spec ([d5dec72](https://github.com/G-Core/gcore-python/commit/d5dec729c4356d8f7287bb023592ee53caee5f19))
+* **cloud:** update cloud OpenAPI spec ([0efbf45](https://github.com/G-Core/gcore-python/commit/0efbf45080c0c3c362ed0aadb5799be41377e175))
+* **cloud:** update cloud OpenAPI spec ([08d27f8](https://github.com/G-Core/gcore-python/commit/08d27f8d5a3d1df8e5759b075414e5f936055c6c))
+* **cloud:** update cloud OpenAPI spec ([e84f800](https://github.com/G-Core/gcore-python/commit/e84f8003b2cf6dd7548c842f3b9024be390a616d))
+* **cloud:** update cloud OpenAPI spec ([b10b223](https://github.com/G-Core/gcore-python/commit/b10b22333e3d2ce93a9b7938823972fa97fac1ff))
+* **cloud:** update cloud OpenAPI spec and skip task_id for instances, volumes and file shares ([dbb6559](https://github.com/G-Core/gcore-python/commit/dbb6559715ff135dd88934cc87e9c53cfd9f45f5))
+* **dns:** update dns OpenAPI spec ([aa278a2](https://github.com/G-Core/gcore-python/commit/aa278a2dad807dcb7e0b47618cbf17d7c9c2e769))
+* **fastedge:** update fastedge OpenAPI spec ([12c1c43](https://github.com/G-Core/gcore-python/commit/12c1c43dc3efaa8f898c736d73fd73782fe70f4b))
+
+
+### Documentation
+
+* **cdn:** update S3 credential and certificate examples ([76f3b1c](https://github.com/G-Core/gcore-python/commit/76f3b1c9fbca7105ba5e9e2a91bb689f95cb595e))
+
 ## [0.65.0](https://github.com/G-Core/gcore-python/compare/v0.64.0...v0.65.0) (2026-11-27)
 
 
